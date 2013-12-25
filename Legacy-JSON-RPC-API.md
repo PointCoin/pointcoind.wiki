@@ -1,11 +1,19 @@
 ### This section is under construction
+### Table of Contents
+[Overview](#Overview)<br />
+[Authentication](#Authentication)<br />
+[Methods Implemented by btcd](#Methods)<br />
+[Extension Methods Implemented by btcd](#ExtensionMethods)<br />
 
+<a name="Overview" />
+### Overview
 btcd ultimately aims to provide a JSON-RPC API that is fully compatible with the original bitcoind/bitcoin-qt, however not all RPC calls are implemented yet.  There are also a couple of key differences between btcd and bitcoind as far as which RPC calls are serviced by which process:
 * Unlike bitcoind that has the wallet and chain intermingled in the same process which leads to several issues, btcd intentionally splits the wallet and chain services into independent processes.  See the blog post [here](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon/) for further details on why they were separated.  This means that if you are talking directly to bitcoind, only chain-related RPC calls are available.  However both chain-related and wallet-related RPC calls are available via btcwallet.
 * btcd is secure-by-default which means that the RPC connection is TLS-enabled by default
 
 The original bitcoind JSON-RPC API documentation is available at [https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_Calls_list](https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_Calls_list)
 
+<a name="Authentication" />
 ### Authentication
 
 The following authentication details are needed before establishing a connection to a btcd RPC server:
@@ -16,19 +24,71 @@ The following authentication details are needed before establishing a connection
 
 **NOTE:** As mentioned above, btcd is secure by default which means the RPC server is not running unless configured with a **rpcuser** and **rpcpass** and uses TLS authentication for all connections.  TODO: Insert link to documentation for configuring the RPC server here.
 
-***
+<a name="Methods" />
 ### Methods Implemented by btcd
 
-|Method|Parameters|Description|Returns|Example Return|
-|------|----------|-----------|-------|--------------|
-|getblockcount|None|Returns the number of blocks in the longest block chain.|int|`276820`|
-|getblockhash|block height (int)|Returns hash of the block in best block chain at the given height.|string|`0000000000000001f356adc6b29ab42b59f913a396e170f80190dba615bd1e60`|
-|getconnectioncount|None|Returns the number of active connections to other peers|int|`8`|
+**Method Table of Contents**<br />
 
+<a name="MethodsTOC" />
+[getblockcount](#getblockcount)<br />
+[getblockhash](#getblockhash)<br />
+[getconnectioncount](#getconnectioncount)<br />
+
+***
+<a name="getblockcount"/>
+
+|   |   |
+|---|---|
+|Method|getblockcount|
+|Parameters|None|
+|Description|Returns the number of blocks in the longest block chain.|
+|Return Type|int|
+|Example Return|`276820`|
+[Return to Method TOC](#MethodsTOC)<br />
+
+***
+<a name="getblockhash"/>
+
+|   |   |
+|---|---|
+|Method|getblockhash|
+|Parameters|block height (int)|
+|Description|Returns hash of the block in best block chain at the given height.|
+|Return Type|string|
+|Example Return|`0000000000000001f356adc6b29ab42b59f913a396e170f80190dba615bd1e60`|
+[Return to Method TOC](#MethodsTOC)<br />
+
+***
+<a name="getconnectioncount"/>
+
+|   |   |
+|---|---|
+|Method|getconnectioncount|
+|Parameters|None|
+|Description|Returns the number of active connections to other peers|
+|Return Type|int|
+|Example Return|`8`|
+[Return to Method TOC](#MethodsTOC)<br />
+
+<a name="ExtensionMethods" />
 ### Extension Methods Implemented by btcd
 
 These methods are methods which are implemented by btcd but not the original bitcoind client:
 
-|Method|Parameters|Description|Returns|Example Return|
-|------|----------|-----------|-------|--------------|
-|debuglevel|levelspec (string)|Dynamically changes the debug logging level.|string|`Done.`|
+**Method Table of Contents**<br />
+
+<a name="ExtMethodsTOC" />
+[debuglevel](#debuglevel)<br />
+
+***
+<a name="debuglevel"/>
+
+|   |   |
+|---|---|
+|Method|debuglevel|
+|Parameters|_levelspec_ (string)|
+|Description|Dynamically changes the debug logging level.<br />The levelspec can either a debug level or of the form `<subsystem>=<level>,<subsystem2>=<level2>,...`<br />The valid debug levels are `trace`, `debug`, `info`, `warn`, `error`, and `critical`.<br />The valid subsystems are `AMGR`, `BCDB`, `BMGR`, `BTCD`, `CHAN`, `DISC`, `PEER`, `RPCS`, `SCRP`, `SRVR`, and `TXMP`.<br />Additionally, the special keyword `show` can be used to get a list of the available subsystems.|
+|Return Type|string|
+|Example Return|`Done.`|
+|Example `show` Return|`Supported subsystems [AMGR BCDB BMGR BTCD CHAN DISC PEER RPCS SCRP SRVR TXMP]`|
+[Return to Method TOC](#ExtMethodsTOC)<br />
