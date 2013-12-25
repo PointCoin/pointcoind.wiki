@@ -34,6 +34,7 @@ The following authentication details are needed before establishing a connection
 [getblockcount](#getblockcount)<br />
 [getblockhash](#getblockhash)<br />
 [getconnectioncount](#getconnectioncount)<br />
+[getrawmempool](#getrawmempool)<br />
 
 ***
 <a name="getbestblockhash"/>
@@ -82,6 +83,21 @@ The following authentication details are needed before establishing a connection
 |Return Type|int|
 |Example Return|`8`|
 [Return to Method TOC](#MethodsTOC)<br />
+
+***
+<a name="getrawmempool"/>
+
+|   |   |
+|---|---|
+|Method|getrawmempool|
+|Parameters|1. verbose (boolean, optional, default=false)|
+|Description|Returns an array of hashes for all of the transactions currently in the memory pool.<br />The `verbose` argument specifies that each transaction is returned as a JSON object.|
+|Returns (verbose=false)|`[ (json array of string)`<br />&nbsp;&nbsp;`"transactionhash", (string) hash of the transaction`<br />&nbsp;&nbsp;`...`<br />`]`|
+|Returns (verbose=true)|`{ (json object)`<br />&nbsp;&nbsp;`"transactionhash" { (json object)`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"size": n, (numeric) transaction size in bytes`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"fee" : n, (numeric) transaction fee in bitcoins`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"time": n, (numeric) local time transaction entered pool in seconds since 1 Jan 1970 GMT`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"height": n, (numeric) block height when transaction entered pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingpriority": n, (numeric) block height when transaction entered pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"currentpriority": n, (numeric) block height when transaction entered pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"depends": [ (json array) unconfirmed transactions used as inputs for this transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`"transactionhash", (string) hash of the parent transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`...`<br />&nbsp;&nbsp;&nbsp;&nbsp;`]`<br />&nbsp;&nbsp;`}, ...`<br />`}`|
+|Example Return (verbose=false)|TODO|
+|Example Return (verbose=true)|TODO|
+[Return to Method TOC](#MethodsTOC)<br />
+
 
 <a name="ExtensionMethods" />
 ### Extension Methods Implemented by btcd
