@@ -30,7 +30,35 @@ The following authentication details are needed before establishing a connection
 **Method Table of Contents**<br />
 
 <a name="MethodsTOC" />
-1. addnode (TODO: Document)<br />
+
+|#|Method|Description|
+|---|------|-----------|
+|1|addnode|TODO: Document|
+|2|createrawtransaction|Not Yet Implemented|
+|3|decoderawtransaction|TODO: Document|
+|4|decodescript|Not Yet Implemented|
+|5|getaddednodeinfo|Not Yet Implemented|
+|6|[getbestblockhash](#getbestblockhash)|Returns the hash of the of the best (most recent) block in the longest block chain.|
+|7|getblock|TODO: Document|
+|8|[getblockcount](#getblockcount)|TODO: Document|
+|9|[getblockhash](#getblockhash)|TODO: Document|
+|10|getblocktemplate|Not Yet Implemented|
+|11|[getconnectioncount](#getconnectioncount)|TODO: Document|
+|12|getdifficulty|TODO: Document|
+|13|getgenerate|TODO: Document|
+|14|gethashespersec|TODO: Document|
+|15|getpeerinfo |TODO: Document|
+|16||TODO: Document|
+|17|getrawtransaction|TODO: Document|
+|18|getwork|Not Yet Implemented|
+|19|help|Not Yet Implemented|
+|20|ping|Not Yet Implemented|
+|21|sendrawtransaction|TODO: Document|
+|22|setgenerate |TODO: Document|
+|23|stop|TODO: Document|
+|24|submitblock|Not Yet Implemented|
+|25|verifychain|TODO: Document|
+
 2. createrawtransaction (Not Yet Implemented)<br />
 3. decoderawtransaction (TODO: Document)<br />
 4. decodescript (Not Yet Implemented)<br />
