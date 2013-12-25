@@ -45,8 +45,8 @@ The following is an overview of the RPC methods and their current status.  Click
 |8|[getblockcount](#getblockcount)|Returns the number of blocks in the longest block chain.|
 |9|[getblockhash](#getblockhash)|Returns hash of the block in best block chain at the given height.|
 |10|<font color="red">getblocktemplate</font>|<font color="red">Not Yet Implemented</font>|
-|11|[getconnectioncount](#getconnectioncount)|Returns the number of active connections to other peers|
-|12|getdifficulty|TODO: Document|
+|11|[getconnectioncount](#getconnectioncount)|Returns the number of active connections to other peers.|
+|12|[getdifficulty](#getdifficulty)|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
 |13|getgenerate|TODO: Document|
 |14|gethashespersec|TODO: Document|
 |15|getpeerinfo |TODO: Document|
@@ -92,7 +92,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|getblockcount|
 |Parameters|None|
 |Description|Returns the number of blocks in the longest block chain.|
-|Returns|int|
+|Returns|numeric|
 |Example Return|`276820`|
 [Return to Method Overview](#MethodsOverview)<br />
 
@@ -104,7 +104,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|getblockhash|
 |Parameters|1. block height (numeric, required)|
 |Description|Returns hash of the block in best block chain at the given height.|
-|Return Type|string|
+|Returns|string|
 |Example Return|`000000000000000096579458d1c0f1531fcfc58d57b4fce51eb177d8d10e784d`|
 [Return to Method Overview](#MethodsOverview)<br />
 
@@ -116,8 +116,20 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|getconnectioncount|
 |Parameters|None|
 |Description|Returns the number of active connections to other peers|
-|Return Type|int|
+|Returns|numeric|
 |Example Return|`8`|
+[Return to Method Overview](#MethodsOverview)<br />
+
+***
+<a name="getdifficulty"/>
+
+|   |   |
+|---|---|
+|Method|getdifficulty
+|Parameters|None|
+|Description|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
+|Returns|numeric|
+|Example Return|`1180923195.260000`|
 [Return to Method Overview](#MethodsOverview)<br />
 
 ***
