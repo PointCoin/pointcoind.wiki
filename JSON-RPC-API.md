@@ -2,8 +2,8 @@
 ### Table of Contents
 1. [Overview](#Overview)<br />
 2. [Authentication](#Authentication)<br />
-3. [Methods Implemented by btcd](#Methods)<br />
-4. [Extension Methods Implemented by btcd](#ExtensionMethods)<br />
+3. [Methods](#Methods)<br />
+4. [Extension Methods](#ExtensionMethods)<br />
 
 <a name="Overview" />
 ### 1. Overview
