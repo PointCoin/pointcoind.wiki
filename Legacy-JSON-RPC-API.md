@@ -21,3 +21,4 @@ The following authentication details are needed before establishing a connection
 |Method|Parameters|Description|Returns|Example Return|
 |------|----------|-----------|-------|--------------|
 |getblockcount|None|Returns the number of blocks in the longest block chain.|int|`276820`|
+|getblockhash|block height (int)|Returns hash of the block in best block chain at the given height.|string|`0000000000000001f356adc6b29ab42b59f913a396e170f80190dba615bd1e60`|
