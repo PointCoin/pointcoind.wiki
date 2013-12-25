@@ -35,7 +35,7 @@ The following is an overview of the RPC methods and their current status.  Click
 
 |#|Method|Description|
 |---|------|-----------|
-|1|addnode|TODO: Document|
+|1|[addnode](#addnode)|Attempts to add or remove a peer.|
 |2|<font color="red">createrawtransaction</font>|<font color="red">Not Yet Implemented</font>|
 |3|decoderawtransaction|TODO: Document|
 |4|<font color="red">decodescript</font>|<font color="red">Not Yet Implemented</font>|
@@ -60,6 +60,17 @@ The following is an overview of the RPC methods and their current status.  Click
 |23|stop|TODO: Document|
 |24|<font color="red">submitblock</font>|<font color="red">Not Yet Implemented</font>|
 |25|verifychain|TODO: Document|
+
+***
+<a name="addnode"/>
+
+|   |   |
+|---|---|
+|Method|addnode|
+|Parameters|1. peer (string, required) - ip address and port of the peer to operate on<br />2. command (string, required) - `add` to add a persistent peer, `remove` to remove a peer, or `onetry` to try a single connection to a peer|
+|Description|Attempts to add or remove a peer.|
+|Returns|Nothing|
+[Return to Method Overview](#MethodsOverview)<br />
 
 ***
 <a name="getbestblockhash"/>
