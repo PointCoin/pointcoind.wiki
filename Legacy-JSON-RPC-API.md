@@ -9,7 +9,7 @@
 ### Overview
 btcd ultimately aims to provide a JSON-RPC API that is fully compatible with the original bitcoind/bitcoin-qt, however not all RPC calls are implemented yet.  There are also a couple of key differences between btcd and bitcoind as far as which RPC calls are serviced by which process:
 * Unlike bitcoind that has the wallet and chain intermingled in the same process which leads to several issues, btcd intentionally splits the wallet and chain services into independent processes.  See the blog post [here](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon/) for further details on why they were separated.  This means that if you are talking directly to bitcoind, only chain-related RPC calls are available.  However both chain-related and wallet-related RPC calls are available via btcwallet.
-* btcd is secure-by-default which means that the RPC connection is TLS-enabled by default
+* btcd is secure by default which means that the RPC connection is TLS-enabled by default
 
 The original bitcoind JSON-RPC API documentation is available at [https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_Calls_list](https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_Calls_list)
 
