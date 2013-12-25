@@ -48,7 +48,7 @@ The following authentication details are needed before establishing a connection
 |13|getgenerate|TODO: Document|
 |14|gethashespersec|TODO: Document|
 |15|getpeerinfo |TODO: Document|
-|16||TODO: Document|
+|16|[getrawmempool](#getrawmempool)|TODO: Document|
 |17|getrawtransaction|TODO: Document|
 |18|getwork|Not Yet Implemented|
 |19|help|Not Yet Implemented|
