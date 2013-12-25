@@ -36,15 +36,15 @@ The following is an overview of the RPC methods and their current status.  Click
 |#|Method|Description|
 |---|------|-----------|
 |1|addnode|TODO: Document|
-|2|createrawtransaction|Not Yet Implemented|
+|2|<font color="red">createrawtransaction</font>|<font color="red">Not Yet Implemented</font>|
 |3|decoderawtransaction|TODO: Document|
-|4|decodescript|Not Yet Implemented|
-|5|getaddednodeinfo|Not Yet Implemented|
+|4|<font color="red">decodescript</font>|<font color="red">Not Yet Implemented</font>|
+|5|<font color="red">getaddednodeinfo</font>|<font color="red">Not Yet Implemented</font>|
 |6|[getbestblockhash](#getbestblockhash)|Returns the hash of the of the best (most recent) block in the longest block chain.|
 |7|getblock|TODO: Document|
 |8|[getblockcount](#getblockcount)|Returns the number of blocks in the longest block chain.|
 |9|[getblockhash](#getblockhash)|Returns hash of the block in best block chain at the given height.|
-|10|getblocktemplate|Not Yet Implemented|
+|10|<font color="red">getblocktemplate</font>|<font color="red">Not Yet Implemented</font>|
 |11|[getconnectioncount](#getconnectioncount)|Returns the number of active connections to other peers|
 |12|getdifficulty|TODO: Document|
 |13|getgenerate|TODO: Document|
@@ -52,13 +52,13 @@ The following is an overview of the RPC methods and their current status.  Click
 |15|getpeerinfo |TODO: Document|
 |16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.<br />The `verbose` argument specifies that each transaction is returned as a JSON object.|
 |17|getrawtransaction|TODO: Document|
-|18|getwork|Not Yet Implemented|
-|19|help|Not Yet Implemented|
-|20|ping|Not Yet Implemented|
+|18|<font color="red">getwork</font>|<font color="red">Not Yet Implemented</font>|
+|19|<font color="red">help</font>|<font color="red">Not Yet Implemented</font>|
+|20|<font color="red">ping</font>|<font color="red">Not Yet Implemented</font>|
 |21|sendrawtransaction|TODO: Document|
 |22|setgenerate |TODO: Document|
 |23|stop|TODO: Document|
-|24|submitblock|Not Yet Implemented|
+|24|<font color="red">submitblock</font>|<font color="red">Not Yet Implemented</font>|
 |25|verifychain|TODO: Document|
 
 ***
