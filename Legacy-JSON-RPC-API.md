@@ -30,11 +30,31 @@ The following authentication details are needed before establishing a connection
 **Method Table of Contents**<br />
 
 <a name="MethodsTOC" />
-1. [getbestblockhash](#getbestblockhash)<br />
-2. [getblockcount](#getblockcount)<br />
-3. [getblockhash](#getblockhash)<br />
-4. [getconnectioncount](#getconnectioncount)<br />
-5. [getrawmempool](#getrawmempool)<br />
+1. addnode (TODO: Document)<br />
+2. createrawtransaction (Not Yet Implemented)<br />
+3. decoderawtransaction (TODO: Document)<br />
+4. decodescript (Not Yet Implemented)<br />
+5. getaddednodeinfo (Not Yet Implemented)<br />
+6. [getbestblockhash](#getbestblockhash)<br />
+7. getblock (TODO: Document)<br />
+8. [getblockcount](#getblockcount)<br />
+9. [getblockhash](#getblockhash)<br />
+10. getblocktemplate (Not Yet Implemented)<br />
+11. [getconnectioncount](#getconnectioncount)<br />
+12. getdifficulty (TODO: Document)<br />
+13. getgenerate (TODO: Document)<br />
+14. gethashespersec (TODO: Document)<br />
+15. getpeerinfo (TODO: Document)<br />
+16. [getrawmempool](#getrawmempool)<br />
+17. getrawtransaction (TODO: Document)<br />
+18. getwork (Not Yet Implemented)<br />
+19. help (Not Yet Implemented)<br />
+20. ping (Not Yet Implemented)<br />
+21. sendrawtransaction(TODO: Document)<br />
+22. setgenerate (TODO: Document)<br />
+23. stop (TODO: Document)<br />
+24. submitblock (Not Yet Implemented)<br />
+25. verifychain (TODO: Document)<br />
 
 ***
 <a name="getbestblockhash"/>
