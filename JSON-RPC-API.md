@@ -27,9 +27,11 @@ The following authentication details are needed before establishing a connection
 <a name="Methods" />
 ### 3. Methods
 
-**Method Table of Contents**<br />
+**Method Overview**<br />
 
-<a name="MethodsTOC" />
+The following is an overview of the RPC methods and their current status.  Click the method name for further details such as parameter and return information.
+
+<a name="MethodsOverview" />
 
 |#|Method|Description|
 |---|------|-----------|
@@ -40,15 +42,15 @@ The following authentication details are needed before establishing a connection
 |5|getaddednodeinfo|Not Yet Implemented|
 |6|[getbestblockhash](#getbestblockhash)|Returns the hash of the of the best (most recent) block in the longest block chain.|
 |7|getblock|TODO: Document|
-|8|[getblockcount](#getblockcount)|TODO: Document|
-|9|[getblockhash](#getblockhash)|TODO: Document|
+|8|[getblockcount](#getblockcount)|Returns the number of blocks in the longest block chain.|
+|9|[getblockhash](#getblockhash)|Returns hash of the block in best block chain at the given height.|
 |10|getblocktemplate|Not Yet Implemented|
-|11|[getconnectioncount](#getconnectioncount)|TODO: Document|
+|11|[getconnectioncount](#getconnectioncount)|Returns the number of active connections to other peers|
 |12|getdifficulty|TODO: Document|
 |13|getgenerate|TODO: Document|
 |14|gethashespersec|TODO: Document|
 |15|getpeerinfo |TODO: Document|
-|16|[getrawmempool](#getrawmempool)|TODO: Document|
+|16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.<br />The `verbose` argument specifies that each transaction is returned as a JSON object.|
 |17|getrawtransaction|TODO: Document|
 |18|getwork|Not Yet Implemented|
 |19|help|Not Yet Implemented|
@@ -69,7 +71,7 @@ The following authentication details are needed before establishing a connection
 |Description|Returns the hash of the of the best (most recent) block in the longest block chain.|
 |Returns|string|
 |Example Return|`0000000000000001f356adc6b29ab42b59f913a396e170f80190dba615bd1e60`|
-[Return to Method TOC](#MethodsTOC)<br />
+[Return to Method Overview](#MethodsOverview)<br />
 
 ***
 <a name="getblockcount"/>
@@ -81,7 +83,7 @@ The following authentication details are needed before establishing a connection
 |Description|Returns the number of blocks in the longest block chain.|
 |Returns|int|
 |Example Return|`276820`|
-[Return to Method TOC](#MethodsTOC)<br />
+[Return to Method Overview](#MethodsOverview)<br />
 
 ***
 <a name="getblockhash"/>
@@ -93,7 +95,7 @@ The following authentication details are needed before establishing a connection
 |Description|Returns hash of the block in best block chain at the given height.|
 |Return Type|string|
 |Example Return|`000000000000000096579458d1c0f1531fcfc58d57b4fce51eb177d8d10e784d`|
-[Return to Method TOC](#MethodsTOC)<br />
+[Return to Method Overview](#MethodsOverview)<br />
 
 ***
 <a name="getconnectioncount"/>
@@ -105,7 +107,7 @@ The following authentication details are needed before establishing a connection
 |Description|Returns the number of active connections to other peers|
 |Return Type|int|
 |Example Return|`8`|
-[Return to Method TOC](#MethodsTOC)<br />
+[Return to Method Overview](#MethodsOverview)<br />
 
 ***
 <a name="getrawmempool"/>
@@ -120,7 +122,7 @@ The following authentication details are needed before establishing a connection
 |Returns (verbose=true)|`{ (json object)`<br />&nbsp;&nbsp;`"transactionhash": { (json object)`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"size": n, (numeric) transaction size in bytes`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"fee" : n, (numeric) transaction fee in bitcoins`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"time": n, (numeric) local time transaction entered pool in seconds since 1 Jan 1970 GMT`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"height": n, (numeric) block height when transaction entered the pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingpriority": n, (numeric) priority when transaction entered the pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"currentpriority": n, (numeric) current priority`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"depends": [ (json array) unconfirmed transactions used as inputs for this transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`"transactionhash", (string) hash of the parent transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`...`<br />&nbsp;&nbsp;&nbsp;&nbsp;`]`<br />&nbsp;&nbsp;`}, ...`<br />`}`|
 |Example Return (verbose=false)|`[`<br />&nbsp;&nbsp;`"3480058a397b6ffcc60f7e3345a61370fded1ca6bef4b58156ed17987f20d4e7",`<br />&nbsp;&nbsp;`"cbfe7c056a358c3a1dbced5a22b06d74b8650055d5195c1c2469e6b63a41514a"`<br />`]`|
 |Example Return (verbose=true)|`{`<br />&nbsp;&nbsp;`"1697a19cede08694278f19584e8dcc87945f40c6b59a942dd8906f133ad3f9cc": {`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"size": 226,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"fee" : 0.0001,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"time": 1387992789,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"height": 276836,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingpriority": 0,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"currentpriority": 0,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"depends": [`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`"aa96f672fcc5a1ec6a08a94aa46d6b789799c87bd6542967da25a96b2dee0afb",`<br />&nbsp;&nbsp;&nbsp;&nbsp;`]`<br />`}`|
-[Return to Method TOC](#MethodsTOC)<br />
+[Return to Method Overview](#MethodsOverview)<br />
 
 
 <a name="ExtensionMethods" />
