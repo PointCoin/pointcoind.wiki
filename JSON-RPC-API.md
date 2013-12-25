@@ -25,7 +25,7 @@ The following authentication details are needed before establishing a connection
 **NOTE:** As mentioned above, btcd is secure by default which means the RPC server is not running unless configured with a **rpcuser** and **rpcpass** and uses TLS authentication for all connections.  TODO: Insert link to documentation for configuring the RPC server here.
 
 <a name="Methods" />
-### 3. Methods Implemented by btcd
+### 3. Methods
 
 **Method Table of Contents**<br />
 
@@ -121,7 +121,7 @@ The following authentication details are needed before establishing a connection
 
 
 <a name="ExtensionMethods" />
-### 4. Extension Methods Implemented by btcd
+### 4. Extension Methods
 
 These methods are methods which are implemented by btcd but not the original bitcoind client:
 
