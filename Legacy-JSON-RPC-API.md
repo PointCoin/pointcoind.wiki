@@ -1,12 +1,12 @@
 ### This section is under construction
 ### Table of Contents
-[Overview](#Overview)<br />
-[Authentication](#Authentication)<br />
-[Methods Implemented by btcd](#Methods)<br />
-[Extension Methods Implemented by btcd](#ExtensionMethods)<br />
+1. [Overview](#Overview)<br />
+2. [Authentication](#Authentication)<br />
+3. [Methods Implemented by btcd](#Methods)<br />
+4. [Extension Methods Implemented by btcd](#ExtensionMethods)<br />
 
 <a name="Overview" />
-### Overview
+### 1. Overview
 btcd ultimately aims to provide a JSON-RPC API that is fully compatible with the original bitcoind/bitcoin-qt, however not all RPC calls are implemented yet.  There are also a couple of key differences between btcd and bitcoind as far as which RPC calls are serviced by which process:
 * Unlike bitcoind that has the wallet and chain intermingled in the same process which leads to several issues, btcd intentionally splits the wallet and chain services into independent processes.  See the blog post [here](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon/) for further details on why they were separated.  This means that if you are talking directly to bitcoind, only chain-related RPC calls are available.  However both chain-related and wallet-related RPC calls are available via btcwallet.
 * btcd is secure by default which means that the RPC connection is TLS-enabled by default
@@ -14,7 +14,7 @@ btcd ultimately aims to provide a JSON-RPC API that is fully compatible with the
 The original bitcoind JSON-RPC API documentation is available at [https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_Calls_list](https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_Calls_list)
 
 <a name="Authentication" />
-### Authentication
+### 2. Authentication
 
 The following authentication details are needed before establishing a connection to a btcd RPC server:
 
@@ -25,16 +25,16 @@ The following authentication details are needed before establishing a connection
 **NOTE:** As mentioned above, btcd is secure by default which means the RPC server is not running unless configured with a **rpcuser** and **rpcpass** and uses TLS authentication for all connections.  TODO: Insert link to documentation for configuring the RPC server here.
 
 <a name="Methods" />
-### Methods Implemented by btcd
+### 3. Methods Implemented by btcd
 
 **Method Table of Contents**<br />
 
 <a name="MethodsTOC" />
-[getbestblockhash](#getbestblockhash)<br />
-[getblockcount](#getblockcount)<br />
-[getblockhash](#getblockhash)<br />
-[getconnectioncount](#getconnectioncount)<br />
-[getrawmempool](#getrawmempool)<br />
+1. [getbestblockhash](#getbestblockhash)<br />
+2. [getblockcount](#getblockcount)<br />
+3. [getblockhash](#getblockhash)<br />
+4. [getconnectioncount](#getconnectioncount)<br />
+5. [getrawmempool](#getrawmempool)<br />
 
 ***
 <a name="getbestblockhash"/>
@@ -101,14 +101,14 @@ The following authentication details are needed before establishing a connection
 
 
 <a name="ExtensionMethods" />
-### Extension Methods Implemented by btcd
+### 4. Extension Methods Implemented by btcd
 
 These methods are methods which are implemented by btcd but not the original bitcoind client:
 
 **Method Table of Contents**<br />
 
 <a name="ExtMethodsTOC" />
-[debuglevel](#debuglevel)<br />
+1. [debuglevel](#debuglevel)<br />
 
 ***
 <a name="debuglevel"/>
