@@ -9,5 +9,5 @@ Welcome to the btcd wiki!
 * More to come...
 
 ### Developer APIs
-* [Legacy JSON-RPC (Under Construction)](https://github.com/conformal/btcd/wiki/Legacy-JSON-RPC-API)
+* [JSON-RPC (Under Construction)](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
 * [Websocket Extensions (Under Construction)](https://github.com/conformal/btcd/wiki/Websocket-Extensions)
