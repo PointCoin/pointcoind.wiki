@@ -44,7 +44,7 @@ The following authentication details are needed before establishing a connection
 |Method|getbestblockhash|
 |Parameters|None|
 |Description|Returns the hash of the of the best (most recent) block in the longest block chain.|
-|Return Type|string|
+|Returns|string|
 |Example Return|`0000000000000001f356adc6b29ab42b59f913a396e170f80190dba615bd1e60`|
 [Return to Method TOC](#MethodsTOC)<br />
 
@@ -56,7 +56,7 @@ The following authentication details are needed before establishing a connection
 |Method|getblockcount|
 |Parameters|None|
 |Description|Returns the number of blocks in the longest block chain.|
-|Return Type|int|
+|Returns|int|
 |Example Return|`276820`|
 [Return to Method TOC](#MethodsTOC)<br />
 
@@ -66,7 +66,7 @@ The following authentication details are needed before establishing a connection
 |   |   |
 |---|---|
 |Method|getblockhash|
-|Parameters|block height (int)|
+|Parameters|1. block height (numeric, required)|
 |Description|Returns hash of the block in best block chain at the given height.|
 |Return Type|string|
 |Example Return|`000000000000000096579458d1c0f1531fcfc58d57b4fce51eb177d8d10e784d`|
