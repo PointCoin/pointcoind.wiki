@@ -2,8 +2,9 @@
 ### Table of Contents
 1. [Overview](#Overview)<br />
 2. [Authentication](#Authentication)<br />
-3. [Methods](#Methods)<br />
-4. [Extension Methods](#ExtensionMethods)<br />
+3. [Command-line Utility](#CLIUtil)<br />
+4. [Methods](#Methods)<br />
+5. [Extension Methods](#ExtensionMethods)<br />
 
 <a name="Overview" />
 ### 1. Overview
@@ -24,8 +25,13 @@ The following authentication details are needed before establishing a connection
 
 **NOTE:** As mentioned above, btcd is secure by default which means the RPC server is not running unless configured with a **rpcuser** and **rpcpass** and uses TLS authentication for all connections.  TODO: Insert link to documentation for configuring the RPC server here.
 
+<a name="CLIUtil" />
+### 3. Command-line Utility
+
+btcd comes with a separate utility named `btcctl` which can be used to issue these RPC commands to btcd after configuring it with the information in the [Authentication](#Authentication) section above.  It can also be used to communicate with any server/daemon/service which provides an JSON-RPC API compatible with the original bitcoind/bitcoin-qt client.
+
 <a name="Methods" />
-### 3. Methods
+### 4. Methods
 
 **Method Overview**<br />
 
@@ -173,7 +179,7 @@ The following is an overview of the RPC methods and their current status.  Click
 
 
 <a name="ExtensionMethods" />
-### 4. Extension Methods
+### 5. Extension Methods
 
 These methods are methods which are implemented by btcd but not the original bitcoind client:
 
