@@ -47,7 +47,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |10|<font color="red">getblocktemplate</font>|<font color="red">Not Yet Implemented</font>|
 |11|[getconnectioncount](#getconnectioncount)|Returns the number of active connections to other peers.|
 |12|[getdifficulty](#getdifficulty)|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
-|13|getgenerate|TODO: Document|
+|13|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.</font>|
 |14|gethashespersec|TODO: Document|
 |15|getpeerinfo |TODO: Document|
 |16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.<br />The `verbose` argument specifies that each transaction is returned as a JSON object.|
@@ -133,6 +133,19 @@ The following is an overview of the RPC methods and their current status.  Click
 [Return to Method Overview](#MethodsOverview)<br />
 
 ***
+<a name="getgenerate"/>
+
+|   |   |
+|---|---|
+|Method|getgenerate
+|Parameters|None|
+|Description|Return if the server is set to generate coins (mine) or not.|
+|Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return false.</font>|
+|Returns|`false` (boolean)|
+|Example Return|`false`|
+[Return to Method Overview](#MethodsOverview)<br />
+
+***
 <a name="getrawmempool"/>
 
 |   |   |
@@ -140,7 +153,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|getrawmempool|
 |Parameters|1. verbose (boolean, optional, default=false)|
 |Description|Returns an array of hashes for all of the transactions currently in the memory pool.<br />The `verbose` argument specifies that each transaction is returned as a JSON object.|
-|Notes|Since btcd does not perform any mining, the priority related fields `startingpriority` and `currentpriority` that are available when the `verbose` flag is set are always 0.|
+|Notes|<font color="orange">Since btcd does not perform any mining, the priority related fields `startingpriority` and `currentpriority` that are available when the `verbose` flag is set are always 0.</font>|
 |Returns (verbose=false)|`[ (json array of string)`<br />&nbsp;&nbsp;`"transactionhash", (string) hash of the transaction`<br />&nbsp;&nbsp;`...`<br />`]`|
 |Returns (verbose=true)|`{ (json object)`<br />&nbsp;&nbsp;`"transactionhash": { (json object)`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"size": n, (numeric) transaction size in bytes`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"fee" : n, (numeric) transaction fee in bitcoins`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"time": n, (numeric) local time transaction entered pool in seconds since 1 Jan 1970 GMT`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"height": n, (numeric) block height when transaction entered the pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingpriority": n, (numeric) priority when transaction entered the pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"currentpriority": n, (numeric) current priority`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"depends": [ (json array) unconfirmed transactions used as inputs for this transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`"transactionhash", (string) hash of the parent transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`...`<br />&nbsp;&nbsp;&nbsp;&nbsp;`]`<br />&nbsp;&nbsp;`}, ...`<br />`}`|
 |Example Return (verbose=false)|`[`<br />&nbsp;&nbsp;`"3480058a397b6ffcc60f7e3345a61370fded1ca6bef4b58156ed17987f20d4e7",`<br />&nbsp;&nbsp;`"cbfe7c056a358c3a1dbced5a22b06d74b8650055d5195c1c2469e6b63a41514a"`<br />`]`|
