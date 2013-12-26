@@ -47,8 +47,8 @@ The following is an overview of the RPC methods and their current status.  Click
 |10|<font color="red">getblocktemplate</font>|<font color="red">Not Yet Implemented</font>|
 |11|[getconnectioncount](#getconnectioncount)|Returns the number of active connections to other peers.|
 |12|[getdifficulty](#getdifficulty)|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
-|13|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.</font>|
-|14|gethashespersec|TODO: Document|
+|13|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
+|14|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.|
 |15|getpeerinfo |TODO: Document|
 |16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
 |17|getrawtransaction|TODO: Document|
@@ -140,9 +140,20 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|getgenerate
 |Parameters|None|
 |Description|Return if the server is set to generate coins (mine) or not.|
-|Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return false.</font>|
+|Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
 |Returns|`false` (boolean)|
-|Example Return|`false`|
+[Return to Method Overview](#MethodsOverview)<br />
+
+***
+<a name="gethashespersec"/>
+
+|   |   |
+|---|---|
+|Method|gethashespersec
+|Parameters|None|
+|Description|Returns a recent hashes per second performance measurement while generating coins (mining).|
+|Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.</font>|
+|Returns|`0` (numeric)|
 [Return to Method Overview](#MethodsOverview)<br />
 
 ***
