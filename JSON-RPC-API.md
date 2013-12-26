@@ -28,7 +28,7 @@ The following authentication details are needed before establishing a connection
 <a name="CLIUtil" />
 ### 3. Command-line Utility
 
-btcd comes with a separate utility named `btcctl` which can be used to issue these RPC commands to btcd after configuring it with the information in the [Authentication](#Authentication) section above.  It can also be used to communicate with any server/daemon/service which provides an JSON-RPC API compatible with the original bitcoind/bitcoin-qt client.
+btcd comes with a separate utility named `btcctl` which can be used to issue these RPC commands to btcd after configuring it with the information in the [Authentication](#Authentication) section above.  It can also be used to communicate with any server/daemon/service which provides a JSON-RPC API compatible with the original bitcoind/bitcoin-qt client.
 
 <a name="Methods" />
 ### 4. Methods
