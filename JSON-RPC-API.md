@@ -50,7 +50,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |13|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.</font>|
 |14|gethashespersec|TODO: Document|
 |15|getpeerinfo |TODO: Document|
-|16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.<br />The `verbose` argument specifies that each transaction is returned as a JSON object.|
+|16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
 |17|getrawtransaction|TODO: Document|
 |18|<font color="red">getwork</font>|<font color="red">Not Yet Implemented</font>|
 |19|<font color="red">help</font>|<font color="red">Not Yet Implemented</font>|
