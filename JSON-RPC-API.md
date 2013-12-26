@@ -189,7 +189,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|stop|
 |Parameters|None|
 |Description|Shutdown btcd.|
-|Returns|Nothing|
+|Returns|`"btcd stopping."` (string)|
 [Return to Method Overview](#MethodOverview)<br />
 
 
