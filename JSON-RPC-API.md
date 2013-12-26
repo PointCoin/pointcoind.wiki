@@ -221,7 +221,7 @@ The following is an overview of the RPC methods which are implemented by btcd, b
 |Returns|string|
 |Example Return|`Done.`|
 |Example `show` Return|`Supported subsystems [AMGR BCDB BMGR BTCD CHAN DISC PEER RPCS SCRP SRVR TXMP]`|
-[Return to Method TOC](#ExtMethodsTOC)<br />
+[Return to Method Overview](#ExtMethodOverview)<br />
 
 <a name="ExampleGoApp" />
 ### 6. Example Go Application
