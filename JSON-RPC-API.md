@@ -64,7 +64,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |20|<font color="red">ping</font>|<font color="red">Not Yet Implemented</font>|
 |21|sendrawtransaction|TODO: Document|
 |22|setgenerate |TODO: Document|
-|23|stop|TODO: Document|
+|23|[stop](#stop)|Shutdown btcd.|
 |24|<font color="red">submitblock</font>|<font color="red">Not Yet Implemented</font>|
 |25|verifychain|TODO: Document|
 
@@ -177,6 +177,18 @@ The following is an overview of the RPC methods and their current status.  Click
 |Example Return (verbose=false)|`[`<br />&nbsp;&nbsp;`"3480058a397b6ffcc60f7e3345a61370fded1ca6bef4b58156ed17987f20d4e7",`<br />&nbsp;&nbsp;`"cbfe7c056a358c3a1dbced5a22b06d74b8650055d5195c1c2469e6b63a41514a"`<br />`]`|
 |Example Return (verbose=true)|`{`<br />&nbsp;&nbsp;`"1697a19cede08694278f19584e8dcc87945f40c6b59a942dd8906f133ad3f9cc": {`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"size": 226,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"fee" : 0.0001,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"time": 1387992789,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"height": 276836,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingpriority": 0,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"currentpriority": 0,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"depends": [`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`"aa96f672fcc5a1ec6a08a94aa46d6b789799c87bd6542967da25a96b2dee0afb",`<br />&nbsp;&nbsp;&nbsp;&nbsp;`]`<br />`}`|
 [Return to Method Overview](#MethodsOverview)<br />
+
+***
+<a name="stop"/>
+
+|   |   |
+|---|---|
+|Method|stop|
+|Parameters|None|
+|Description|Shutdown btcd.|
+|Returns|Nothing|
+[Return to Method Overview](#MethodsOverview)<br />
+
 
 
 <a name="ExtensionMethods" />
