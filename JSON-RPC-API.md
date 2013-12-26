@@ -4,6 +4,8 @@
 2. [Authentication](#Authentication)<br />
 3. [Command-line Utility](#CLIUtil)<br />
 4. [Methods](#Methods)<br />
+4.1. [Method Overview](#MethodOverview)<br />
+4.2. [Method Details](#MethodDetails)<br />
 5. [Extension Methods](#ExtensionMethods)<br />
 6. [Example Go Application](#ExampleGoApp)<br />
 
@@ -34,11 +36,10 @@ btcd comes with a separate utility named `btcctl` which can be used to issue the
 <a name="Methods" />
 ### 4. Methods
 
+<a name="MethodOverview" />
 **Method Overview**<br />
 
 The following is an overview of the RPC methods and their current status.  Click the method name for further details such as parameter and return information.
-
-<a name="MethodsOverview" />
 
 |#|Method|Description|
 |---|------|-----------|
@@ -68,9 +69,9 @@ The following is an overview of the RPC methods and their current status.  Click
 |24|<font color="red">submitblock</font>|<font color="red">Not Yet Implemented</font>|
 |25|verifychain|TODO: Document|
 
+<a name="MethodDetails" />
 **Method Details**<br />
 
-***
 <a name="addnode"/>
 
 |   |   |
@@ -79,7 +80,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Parameters|1. peer (string, required) - ip address and port of the peer to operate on<br />2. command (string, required) - `add` to add a persistent peer, `remove` to remove a peer, or `onetry` to try a single connection to a peer|
 |Description|Attempts to add or remove a peer.|
 |Returns|Nothing|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 ***
 <a name="getbestblockhash"/>
@@ -91,7 +92,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns the hash of the of the best (most recent) block in the longest block chain.|
 |Returns|string|
 |Example Return|`0000000000000001f356adc6b29ab42b59f913a396e170f80190dba615bd1e60`|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 ***
 <a name="getblockcount"/>
@@ -103,7 +104,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns the number of blocks in the longest block chain.|
 |Returns|numeric|
 |Example Return|`276820`|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 ***
 <a name="getblockhash"/>
@@ -115,7 +116,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns hash of the block in best block chain at the given height.|
 |Returns|string|
 |Example Return|`000000000000000096579458d1c0f1531fcfc58d57b4fce51eb177d8d10e784d`|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 ***
 <a name="getconnectioncount"/>
@@ -127,7 +128,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns the number of active connections to other peers|
 |Returns|numeric|
 |Example Return|`8`|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 ***
 <a name="getdifficulty"/>
@@ -139,7 +140,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
 |Returns|numeric|
 |Example Return|`1180923195.260000`|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 ***
 <a name="getgenerate"/>
@@ -151,7 +152,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Return if the server is set to generate coins (mine) or not.|
 |Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
 |Returns|`false` (boolean)|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 ***
 <a name="gethashespersec"/>
@@ -163,7 +164,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns a recent hashes per second performance measurement while generating coins (mining).|
 |Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.</font>|
 |Returns|`0` (numeric)|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 ***
 <a name="getrawmempool"/>
@@ -178,7 +179,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Returns (verbose=true)|`{ (json object)`<br />&nbsp;&nbsp;`"transactionhash": { (json object)`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"size": n, (numeric) transaction size in bytes`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"fee" : n, (numeric) transaction fee in bitcoins`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"time": n, (numeric) local time transaction entered pool in seconds since 1 Jan 1970 GMT`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"height": n, (numeric) block height when transaction entered the pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingpriority": n, (numeric) priority when transaction entered the pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"currentpriority": n, (numeric) current priority`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"depends": [ (json array) unconfirmed transactions used as inputs for this transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`"transactionhash", (string) hash of the parent transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`...`<br />&nbsp;&nbsp;&nbsp;&nbsp;`]`<br />&nbsp;&nbsp;`}, ...`<br />`}`|
 |Example Return (verbose=false)|`[`<br />&nbsp;&nbsp;`"3480058a397b6ffcc60f7e3345a61370fded1ca6bef4b58156ed17987f20d4e7",`<br />&nbsp;&nbsp;`"cbfe7c056a358c3a1dbced5a22b06d74b8650055d5195c1c2469e6b63a41514a"`<br />`]`|
 |Example Return (verbose=true)|`{`<br />&nbsp;&nbsp;`"1697a19cede08694278f19584e8dcc87945f40c6b59a942dd8906f133ad3f9cc": {`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"size": 226,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"fee" : 0.0001,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"time": 1387992789,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"height": 276836,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingpriority": 0,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"currentpriority": 0,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"depends": [`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`"aa96f672fcc5a1ec6a08a94aa46d6b789799c87bd6542967da25a96b2dee0afb",`<br />&nbsp;&nbsp;&nbsp;&nbsp;`]`<br />`}`|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 ***
 <a name="stop"/>
@@ -189,7 +190,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Parameters|None|
 |Description|Shutdown btcd.|
 |Returns|Nothing|
-[Return to Method Overview](#MethodsOverview)<br />
+[Return to Method Overview](#MethodOverview)<br />
 
 
 
