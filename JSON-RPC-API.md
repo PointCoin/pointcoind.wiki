@@ -227,8 +227,8 @@ func main() {
 		log.Fatal(err)
 	}
 
-	// Create a new "getblockcount" command and marshal it into JSON so it
-	// can be sent to the RPC server.
+	// Create a new "getblockcount" command and marshal it into a JSON
+	// byte slice so it can be sent to the RPC server.
 	getBlockCountCmd, err := btcjson.NewGetBlockCountCmd(1)
 	if err != nil {
 		log.Fatal(err)
