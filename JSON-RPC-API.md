@@ -68,6 +68,8 @@ The following is an overview of the RPC methods and their current status.  Click
 |24|<font color="red">submitblock</font>|<font color="red">Not Yet Implemented</font>|
 |25|verifychain|TODO: Document|
 
+**Method Details**<br />
+
 ***
 <a name="addnode"/>
 
