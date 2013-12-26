@@ -7,6 +7,8 @@
 4.1. [Method Overview](#MethodOverview)<br />
 4.2. [Method Details](#MethodDetails)<br />
 5. [Extension Methods](#ExtensionMethods)<br />
+5.1. [Method Overview](#ExtMethodOverview)<br />
+5.2. [Method Details](#ExtMethodDetails)<br />
 6. [Example Go Application](#ExampleGoApp)<br />
 
 <a name="Overview" />
@@ -37,7 +39,7 @@ btcd comes with a separate utility named `btcctl` which can be used to issue the
 ### 4. Methods
 
 <a name="MethodOverview" />
-**Method Overview**<br />
+**4.1 Method Overview**<br />
 
 The following is an overview of the RPC methods and their current status.  Click the method name for further details such as parameter and return information.
 
@@ -70,7 +72,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |25|verifychain|TODO: Document|
 
 <a name="MethodDetails" />
-**Method Details**<br />
+**4.2 Method Details**<br />
 
 <a name="addnode"/>
 
@@ -197,22 +199,26 @@ The following is an overview of the RPC methods and their current status.  Click
 <a name="ExtensionMethods" />
 ### 5. Extension Methods
 
-These methods are methods which are implemented by btcd but not the original bitcoind client:
+<a name="ExtMethodOverview" />
+**5.1 Method Overview**<br />
 
-**Method Table of Contents**<br />
+The following is an overview of the RPC methods which are implemented by btcd, but not the original bitcoind client. Click the method name for further details such as parameter and return information.
 
-<a name="ExtMethodsTOC" />
-1. [debuglevel](#debuglevel)<br />
+|#|Method|Description|
+|---|------|-----------|
+|1|[debuglevel](#debuglevel)|Dynamically changes the debug logging level.|
 
-***
+<a name="ExtMethodDetails" />
+**5.2 Method Details**<br />
+
 <a name="debuglevel"/>
 
 |   |   |
 |---|---|
 |Method|debuglevel|
-|Parameters|_levelspec_ (string)|
+|Parameters|1. _levelspec_ (string)|
 |Description|Dynamically changes the debug logging level.<br />The levelspec can either a debug level or of the form `<subsystem>=<level>,<subsystem2>=<level2>,...`<br />The valid debug levels are `trace`, `debug`, `info`, `warn`, `error`, and `critical`.<br />The valid subsystems are `AMGR`, `BCDB`, `BMGR`, `BTCD`, `CHAN`, `DISC`, `PEER`, `RPCS`, `SCRP`, `SRVR`, and `TXMP`.<br />Additionally, the special keyword `show` can be used to get a list of the available subsystems.|
-|Return Type|string|
+|Returns|string|
 |Example Return|`Done.`|
 |Example `show` Return|`Supported subsystems [AMGR BCDB BMGR BTCD CHAN DISC PEER RPCS SCRP SRVR TXMP]`|
 [Return to Method TOC](#ExtMethodsTOC)<br />
