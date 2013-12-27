@@ -9,7 +9,7 @@ Welcome to the btcd wiki!
 * More to come...
 
 ### Developer Resources
-* [JSON-RPC](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
+* [JSON-RPC Reference](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
 * [Websocket Extensions (Under Construction)](https://github.com/conformal/btcd/wiki/Websocket-Extensions)
 * Conformal Bitcoin-related Go Packages:
   * [btcjson](https://github.com/conformal/btcjson) - Provides an extensive API for controlling and communicating with the client using JSON-RPC calls
