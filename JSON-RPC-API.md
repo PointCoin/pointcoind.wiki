@@ -400,3 +400,18 @@ func main() {
 	}
 }
 ```
+
+Which results in:
+
+```bash
+Hash: 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+Previous Block: 0000000000000000000000000000000000000000000000000000000000000000
+Next Block: 00000000839a8e6886ab5951d76f411475428afc90947ee320161bbf18eb6048
+Merkle root: 4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b
+Timestamp: 2009-01-03 18:15:05 +0000 UTC
+Confirmations: 277290
+Difficulty: 1.000000
+Size (in bytes): 285
+Num transactions: 1
+```
+
