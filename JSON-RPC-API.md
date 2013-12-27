@@ -61,7 +61,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |14|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.|
 |15|getpeerinfo |TODO: Document|
 |16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
-|17|getrawtransaction|TODO: Document|
+|17|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
 |18|<font color="red">getwork</font>|<font color="red">Not Yet Implemented</font>|
 |19|<font color="red">help</font>|<font color="red">Not Yet Implemented</font>|
 |20|<font color="red">ping</font>|<font color="red">Not Yet Implemented</font>|
@@ -181,6 +181,20 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns a recent hashes per second performance measurement while generating coins (mining).|
 |Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.</font>|
 |Returns|`0` (numeric)|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+<a name="getrawtransaction"/>
+
+|   |   |
+|---|---|
+|Method|getrawtransaction|
+|Parameters|1. "transactionhash" (string, required) - the hash of the transaciton<br />2. verbose (boolean, optional, default=false) - specifies the transaction is returned as a JSON object instead of hex-encoded string|
+|Description|Returns information about a transaction given its hash.|
+|Returns (verbose=false)|`"data" (string) hex-encoded bytes of the serialized block`|
+|Returns (verbose=true)||
+|Example Return (verbose=false)|`"010000000104be666c7053ef26c6110597dad1c1e81b5e6be53d17a8b9d0b34772054bac60000000`<br />`008c493046022100cb42f8df44eca83dd0a727988dcde9384953e830b1f8004d57485e2ede1b9c8f`<br />`022100fbce8d84fcf2839127605818ac6c3e7a1531ebc69277c504599289fb1e9058df0141045a33`<br />`76eeb85e494330b03c1791619d53327441002832f4bd618fd9efa9e644d242d5e1145cb9c2f71965`<br />`656e276633d4ff1a6db5e7153a0a9042745178ebe0f5ffffffff0280841e00000000001976a91406`<br />`f1b6703d3f56427bfcfd372f952d50d04b64bd88ac4dd52700000000001976a9146b63f291c295ee`<br />`abd9aee6be193ab2d019e7ea7088ac00000000`<br /><font color="orange">**Newlines added for display purposes.  The actual return does not contain newlines.**</font>|
+|Example Return (verbose=true)||
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
