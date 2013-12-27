@@ -102,7 +102,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |   |   |
 |---|---|
 |Method|getblock|
-|Parameters|1. verbose (boolean, optional, default=true) - specifies the block is returned as a JSON object instead of hex-encoded string<br />2. verbosetx (boolean, optional, default=false) - specifies that each transaction is returned as a JSON object and only applies if the `verbose` flag is true.<font color="orange">**This parameter is a btcd extension**</font>|
+|Parameters|1. block hash (string, required) - the hash of the block<br />2. verbose (boolean, optional, default=true) - specifies the block is returned as a JSON object instead of hex-encoded string<br />3. verbosetx (boolean, optional, default=false) - specifies that each transaction is returned as a JSON object and only applies if the `verbose` flag is true.<font color="orange">**This parameter is a btcd extension**</font>|
 |Description|Returns information about a block given its hash.|
 |Returns (verbose=false)|`"data" (string) hex-encoded bytes of the serialized block`|
 |Returns (verbose=true, verbosetx=false)|`{ (json object)`<br />&nbsp;&nbsp;`"hash": "blockhash",  (string) the hash of the block (same as provided)`<br />&nbsp;&nbsp;`"confirmations": n,  (numeric) the number of confirmations`<br />&nbsp;&nbsp;`"size": n,  (numeric) the size of the block`<br />&nbsp;&nbsp;`"height": n,  (numeric) the height of the block in the block chain`<br />&nbsp;&nbsp;`"version": n,  (numeric) the block version`<br />&nbsp;&nbsp;`"merkleroot": "hash",  (string) root hash of the merkle tree`<br />&nbsp;&nbsp;`"tx": [ (json array of string) the transaction hashes`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"transactionhash",  (string) hash of the parent transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;`...`<br />&nbsp;&nbsp;`]`<br />&nbsp;&nbsp;`"time": n,  (numeric) the block time in seconds since 1 Jan 1970 GMT`<br />&nbsp;&nbsp;`"nonce": n,  (numeric) the block nonce`<br />&nbsp;&nbsp;`"bits", n,  (numeric) the bits which represent the block difficulty`<br />&nbsp;&nbsp;`difficulty: n.nn,  (numeric) the proof-of-work difficulty as a multiple of the minimum difficulty`<br />&nbsp;&nbsp;`"previousblockhash": "hash",  (string) the hash of the previous block`<br />&nbsp;&nbsp;`"nextblockhash": "hash",  (string) the hash of the next block`<br />`}`|
@@ -189,7 +189,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |   |   |
 |---|---|
 |Method|getrawtransaction|
-|Parameters|1. "transactionhash" (string, required) - the hash of the transaciton<br />2. verbose (boolean, optional, default=false) - specifies the transaction is returned as a JSON object instead of hex-encoded string|
+|Parameters|1. transaction hash (string, required) - the hash of the transaciton<br />2. verbose (boolean, optional, default=false) - specifies the transaction is returned as a JSON object instead of hex-encoded string|
 |Description|Returns information about a transaction given its hash.|
 |Returns (verbose=false)|`"data" (string) hex-encoded bytes of the serialized block`|
 |Returns (verbose=true)||
