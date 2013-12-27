@@ -61,7 +61,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |12|[getdifficulty](#getdifficulty)|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
 |13|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
 |14|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.|
-|15|getpeerinfo |TODO: Document|
+|15|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.|
 |16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
 |17|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
 |18|<font color="red">getwork</font>|<font color="red">Not Yet Implemented</font>|
@@ -154,7 +154,7 @@ The following is an overview of the RPC methods and their current status.  Click
 
 |   |   |
 |---|---|
-|Method|getdifficulty
+|Method|getdifficulty|
 |Parameters|None|
 |Description|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
 |Returns|numeric|
@@ -166,7 +166,7 @@ The following is an overview of the RPC methods and their current status.  Click
 
 |   |   |
 |---|---|
-|Method|getgenerate
+|Method|getgenerate|
 |Parameters|None|
 |Description|Return if the server is set to generate coins (mine) or not.|
 |Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
@@ -178,12 +178,25 @@ The following is an overview of the RPC methods and their current status.  Click
 
 |   |   |
 |---|---|
-|Method|gethashespersec
+|Method|gethashespersec|
 |Parameters|None|
 |Description|Returns a recent hashes per second performance measurement while generating coins (mining).|
 |Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.</font>|
 |Returns|`0` (numeric)|
 [Return to Method Overview](#MethodOverview)<br />
+
+***
+<a name="getpeerinfo"/>
+
+|   |   |
+|---|---|
+|Method|getpeerinfo|
+|Parameters|None|
+|Description|Returns data about each connected network peer as an array of json objects.|
+|Returns|`[`<br />&nbsp;&nbsp;`{`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"addr": "host:port",  (string) the ip address and port of the peer`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"services": "00000001",  (string) the services supported by the peer`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"lastrecv": n,  (numeric) time the last message was received in seconds since 1 Jan 1970 GMT`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"lastsend": n,  (numeric) time the last message was sent in seconds since 1 Jan 1970 GMT`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"bytessent": n,  (numeric) total bytes sent`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"bytesrecv": n,  (numeric) total bytes received`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"conntime": n,  (numeric) time the connection was made in seconds since 1 Jan 1970 GMT`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"version": n,  (numeric) the protocol version of the peer`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"subver": "useragent",  (string) the user agent of the peer`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"inbound": true_or_false,  (boolean) `<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingheight": n,  (numeric) the latest block height the peer knew about when the connection was established`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"syncnode": true_or_false,  (boolean) whether or not the peer is the sync peer`<br />&nbsp;&nbsp;`}, ...`<br />`]`|
+|Example Return||
+[Return to Method Overview](#MethodOverview)<br />
+
 
 ***
 <a name="getrawtransaction"/>
