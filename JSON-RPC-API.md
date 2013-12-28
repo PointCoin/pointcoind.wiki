@@ -68,7 +68,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |19|<font color="red">help</font>|<font color="red">Not Yet Implemented</font>|
 |20|<font color="red">ping</font>|<font color="red">Not Yet Implemented</font>|
 |21|sendrawtransaction|TODO: Document|
-|22|setgenerate |TODO: Document|
+|22|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
 |23|[stop](#stop)|Shutdown btcd.|
 |24|<font color="red">submitblock</font>|<font color="red">Not Yet Implemented</font>|
 |25|verifychain|TODO: Document|
@@ -226,6 +226,18 @@ The following is an overview of the RPC methods and their current status.  Click
 |Returns (verbose=true)|`{ (json object)`<br />&nbsp;&nbsp;`"transactionhash": { (json object)`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"size": n, (numeric) transaction size in bytes`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"fee" : n, (numeric) transaction fee in bitcoins`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"time": n, (numeric) local time transaction entered pool in seconds since 1 Jan 1970 GMT`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"height": n, (numeric) block height when transaction entered the pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingpriority": n, (numeric) priority when transaction entered the pool`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"currentpriority": n, (numeric) current priority`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"depends": [ (json array) unconfirmed transactions used as inputs for this transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`"transactionhash", (string) hash of the parent transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`...`<br />&nbsp;&nbsp;&nbsp;&nbsp;`]`<br />&nbsp;&nbsp;`}, ...`<br />`}`|
 |Example Return (verbose=false)|`[`<br />&nbsp;&nbsp;`"3480058a397b6ffcc60f7e3345a61370fded1ca6bef4b58156ed17987f20d4e7",`<br />&nbsp;&nbsp;`"cbfe7c056a358c3a1dbced5a22b06d74b8650055d5195c1c2469e6b63a41514a"`<br />`]`|
 |Example Return (verbose=true)|`{`<br />&nbsp;&nbsp;`"1697a19cede08694278f19584e8dcc87945f40c6b59a942dd8906f133ad3f9cc": {`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"size": 226,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"fee" : 0.0001,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"time": 1387992789,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"height": 276836,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"startingpriority": 0,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"currentpriority": 0,`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"depends": [`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`"aa96f672fcc5a1ec6a08a94aa46d6b789799c87bd6542967da25a96b2dee0afb",`<br />&nbsp;&nbsp;&nbsp;&nbsp;`]`<br />`}`|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+<a name="setgenerate"/>
+
+|   |   |
+|---|---|
+|Method|setgenerate|
+|Parameters|1. generate (boolean, required) - `true` to enable generation, `false` to disable it<br />2. genproclimit (numeric, optional) - the number of processors (cores) to limit generation to or `-1` for unlimited|
+|Description|Set the server to generate coins (mine) or not.|
+|Notes|<font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
+|Returns|Nothing|
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
