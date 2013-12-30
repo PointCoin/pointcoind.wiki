@@ -71,7 +71,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |22|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
 |23|[stop](#stop)|Shutdown btcd.|
 |24|<font color="red">submitblock</font>|<font color="red">Not Yet Implemented</font>|
-|25|verifychain|TODO: Document|
+|25|[verifychain](#verifychain)|Verifies the block chain database.|
 
 <a name="MethodDetails" />
 **4.2 Method Details**<br />
@@ -251,6 +251,18 @@ The following is an overview of the RPC methods and their current status.  Click
 |Returns|`"btcd stopping."` (string)|
 [Return to Method Overview](#MethodOverview)<br />
 
+***
+<a name="verifychain"/>
+
+|   |   |
+|---|---|
+|Method|verifychain|
+|Parameters|1. checklevel (numeric, optional, default=3) - how in-depth the verification is (0=least amount of checks, higher levels are clamped to the highest supported level)<br />2. numblocks (numeric, optional, default=288) - the number of blocks starting from the end of the chain to verify|
+|Description|Verifies the block chain database.<br />The actual checks performed by the `checklevel` parameter is implementation specific.  For btcd this is:<br />`checklevel=0` - Look up each block and ensure it can be loaded from the database.<br />`checklevel=1` - Perform basic context-free sanity checks on each block.|
+|Notes|<font color="orange">Btcd currently only supports `checklevel` 0 and 1, but the default is still 3 for compatibility.  Per the information in the Parameters section above, higher levels are automatically clamped to the highest supported level, so this means the default is effectively 1 for btcd.</font>|
+|Returns|`true` or `false` (boolean)|
+|Example Return|`true`|
+[Return to Method Overview](#MethodOverview)<br />
 
 
 <a name="ExtensionMethods" />
