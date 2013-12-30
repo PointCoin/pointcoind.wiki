@@ -49,7 +49,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |---|------|-----------|
 |1|[addnode](#addnode)|Attempts to add or remove a peer.|
 |2|<font color="red">createrawtransaction</font>|<font color="red">Not Yet Implemented</font>|
-|3|decoderawtransaction|<font color="red">Not Yet Implemented</font>|
+|3|<font color="red">decoderawtransaction</font>|<font color="red">Not Yet Implemented</font>|
 |4|<font color="red">decodescript</font>|<font color="red">Not Yet Implemented</font>|
 |5|<font color="red">getaddednodeinfo</font>|<font color="red">Not Yet Implemented</font>|
 |6|[getbestblockhash](#getbestblockhash)|Returns the hash of the of the best (most recent) block in the longest block chain.|
