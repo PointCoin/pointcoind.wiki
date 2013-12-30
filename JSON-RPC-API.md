@@ -401,7 +401,7 @@ func main() {
 	// type assert it and have access to a full fledged type with properly
 	// typed fields.
 	//
-	// When verbose is set to false in getblock command, a hex-encoded
+	// When verbose is set to false in the getblock command, a hex-encoded
 	// string of the serialized block is returned instead.  This code simply
 	// uses a type switch to select the appropriate result type and acts
 	// accordingly.  To see the string case in action, change the "true"
