@@ -67,7 +67,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |18|<font color="red">getwork</font>|<font color="red">Not Yet Implemented</font>|
 |19|<font color="red">help</font>|<font color="red">Not Yet Implemented</font>|
 |20|<font color="red">ping</font>|<font color="red">Not Yet Implemented</font>|
-|21|sendrawtransaction|TODO: Document|
+|21|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
 |22|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
 |23|[stop](#stop)|Shutdown btcd.|
 |24|<font color="red">submitblock</font>|<font color="red">Not Yet Implemented</font>|
@@ -249,6 +249,19 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Set the server to generate coins (mine) or not.|
 |Notes|<font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
 |Returns|Nothing|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+<a name="sendrawtransaction"/>
+
+|   |   |
+|---|---|
+|Method|sendrawtransaction|
+|Parameters|1. signedhex (string, required) serialized, hex-encoded signed transaction<br />2. allowhighfees (boolean, optional, default=false) whether or not to allow insanely high fees|
+|Description|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.|
+|Notes|<font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
+|Returns|`"hash" (string) the hash of the transaction`|
+|Example Return|`"1697a19cede08694278f19584e8dcc87945f40c6b59a942dd8906f133ad3f9cc"`|
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
