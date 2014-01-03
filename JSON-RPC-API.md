@@ -48,7 +48,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |#|Method|Description|
 |---|------|-----------|
 |1|[addnode](#addnode)|Attempts to add or remove a peer.|
-|2|<font color="red">createrawtransaction</font>|<font color="red">Not Yet Implemented</font>|
+|2|[createrawtransaction](#createrawtransaction)|Returns a new transaction spending the provided inputs and sending to the provided addresses.|
 |3|[decoderawtransaction](#decoderawtransaction)|Returns a JSON object representing the provided serialized, hex-encoded transaction.|
 |4|<font color="red">decodescript</font>|<font color="red">Not Yet Implemented</font>|
 |5|<font color="red">getaddednodeinfo</font>|<font color="red">Not Yet Implemented</font>|
@@ -84,6 +84,17 @@ The following is an overview of the RPC methods and their current status.  Click
 |Parameters|1. peer (string, required) - ip address and port of the peer to operate on<br />2. command (string, required) - `add` to add a persistent peer, `remove` to remove a peer, or `onetry` to try a single connection to a peer|
 |Description|Attempts to add or remove a peer.|
 |Returns|Nothing|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+<a name="createrawtransaction"/>
+
+|   |   |
+|---|---|
+|Method|createrawtransaction|
+|Parameters|1. transaction inputs (string, required) - json array of json objects<br />`[`<br />&nbsp;&nbsp;`{`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"txid": "hash", (string, required) the hash of the input transaction`<br />&nbsp;&nbsp;&nbsp;&nbsp;`"vout": n  (numeric, required) the specific output of the input transaction to redeem`<br />`}, ...`<br />`]`<br />2. addresses (string, required) - json object with addresses as keys and amounts as values<br />`{`<br />&nbsp;&nbsp;`"address": n.nnn (numeric, required) the address to send to as the key and the amount in BTC as the value`<br />&nbsp;&nbsp;`, ...`<br />`}`|
+|Description|Returns a new transaction spending the provided inputs and sending to the provided addresses.<br />The transaction inputs are not signed in the created transaction.  The `signrawtransaction` RPC command provided by wallet must be used to sign the resulting transaction.|
+|Returns|`"transaction" (string) hex-encoded bytes of the serialized transaction`|
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
