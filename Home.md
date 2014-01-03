@@ -2,6 +2,7 @@ Welcome to the btcd wiki!
 
 ### Getting Started
 * Under construction
+* [RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#wiki-ExampleGoApp)
 
 ### Network Configuration
 * [What Ports Are Used by Default?](https://github.com/conformal/btcd/wiki/What-Ports-Are-Used-by-Default%3F)
