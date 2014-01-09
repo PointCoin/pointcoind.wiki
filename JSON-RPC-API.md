@@ -1,4 +1,3 @@
-### This section is under construction
 ### Table of Contents
 1. [Overview](#Overview)<br />
 2. [Authentication](#Authentication)<br />
