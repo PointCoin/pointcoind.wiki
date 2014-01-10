@@ -2,7 +2,7 @@ btcd allows you to bind to specific interfaces.  This allows you to setup config
 
 **NOTE:** The listen flag can be specified multiple times to listen on multiple interfaces as a couple of the examples below illustrate.
 
-Examples:
+Command Line Examples:
 
 |Flags|Comment|
 |----------|------------|
