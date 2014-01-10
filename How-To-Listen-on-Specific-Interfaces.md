@@ -1,4 +1,4 @@
-btcd allows you to bind to specific interfaces.  This allows you to setup configurations with varying levels of complexity.  The listen parameter can be specified on the command line as shown below with the -- prefix or in the configuration file without the -- prefix (as can all long command line options).
+btcd allows you to bind to specific interfaces.  This allows you to setup configurations with varying levels of complexity.  The listen parameter can be specified on the command line as shown below with the -- prefix or in the configuration file without the -- prefix (as can all long command line options).  The configuration file takes one entry per line.
 
 **NOTE:** The listen flag can be specified multiple times to listen on multiple interfaces as a couple of the examples below illustrate.
 
