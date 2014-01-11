@@ -1,6 +1,9 @@
 ### Table of Contents
 1. [Overview](#Overview)<br />
 2. [Client-Only](#Client)<br />
+2.1 [Description](#ClientDescription)<br />
+2.2 [Command Line Example](#ClientCLIExample)<br />
+2.3 [Config File Example](#ClientConfigFileExample)<br />
 3. [Client-Server via Tor Hidden Service](#HiddenService)<br />
 
 <a name="Overview" />
@@ -13,19 +16,24 @@ While it is easier to only run as a client, it is more beneficial to the Bitcoin
 <a name="Client" />
 ### 2. Client-Only
 
+<a name="ClientDescription" />
+**2.1 Description**<br />
+
 Configuring btcd as a Tor client is straightforward.  Assuming you already have Tor installed and working properly, all that typically needs to be done is specify the `--proxy` flag via the btcd command line or specify it in the btcd configuration file.  Typically the Tor proxy address will be 127.0.0.1:9050 (if using standalone Tor) or 127.0.0.1:9150 (if using the Tor Browser Bundle).  If you have Tor configured to require a username and password, you may specify them with the `--proxyuser` and `--proxypass` flags.
 
 By default, btcd assumes the proxy specified with `--proxy` is a Tor proxy and hence will send all traffic, including DNS resolution requests, via the specified proxy.
 
 NOTE: Specifying the `--proxy` flag disables listening by default since you will not be reachable for inbound connections unless you also configure a Tor [hidden service](#HiddenService).
 
-Command Line Example:
+<a name="ClientCLIExample" />
+**2.2 Command Line Example**<br />
 
 ```bash
 $ ./btcd --proxy=127.0.0.1:9050
 ```
 
-Config File Example:
+<a name="ClientConfigFileExample" />
+**2.2 Config File Example**<br />
 
 ```text
 [Application Options]
