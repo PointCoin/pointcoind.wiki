@@ -13,7 +13,7 @@ While it is easier to only run as a client, it is more beneficial to the Bitcoin
 <a name="Client" />
 ### 2. Client-Only
 
-Configuring btcd as a Tor client is straightforward.  Assuming you already have Tor installed and working properly, all that typically needs to be done is specify the `--proxy` flag via the btcd command line or specify it in the btcd configuration file.  Typically the Tor proxy address will be 127.0.0.1:9050 (if using standalone Tor) or 127.0.0.1:9150 (if using the Tor Browser Bundle).  If you have Tor configured to require a username and password, you maybe specify them with the `--proxyuser` and `--proxypass` flags.
+Configuring btcd as a Tor client is straightforward.  Assuming you already have Tor installed and working properly, all that typically needs to be done is specify the `--proxy` flag via the btcd command line or specify it in the btcd configuration file.  Typically the Tor proxy address will be 127.0.0.1:9050 (if using standalone Tor) or 127.0.0.1:9150 (if using the Tor Browser Bundle).  If you have Tor configured to require a username and password, you may specify them with the `--proxyuser` and `--proxypass` flags.
 
 By default, btcd assumes the proxy specified with `--proxy` is a Tor proxy and hence will send all traffic, including DNS resolution requests, via the specified proxy.
 
