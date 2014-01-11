@@ -59,7 +59,7 @@ HiddenServiceDir /var/tor/btcd
 HiddenServicePort 8333 127.0.0.1:8333
 ```
 
-Configuring btcd as a Tor hidden service requires three flags:
+Once Tor is configured to provide the hidden service and you have obtained your .onion address, configuring btcd as a Tor hidden service requires three flags:
 * `--proxy` is needed to identify the Tor (SOCKS 5) proxy to use for outgoing traffic.  This is typically 127.0.0.1:9050.
 * `--listen` is needed to re-enable listening for inbound connections since --proxy disables listening by default
 * `--externalip` is required to set the .onion address that is advertised to other peers
