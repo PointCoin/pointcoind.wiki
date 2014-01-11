@@ -68,7 +68,7 @@ Once Tor is configured to provide the hidden service and you have obtained your 
 **3.2 Command Line Example**<br />
 
 ```bash
-$ ./btcd --proxy=127.0.0.1:9050 --listen=127.0.0.1 --listen=::1 --externalip=fooanon.onion
+$ ./btcd --proxy=127.0.0.1:9050 --listen=127.0.0.1 --externalip=fooanon.onion
 ```
 
 <a name="HiddenServiceConfigFileExample" />
