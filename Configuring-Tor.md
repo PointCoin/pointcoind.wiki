@@ -33,7 +33,7 @@ Config File Example:
 proxy=127.0.0.1:9050
 ```
 
-<a name="Hidden Service" />
+<a name="HiddenService" />
 ### 3. Client-Server via Tor Hidden Service
 
 Under construction
