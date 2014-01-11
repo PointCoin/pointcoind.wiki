@@ -33,7 +33,7 @@ $ ./btcd --proxy=127.0.0.1:9050
 ```
 
 <a name="ClientConfigFileExample" />
-**2.2 Config File Example**<br />
+**2.3 Config File Example**<br />
 
 ```text
 [Application Options]
