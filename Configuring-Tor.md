@@ -8,11 +8,15 @@
 3.1 [Description](#HiddenServiceDescription)<br />
 3.2 [Command Line Example](#HiddenServiceCLIExample)<br />
 3.3 [Config File Example](#HiddenServiceConfigFileExample)<br />
+4. [Bridge Mode (Not Anonymous)](#Bridge)<br />
+4.1 [Description](#BridgeDescription)<br />
+4.2 [Command Line Example](#BridgeCLIExample)<br />
+4.3 [Config File Example](#BridgeConfigFileExample)<br />
 
 <a name="Overview" />
 ### 1. Overview
 
-btcd provides full support for anonymous networking via the [Tor Project](https://www.torproject.org/), including [client-only](#Client) and [hidden service](#HiddenService) configurations.
+btcd provides full support for anonymous networking via the [Tor Project](https://www.torproject.org/), including [client-only](#Client) and [hidden service](#HiddenService) configurations.  In addition, btcd supports a hybrid, [bridge mode](#Bridge) which is not anonymous, but allows it to operate as a bridge between regular nodes and hidden service nodes without routing the regular connections through Tor.
 
 While it is easier to only run as a client, it is more beneficial to the Bitcoin network to run as both a client and a server so others may connect to you to as you are connecting to them.  We recommend you take the time to setup a Tor hidden service for this reason.
 
@@ -80,5 +84,33 @@ $ ./btcd --proxy=127.0.0.1:9050 --listen=127.0.0.1 --externalip=fooanon.onion
 proxy=127.0.0.1:9050
 listen=127.0.0.1
 externalip=fooanon.onion
+```
+
+<a name="Bridge" />
+### 4. Bridge Mode (Not Anonymous)
+
+<a name="BridgeDescription" />
+**4.1 Description**<br />
+
+btcd provides support for operating as a bridge between regular nodes and hidden service nodes.  In particular this means only traffic which is directed to or from a .onion address is sent through Tor while other traffic is sent normally.  _As a result, this mode is **NOT** anonymous._
+
+This mode works by specifying an onion-specific proxy, which is pointed at Tor, by using the `--onion` flag via the btcd command line or in the btcd configuration file.  If you have Tor configured to require a username and password, you may specify them with the `--onionuser` and `--onionpass` flags.
+
+NOTE: This mode will also work in conjunction with a hidden service which means you could accept inbound connections both via the normal network and to your hidden service through the Tor network.  To enable enable your hidden service in bridge mode, you only need to specify your hidden service's .onion address via the `--externalip` flag since traffic to and from .onion addresses are already routed via Tor due to the `--onion` flag.
+
+<a name="BridgeCLIExample" />
+**4.2 Command Line Example**<br />
+
+```bash
+$ ./btcd --onion=127.0.0.1:9050
+```
+
+<a name="BridgeConfigFileExample" />
+**4.3 Config File Example**<br />
+
+```text
+[Application Options]
+
+onion=127.0.0.1:9050
 ```
 
