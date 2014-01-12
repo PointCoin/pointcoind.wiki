@@ -56,7 +56,7 @@ proxy=127.0.0.1:9050
 
 The first step is to configure Tor to provide a hidden service.  Documentation for this can be found on the Tor project website [here](https://www.torproject.org/docs/tor-hidden-service.html.en).  However, there is no need to install a web server locally as the linked instructions discuss since btcd will act as the server.
 
-In short, the instructions linked above entail modify your `torrc` file to add something similar to the following, restarting Tor, and opening the `hostname` file in the `HiddenServiceDir` to obtain your hidden service .onion address.
+In short, the instructions linked above entail modifying your `torrc` file to add something similar to the following, restarting Tor, and opening the `hostname` file in the `HiddenServiceDir` to obtain your hidden service .onion address.
 
 ```text
 HiddenServiceDir /var/tor/btcd
