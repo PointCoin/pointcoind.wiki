@@ -8,6 +8,8 @@ This page is currently under construction.
 3. [Notifications](#Notifications)<br />
 3.1. [Notification Overview](#NotificationOverview)<br />
 3.2. [Notification Details](#NotificationDetails)<br />
+4. [Example Go Applications](#ExampleGoApplications)<br />
+4.1. [Rescan and blockconnected](#RescanAndBlockconnected)<br />
 
 <a name="Overview" />
 ### 1. Overview
@@ -171,3 +173,141 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |Description|Notifies a client when an outpoint requested with a notifyspent request is spent by a transaction appearing in a block connected to the main chain.|
 |Example|Example txspent notification for mainnet outpoint 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad:0 after being spent by transaction 4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece (newlines added for readability):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "txspent",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad",`<br />&nbsp;&nbsp;&nbsp;`0,`<br />&nbsp;&nbsp;&nbsp;`"4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece"`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null,`<br />`}`|
 [Return to Notification Overview](#NotificationOverview)<br />
+
+<a name="ExampleGoApplications" />
+### 4. Example Go Applications
+
+<a name="RescanAndBlockconnected" />
+**Rescan and blockconnected**</br>
+
+The following Go application shows how to open a btcd websocket connection and send/receive messages to/from btcd.  A rescan request is created for a single address, and notification handlers are set up for the processedtx (sent as a rescan result) and blockconnected notification.
+
+```Go
+package main
+
+import (
+	"code.google.com/p/go.net/websocket"
+	"crypto/tls"
+	"crypto/x509"
+	"encoding/base64"
+	"fmt"
+	"github.com/conformal/btcjson"
+	"github.com/conformal/btcws"
+	"io/ioutil"
+	"log"
+)
+
+func main() {
+	// Read certificates for TLS connection.
+	certs, err := ioutil.ReadFile("/path/to/btcd/appdata/rpc.cert")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Open websocket connection to mainnet btcd.
+	ws, err := BtcdWS("localhost:8334", certs, "user", "pass")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Receive replies/notifications from btcd and send across
+	// a channel to handle from another goroutine.
+	marshaledReplies := make(chan []byte)
+	go func() {
+		var b []byte
+		err := websocket.Message.Receive(ws, &b)
+		if err != nil {
+			log.Fatalf("cannot receive btcd message: %v", err)
+		}
+
+		marshaledReplies <- b
+	}()
+
+	// Send commands received from a channel to btcd.
+	sendCmd := make(chan btcjson.Cmd)
+	go func() {
+		for cmd := range sendCmd {
+			mcmd, err := cmd.MarshalJSON()
+			if err != nil {
+				log.Printf("cannot marshal request: %v", err)
+				continue
+			}
+			err = websocket.Message.Send(ws, mcmd)
+			if err != nil {
+				log.Printf("cannot send request: %v", err)
+				continue
+			}
+			log.Printf("sent %v request with id %v\n", cmd.Method(), cmd.Id())
+		}
+	}()
+
+	// Marshal and send a rescan request (starting at block height 276000)
+	// for a single address.
+	addrs := map[string]struct{}{
+		"17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH": struct{}{},
+	}
+	rescanCmd, err := btcws.NewRescanCmd(0, 276000, addrs)
+	if err == nil {
+		sendCmd <- rescanCmd
+	}
+
+	// Wait for and handle btcd notifications.
+	for {
+		reply := <-marshaledReplies
+
+		// Try unmarshaling as a notification.  btcjson.Cmds
+		// with no IDs are notifications.
+		if n, err := btcjson.ParseMarshaledCmd(reply); err == nil {
+			if n.Id() != nil {
+				log.Printf("received a request")
+				continue
+			}
+			switch cn := n.(type) {
+			case *btcws.BlockConnectedNtfn:
+				log.Printf("block %v connected at height %v", cn.Hash, cn.Height)
+
+			case *btcws.ProcessedTxNtfn: // from a rescan request
+				log.Printf("rescanned block %v includes outpoint %v:%v to %v",
+					cn.BlockHash, cn.TxID, cn.TxOutIndex, cn.Receiver)
+			}
+		}
+
+		// Should be a response.  Real code would unmashal as one,
+		// check the id, and pass to a handler specific for the
+		// expected result.
+	}
+}
+
+// BtcdWS opens a websocket connection to a btcd instance.
+func BtcdWS(connect string, certificates []byte, user, pass string) (*websocket.Conn, error) {
+	url := fmt.Sprintf("wss://%s/wallet", connect)
+	config, err := websocket.NewConfig(url, "https://localhost/")
+	if err != nil {
+		return nil, err
+	}
+
+	// btcd uses a self-signed TLS certifiate which is used as the CA.
+	pool := x509.NewCertPool()
+	pool.AppendCertsFromPEM(certificates)
+	config.TlsConfig = &tls.Config{
+		RootCAs:    pool,
+		MinVersion: tls.VersionTLS12,
+	}
+
+	// btcd requires basic authorization, so set the Authorization header.
+	login := user + ":" + pass
+	auth := "Basic " + base64.StdEncoding.EncodeToString([]byte(login))
+	config.Header.Add("Authorization", auth)
+
+	// Dial connection.
+	return websocket.DialConfig(config)
+}
+```
+
+Example output:
+
+```
+2014/01/13 17:02:16 sent rescan request with id 0
+2014/01/13 17:02:17 rescanned block 0000000000000002ef165b60dc2b602e173d53a185660eeee28ef09c227e97c1 includes outpoint 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad:0 to 17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH
+2014/01/13 17:03:00 Block 0000000000000000b876330236b9f27ad6676f93756ddb59a028e2b84ae2991a connected at height 280358
+```
