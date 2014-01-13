@@ -103,8 +103,8 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 
 |#|Method|Description|
 |---|------|-----------|
-|1|[blockconnected](#blockconnected)||
-|2|[blockdisconnected](#blockdisconnected)||
-|3|[processedtx](#processedtx)||
-|4|[txmined](#txmined)||
-|5|[txspent](#txspent)||
+|1|[blockconnected](#blockconnected)|Block connected to the main chain.|
+|2|[blockdisconnected](#blockdisconnected)|Block disconnected from the main chain.|
+|3|[processedtx](#processedtx)|Processed a transaction output spending to a wallet address.|
+|4|[txmined](#txmined)|Processed a block containing a transaction sent from a wallet.|
+|5|[txspent](#txspent)|Processed a block containing a transaction that spends a requested outpoint.|
