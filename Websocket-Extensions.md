@@ -21,7 +21,7 @@ This API should be considered a work in progress, incomplete, and susceptible to
 <a name="RequestOverview" />
 **2.1 Request Overview**<br />
 
-The following is an overview of the RPC methods and their current status.  Click the method name for further details such as parameter and return information.
+The following is an overview of the RPC extension requests available to websocket connections.  Click the method name for further details such as parameter and return information.
 
 |#|Method|Description|
 |---|------|-----------|
