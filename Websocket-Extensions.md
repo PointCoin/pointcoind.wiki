@@ -11,7 +11,7 @@ This page is currently under construction.
 ### 1. Overview
 btcd includes RPC extensions to the standard [JSON-RPC API](JSON RPC API).  Currently, these extensions are only available for use when using RPC over a websocket connection.  In their current state, these extensions have been added to fill features found missing by the standard API while developing [btcwallet](https://github.com/conformal/btcwallet), a separate wallet daemon for btcd.
 
-This API should be considered a work in progress, incomplete, and susceptible to changes.
+This API should be considered a work in progress, incomplete, and susceptible to changes (both additions and removals).
 
 <a name="Methods" />
 ### 2. Methods
