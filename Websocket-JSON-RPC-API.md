@@ -2,9 +2,9 @@ This page is currently under construction.
 
 ### Table of Contents
 1. [Overview](#Overview)<br />
-2. [Requests](#Requests)<br />
-2.1. [Request Overview](#RequestOverview)<br />
-2.2. [Request Details](#RequestDetails)<br />
+2. [Extension Requests](#ExtensionRequests)<br />
+2.1. [Extension Request Overview](#ExtensionRequestOverview)<br />
+2.2. [Extension Request Details](#ExtensionRequestDetails)<br />
 3. [Notifications](#Notifications)<br />
 3.1. [Notification Overview](#NotificationOverview)<br />
 3.2. [Notification Details](#NotificationDetails)<br />
@@ -13,15 +13,19 @@ This page is currently under construction.
 
 <a name="Overview" />
 ### 1. Overview
-btcd includes RPC extensions to the standard [JSON-RPC API](JSON RPC API).  Currently, these extensions are only available for use when using RPC over a websocket connection.  In their current state, these extensions have been added to fill features found missing by the standard API while developing [btcwallet](https://github.com/conformal/btcwallet), a separate wallet daemon for btcd.
+In addition to legacy RPC using HTTP POST, btcd provides additional support for RPC over websockets.  Websockets are the preferred transport for btcd RPC and are used in applications such as [btcwallet](https://github.com/conformal/btcwallet) for inter-process communication.
 
-This API should be considered a work in progress, incomplete, and susceptible to changes (both additions and removals).
+Websocket RPC, like the legacy RPC API, is performed using requests and responses following the [JSON-RPC specification](http://json-rpc.org/wiki/specification).  btcd includes partial support for the JSON-RPC API implemented by bitcoind.  Please reference the [JSON-RPC API](JSON RPC API) for documentation on btcd legacy command support.
 
-<a name="Requests" />
-### 2. Requests
+All implemented legacy RPC requests are also available for use by websocket connections, with the only difference being that all requests and responses are sent asynchronously.  In addition to the legacy API, an extension API has been developed that is exclusive to clients using websockets.  In their current state, this API attempts to cover features found missing in the legacy API during the development of [btcwallet](https://github.com/conformal/btcwallet).
 
-<a name="RequestOverview" />
-**2.1 Request Overview**<br />
+The extension API should be considered a work in progress, incomplete, and susceptible to changes (both additions and removals).
+
+<a name="Extension Requests" />
+### 2. Extension Requests
+
+<a name="Extension RequestOverview" />
+**2.1 Extension Request Overview**<br />
 
 The following is an overview of the RPC extension requests available to websocket connections.  Click the method name for further details such as parameter and return information.
 
@@ -33,8 +37,8 @@ The following is an overview of the RPC extension requests available to websocke
 |4|[notifyspent](#notifyspent)|Send notification when a txout is spent.|
 |5|[rescan](#rescan)|Rescan blockchain for transactions to addresses.|
 
-<a name="RequestDetails" />
-**2.2 Request Details**<br />
+<a name="ExtensionRequestDetails" />
+**2.2 Extension Request Details**<br />
 
 <a name="getbestblock"/>
 
@@ -44,7 +48,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Parameters|None|
 |Description|Get block height and hash of best block in the main chain.|
 |Returns|`{ (json object)`<br />&nbsp;`"hash": "data",  (string) the hex-encoded bytes of the best block hash`<br />&nbsp;`"height": n,  (numeric) the block height of the best block`<br />`}`|
-[Return to Request Overview](#RequestOverview)<br />
+[Return to Request Overview](#ExtensionRequestOverview)<br />
 
 ***
 
@@ -57,7 +61,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Description|Get bitcoin network btcd is running on.|
 |Returns|numeric|
 |Example Return|`3652501241` (mainnet)<br />`118034699` (testnet3)|
-[Return to Request Overview](#RequestOverview)<br />
+[Return to Request Overview](#ExtensionRequestOverview)<br />
 
 ***
 
@@ -69,7 +73,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Parameters|1. Addresses (JSON array, required)<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`|
 |Description|Send a processedtx notification when a mempool or attached block transaction's txout spends to any number of addresses.|
 |Returns|Nothing|
-[Return to Request Overview](#RequestOverview)<br />
+[Return to Request Overview](#ExtensionRequestOverview)<br />
 
 ***
 
@@ -81,7 +85,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Parameters|1. Txid (string, required) the hex-encoded bytes of the outpoint transaction hash<br />2. Index (numeric, required) the txout index of the outpoint|
 |Description|Send a txspent notification when a block is attached with a transaction that spends a given outpoint.|
 |Returns|Nothing|
-[Return to Request Overview](#RequestOverview)<br />
+[Return to Request Overview](#ExtensionRequestOverview)<br />
 
 ***
 
@@ -93,7 +97,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Parameters|1. BeginBlock (numeric, required) block height to begin rescanning from<br />2. Addresses (JSON object, required)<br />&nbsp;`{ (JSON object)`<br />&nbsp;&nbsp;`"bitcoinaddress": null,`<br />&nbsp;&nbsp;`...`<br />&nbsp;`}`<br />3. EndBlock (numeric, option) height of final block to rescan|
 |Description|Rescan blockchain for transactions to addresses, starting at block height BeginBlock and ending at height EndBlock.  If EndBlock is omitted, the rescan continues through the best block in the main chain.  Rescan results are sent as processedtx notifications.  This call returns once the rescan completes.|
 |Returns|Nothing|
-[Return to Request Overview](#RequestOverview)<br />
+[Return to Request Overview](#ExtensionRequestOverview)<br />
 
 <a name="Notifications" />
 ### 3. Notifications
