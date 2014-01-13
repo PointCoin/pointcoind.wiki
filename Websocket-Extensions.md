@@ -86,7 +86,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |   |   |
 |---|---|
 |Method|rescan|
-|Parameters|`[ (json array)`<br />&nbsp;`"hash", (string) the hex-encoded bytes of the outpoint transaction hash`<br />&nbsp;`index, (numeric) txout index`<br />`]`|
-|Description|Send a txspent notification when a block is attached with a transaction that spends a given outpoint.|
+|Parameters|1. BeginBlock (numeric, required) block height to begin rescanning from<br />2. Addresses (JSON object, required)<br />3. EndBlock (numeric, option) height of final block to rescan|
+|Description|Rescan blockchain for transactions to addresses, starting at block height BeginBlock and ending at height EndBlock.  If EndBlock is omitted, the rescan continues through the best block in the main chain.  Rescan results are sent as processedtx notifications.  This call returns once the rescan completes.|
 |Returns|Nothing|
 [Return to Method Overview](#MethodOverview)<br />
