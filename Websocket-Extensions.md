@@ -2,9 +2,9 @@ This page is currently under construction.
 
 ### Table of Contents
 1. [Overview](#Overview)<br />
-2. [Methods](#Methods)<br />
-2.1. [Method Overview](#MethodOverview)<br />
-2.2. [Method Details](#MethodDetails)<br />
+2. [Requests](#Requests)<br />
+2.1. [Request Overview](#RequestOverview)<br />
+2.2. [Request Details](#RequestDetails)<br />
 3. [Notifications](#Notifications)<br />
 3.1. [Notification Overview](#NotificationOverview)<br />
 3.2. [Notification Details](#NotificationDetails)<br />
@@ -15,11 +15,11 @@ btcd includes RPC extensions to the standard [JSON-RPC API](JSON RPC API).  Curr
 
 This API should be considered a work in progress, incomplete, and susceptible to changes (both additions and removals).
 
-<a name="Methods" />
-### 2. Methods
+<a name="Requests" />
+### 2. Requests
 
-<a name="MethodOverview" />
-**2.1 Method Overview**<br />
+<a name="RequestOverview" />
+**2.1 Request Overview**<br />
 
 The following is an overview of the RPC methods and their current status.  Click the method name for further details such as parameter and return information.
 
@@ -31,8 +31,8 @@ The following is an overview of the RPC methods and their current status.  Click
 |4|[notifyspent](#notifyspent)|Send notification when a txout is spent.|
 |5|[rescan](#rescan)|Rescan blockchain for transactions to addresses.|
 
-<a name="MethodDetails" />
-**2.2 Method Details**<br />
+<a name="RequestDetails" />
+**2.2 Request Details**<br />
 
 <a name="getbestblock"/>
 
