@@ -24,7 +24,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |#|Method|Description|
 |---|------|-----------|
 |1|[getbestblock](#getbestblock)|Get block height and hash of best block in the main chain.|
-|2|[getcurrentnet](#getcurrentnet)|Get bitcoin network btcd is operating with.|
+|2|[getcurrentnet](#getcurrentnet)|Get bitcoin network btcd is running on.|
 |3|[notifynewtxs](#notifynewtxs)|Send notifications when a txout spends to an address.|
 |4|[notifyspent](#notifyspent)|Send notification when a txout is spent.|
 |5|[rescan](#rescan)|Rescan blockchain for transactions to addresses.|
@@ -40,6 +40,19 @@ The following is an overview of the RPC methods and their current status.  Click
 |Parameters|None|
 |Description|Get block height and hash of best block in the main chain.|
 |Returns|`{ (json object)`<br />&nbsp;`"hash": "data",  (string) the hex-encoded bytes of the best block hash`<br />&nbsp;`"height": n,  (numeric) the block height of the best block`<br />`}`|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+
+<a name="getcurrentnet"/>
+
+|   |   |
+|---|---|
+|Method|getcurrentnet|
+|Parameters|None|
+|Description|Get bitcoin network btcd is running on.|
+|Returns|numeric|
+|Example Return|`3652501241` (mainnet)<br />`118034699` (testnet3)|
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
