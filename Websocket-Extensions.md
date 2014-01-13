@@ -96,6 +96,8 @@ The following is an overview of the RPC extension requests available to websocke
 <a name="Notifications" />
 ### 3. Notifications
 
+btcd uses standard JSON-RPC notifications to notify clients of changes, rather than requiring clients to poll btcd for updates.  JSON-RPC notifications are a subset of requests, but do not contain an ID.  The notification type is categorized by the `method` field, and additional details are sent as a JSON array in the `params` field.
+
 <a name="NotificationOverview" />
 **3.1 Notification Overview**<br />
 
@@ -119,6 +121,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |Method|blockconnected|
 |Parameters|1. BlockHash (string) hex-encoded bytes of the attached block hash<br />2. BlockHeight (numeric) height of the attached block|
 |Description|Notifies when a block has been added to the main chain.  Notification is sent to all connected clients.|
+|Example|Example blockconnected notification for mainnet block 280330 (newlines added for readiblity):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "blockconnected",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"4cbdfe387f4df44b914e464ca79838a8ab777b3214dbffd",`<br />&nbsp;&nbsp;&nbsp;`280330`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null,`<br />`}`|
 [Return to Notification Overview](#NotificationOverview)<br />
 
 ***
