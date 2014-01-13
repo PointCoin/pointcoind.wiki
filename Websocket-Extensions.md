@@ -32,7 +32,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |5|[rescan](#rescan)|Rescan blockchain for transactions to addresses.|
 
 <a name="MethodDetails" />
-**4.2 Method Details**<br />
+**2.2 Method Details**<br />
 
 <a name="getbestblock"/>
 
@@ -108,3 +108,28 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |3|[processedtx](#processedtx)|Processed a transaction output spending to a wallet address.|
 |4|[txmined](#txmined)|Processed a block containing a transaction sent from a wallet.|
 |5|[txspent](#txspent)|Processed a block containing a transaction that spends a requested outpoint.|
+
+<a name="NotificationDetails" />
+**3.2 Notification Details**<br />
+
+<a name="blockconnected"/>
+
+|   |   |
+|---|---|
+|Method|blockconnected|
+|Parameters|1. BlockHash (string) hex-encoded bytes of the attached block hash<br />2. BlockHeight (numeric) height of the attached block|
+|Description|Notifies when a block has been added to the main chain.  Notification is sent to all connected clients.|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+
+<a name="blockdisconnected"/>
+
+|   |   |
+|---|---|
+|Method|blockdisconnected|
+|Parameters|1. BlockHash (string) hex-encoded bytes of the disconnected block hash<br />2. BlockHeight (numeric) height of the disconnected block|
+|Description|Notifies when a block has been removed from the main chain.  Notification is sent to all connected clients.|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
