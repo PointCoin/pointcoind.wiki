@@ -68,3 +68,15 @@ The following is an overview of the RPC methods and their current status.  Click
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
+
+<a name="notifyspent"/>
+
+|   |   |
+|---|---|
+|Method|notifyspent|
+|Parameters|`[ (json array)`<br />&nbsp;`"hash", (string) the hex-encoded bytes of the outpoint transaction hash`<br />&nbsp;`index, (numeric) txout index`<br />`]`|
+|Description|Send a txspent notification when a block is attached with a transaction that spends a given outpoint.|
+|Returns|Nothing|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
