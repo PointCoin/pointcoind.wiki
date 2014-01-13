@@ -13,7 +13,7 @@ This page is currently under construction.
 
 <a name="Overview" />
 ### 1. Overview
-In addition to legacy RPC using HTTP POST, btcd provides additional support for RPC over websockets.  Websockets are the preferred transport for btcd RPC and are used in applications such as [btcwallet](https://github.com/conformal/btcwallet) for inter-process communication.
+In addition to legacy RPC using HTTP POST, btcd provides additional support for RPC over websockets.  Websockets are the preferred transport for btcd RPC and are used by applications such as [btcwallet](https://github.com/conformal/btcwallet) for inter-process communication with btcd.
 
 Websocket RPC, like the legacy RPC API, is performed using requests and responses following the [JSON-RPC specification](http://json-rpc.org/wiki/specification).  btcd includes partial support for the JSON-RPC API implemented by bitcoind.  Please reference the [JSON-RPC API](JSON RPC API) for documentation on btcd legacy command support.
 
