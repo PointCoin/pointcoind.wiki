@@ -6,6 +6,8 @@ This page is currently under construction.
 2.1. [Method Overview](#MethodOverview)<br />
 2.2. [Method Details](#MethodDetails)<br />
 3. [Notifications](#Notifications)<br />
+3.1. [Notification Overview](#NotificationOverview)<br />
+3.2. [Notification Details](#NotificationDetails)<br />
 
 <a name="Overview" />
 ### 1. Overview
@@ -90,3 +92,19 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Rescan blockchain for transactions to addresses, starting at block height BeginBlock and ending at height EndBlock.  If EndBlock is omitted, the rescan continues through the best block in the main chain.  Rescan results are sent as processedtx notifications.  This call returns once the rescan completes.|
 |Returns|Nothing|
 [Return to Method Overview](#MethodOverview)<br />
+
+<a name="Notifications" />
+### 3. Notifications
+
+<a name="NotificationOverview" />
+**3.1 Notification Overview**<br />
+
+The following is an overview of the JSON-RPC notifications used for websocket connections.  Click the method name for further details of the context(s) in which they are sent and their parameters.
+
+|#|Method|Description|
+|---|------|-----------|
+|1|[blockconnected](#blockconnected)||
+|2|[blockdisconnected](#blockdisconnected)||
+|3|[processedtx](#processedtx)||
+|4|[txmined](#txmined)||
+|5|[txspent](#txspent)||
