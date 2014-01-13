@@ -1,1 +1,45 @@
-## Under construction
+This page is currently under construction.
+
+### Table of Contents
+1. [Overview](#Overview)<br />
+2. [Methods](#Methods)<br />
+2.1. [Method Overview](#MethodOverview)<br />
+2.2. [Method Details](#MethodDetails)<br />
+3. [Notifications](#Notifications)<br />
+
+<a name="Overview" />
+### 1. Overview
+btcd includes RPC extensions to the standard [JSON-RPC API](JSON RPC API).  Currently, these extensions are only available for use when using RPC over a websocket connection.  In their current state, these extensions have been added to fill features found missing by the standard API while developing [btcwallet](https://github.com/conformal/btcwallet), a separate wallet daemon for btcd.
+
+This API should be considered a work in progress, incomplete, and susceptible to changes.
+
+<a name="Methods" />
+### 2. Methods
+
+<a name="MethodOverview" />
+**2.1 Method Overview**<br />
+
+The following is an overview of the RPC methods and their current status.  Click the method name for further details such as parameter and return information.
+
+|#|Method|Description|
+|---|------|-----------|
+|1|[getbestblock](#getbestblock)|Get block height and hash of best block in the main chain.|
+|2|[getcurrentnet](#getcurrentnet)|Get bitcoin network btcd is operating with.|
+|3|[notifynewtxs](#notifynewtxs)|Send notifications when a txout spends to an address.|
+|4|[notifyspent](#notifyspent)|Send notification when a txout is spent.|
+|5|[rescan](#rescan)|Rescan blockchain for transactions to addresses.|
+
+<a name="MethodDetails" />
+**4.2 Method Details**<br />
+
+<a name="getbestblock"/>
+
+|   |   |
+|---|---|
+|Method|getbestblock|
+|Parameters|None|
+|Description|Get block height and hash of best block in the main chain.|
+|Returns|`{ (json object)`<br />&nbsp;`"hash": "data",  (string) the hex-encoded bytes of the best block hash`<br />&nbsp;`"height": n,  (numeric) the block height of the best block`<br />`}`|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
