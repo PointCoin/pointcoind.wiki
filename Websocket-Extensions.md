@@ -42,7 +42,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Parameters|None|
 |Description|Get block height and hash of best block in the main chain.|
 |Returns|`{ (json object)`<br />&nbsp;`"hash": "data",  (string) the hex-encoded bytes of the best block hash`<br />&nbsp;`"height": n,  (numeric) the block height of the best block`<br />`}`|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Request Overview](#RequestOverview)<br />
 
 ***
 
@@ -55,7 +55,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Description|Get bitcoin network btcd is running on.|
 |Returns|numeric|
 |Example Return|`3652501241` (mainnet)<br />`118034699` (testnet3)|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Request Overview](#RequestOverview)<br />
 
 ***
 
@@ -67,7 +67,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Parameters|1. Addresses (JSON array, required)<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`|
 |Description|Send a processedtx notification when a mempool or attached block transaction's txout spends to any number of addresses.|
 |Returns|Nothing|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Request Overview](#RequestOverview)<br />
 
 ***
 
@@ -79,7 +79,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Parameters|1. Txid (string, required) the hex-encoded bytes of the outpoint transaction hash<br />2. Index (numeric, required) the txout index of the outpoint|
 |Description|Send a txspent notification when a block is attached with a transaction that spends a given outpoint.|
 |Returns|Nothing|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Request Overview](#RequestOverview)<br />
 
 ***
 
@@ -91,7 +91,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Parameters|1. BeginBlock (numeric, required) block height to begin rescanning from<br />2. Addresses (JSON object, required)<br />&nbsp;`{ (JSON object)`<br />&nbsp;&nbsp;`"bitcoinaddress": null,`<br />&nbsp;&nbsp;`...`<br />&nbsp;`}`<br />3. EndBlock (numeric, option) height of final block to rescan|
 |Description|Rescan blockchain for transactions to addresses, starting at block height BeginBlock and ending at height EndBlock.  If EndBlock is omitted, the rescan continues through the best block in the main chain.  Rescan results are sent as processedtx notifications.  This call returns once the rescan completes.|
 |Returns|Nothing|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Request Overview](#RequestOverview)<br />
 
 <a name="Notifications" />
 ### 3. Notifications
@@ -119,7 +119,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |Method|blockconnected|
 |Parameters|1. BlockHash (string) hex-encoded bytes of the attached block hash<br />2. BlockHeight (numeric) height of the attached block|
 |Description|Notifies when a block has been added to the main chain.  Notification is sent to all connected clients.|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Notification Overview](#NotificationOverview)<br />
 
 ***
 
@@ -130,7 +130,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |Method|blockdisconnected|
 |Parameters|1. BlockHash (string) hex-encoded bytes of the disconnected block hash<br />2. BlockHeight (numeric) height of the disconnected block|
 |Description|Notifies when a block has been removed from the main chain.  Notification is sent to all connected clients.|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Notification Overview](#NotificationOverview)<br />
 
 ***
 
@@ -141,7 +141,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |Method|processedtx|
 |Parameters|1. Receiver (string) address the txout spends to<br />2. Amount (numeric) amount spent by the txout<br />3. TxID (string) hex-encoded bytes of the transaction hash<br />4. TxOutIndex (numeric) index of the transaction output<br />5. PkScript (string) hex-encoded bytes of the txout's pubkey script<br />6. BlockHash (string) hex-encoded bytes of the block hash this transaction output appears in<br />7. BlockHeight (numeric) block height of block this transaction output appears in<br />8. BlockIndex (numeric) transaction index for block this transaction output appears in<br />9. BlockTime (numeric) unix time of block this transaction output appears in<br />10. Spent (boolean) whether this transaction output is currently spent by another validated transaction|
 |Description|Notifies a client when a transaction is processed that outputs to a requested address.  One processedtx notification is sent per transaction output.  If a transaction is processed without belonging in a block (for example, accepting a transaction to the btcd mempool) all Block* parameters will be set to their zero values, except for BlockHeight which is set to -1.|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Notification Overview](#NotificationOverview)<br />
 
 ***
 
@@ -152,7 +152,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |Method|txmined|
 |Parameters|1. TxID (string) hex-encoded bytes of the transaction hash<br />2. BlockHash (string) hex-encoded bytes of the block hash this transaction appears in<br />3. BlockHeight (numeric) block height of block this transaction appears in<br />4. BlockTime (numeric) unix time of block this transaction appears in<br />5. Index (numeric) transaction index for block this transaction appears in|
 |Description|Notifies a client after a transaction sent with the `sendrawtransaction` standard RPC request is mined into a block and attached to the main chain.|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Notification Overview](#NotificationOverview)<br />
 
 ***
 
@@ -163,4 +163,4 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |Method|txspent|
 |Parameters|1. TxID (string) hex-encoded bytes of the transaction hash of the spent outpoint<br />2. TxOutIndex (numeric) transaction output index of the spent outpoint.<br />3. SpendingTx (string) hex-encoded bytes of the txid of the transaction spending this outpoint|
 |Description|Notifies a client when an outpoint requested with a notifyspent request is spent by a transaction appearing in a block connected to the main chain.|
-[Return to Method Overview](#MethodOverview)<br />
+[Return to Notification Overview](#NotificationOverview)<br />
