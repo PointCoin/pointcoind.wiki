@@ -86,7 +86,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |   |   |
 |---|---|
 |Method|rescan|
-|Parameters|1. BeginBlock (numeric, required) block height to begin rescanning from<br />2. Addresses (JSON object, required)<br />3. EndBlock (numeric, option) height of final block to rescan|
+|Parameters|1. BeginBlock (numeric, required) block height to begin rescanning from<br />2. Addresses (JSON object, required)<br />&nbsp;`{ (JSON object)`<br />&nbsp;&nbsp;`"bitcoinaddress":null`<br />&nbsp;&nbsp;`...`<br />&nbsp;`}`<br />3. EndBlock (numeric, option) height of final block to rescan|
 |Description|Rescan blockchain for transactions to addresses, starting at block height BeginBlock and ending at height EndBlock.  If EndBlock is omitted, the rescan continues through the best block in the main chain.  Rescan results are sent as processedtx notifications.  This call returns once the rescan completes.|
 |Returns|Nothing|
 [Return to Method Overview](#MethodOverview)<br />
