@@ -21,10 +21,10 @@ All implemented legacy RPC requests are also available for use by websocket conn
 
 The extension API should be considered a work in progress, incomplete, and susceptible to changes (both additions and removals).
 
-<a name="Extension Requests" />
+<a name="ExtensionRequests" />
 ### 2. Extension Requests
 
-<a name="Extension RequestOverview" />
+<a name="ExtensionRequestOverview" />
 **2.1 Extension Request Overview**<br />
 
 The following is an overview of the RPC extension requests available to websocket connections.  Click the method name for further details such as parameter and return information.
