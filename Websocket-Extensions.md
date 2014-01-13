@@ -157,6 +157,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |Method|txmined|
 |Parameters|1. TxID (string) hex-encoded bytes of the transaction hash<br />2. BlockHash (string) hex-encoded bytes of the block hash this transaction appears in<br />3. BlockHeight (numeric) block height of block this transaction appears in<br />4. BlockTime (numeric) unix time of block this transaction appears in<br />5. Index (numeric) transaction index for block this transaction appears in|
 |Description|Notifies a client after a transaction sent with the `sendrawtransaction` standard RPC request is mined into a block and attached to the main chain.|
+|Example|Example txmined notification for mainnet transaction 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad after being mined into block 276425 (newlines added for readability):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "txmined",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad",`<br />&nbsp;&nbsp;&nbsp;`"000000000000000325474bb799b9e591f965ca4461b72cb7012b808db92bb2fc",`<br />&nbsp;&nbsp;&nbsp;`276425,`<br />&nbsp;&nbsp;&nbsp;`1387737310,`<br />&nbsp;&nbsp;&nbsp;<b>`TODO`</b><br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null,`<br />`}`|
 [Return to Notification Overview](#NotificationOverview)<br />
 
 ***
