@@ -62,7 +62,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |   |   |
 |---|---|
 |Method|notifynewtxs|
-|Parameters|`[ (json array)`<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`<br />`]`|
+|Parameters|1. Addresses (JSON array, required)<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`|
 |Description|Send a processedtx notification when a mempool or attached block transaction's txout spends to any number of addresses.|
 |Returns|Nothing|
 [Return to Method Overview](#MethodOverview)<br />
@@ -80,3 +80,13 @@ The following is an overview of the RPC methods and their current status.  Click
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
+
+<a name="rescan"/>
+
+|   |   |
+|---|---|
+|Method|rescan|
+|Parameters|`[ (json array)`<br />&nbsp;`"hash", (string) the hex-encoded bytes of the outpoint transaction hash`<br />&nbsp;`index, (numeric) txout index`<br />`]`|
+|Description|Send a txspent notification when a block is attached with a transaction that spends a given outpoint.|
+|Returns|Nothing|
+[Return to Method Overview](#MethodOverview)<br />
