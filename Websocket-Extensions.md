@@ -133,3 +133,14 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
+
+<a name="processedtx"/>
+
+|   |   |
+|---|---|
+|Method|processedtx|
+|Parameters|1. Receiver (string) address the txout spends to<br />2. Amount (numeric) amount spent by the txout<br />3. TxID (string) hex-encoded bytes of the transaction hash<br />4. TxOutIndex (numeric) index of the transaction output<br />5. PkScript (string) hex-encoded bytes of the txout's pubkey script<br />6. BlockHash (string) hex-encoded bytes of the block hash this transaction output appears in<br />7. BlockHeight (numeric) block height of block this transaction output appears in<br />8. BlockIndex (numeric) transaction index for block this transaction output appears in<br />9. BlockTime (numeric) unix time of block this transaction output appears in<br />10. Spent (boolean) whether this transaction output is currently spent by another validated transaction|
+|Description|Notifies a client when a transaction is processed that outputs to a requested address.  One processedtx notification is sent per transaction output.  If a transaction is processed without belonging in a block (for example, accepting a transaction to the btcd mempool) all Block* parameters will be set to their zero values, except for BlockHeight which is set to -1.|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
