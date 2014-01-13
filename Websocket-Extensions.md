@@ -56,3 +56,15 @@ The following is an overview of the RPC methods and their current status.  Click
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
+
+<a name="notifynewtxs"/>
+
+|   |   |
+|---|---|
+|Method|notifynewtxs|
+|Parameters|`[ (json array)`<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`<br />`]`|
+|Description|Send a processedtx notification when a mempool or attached block transaction's txout spends to any number of addresses.|
+|Returns|Nothing|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
