@@ -11,6 +11,7 @@ Welcome to the btcd wiki!
 * More to come...
 
 ### Developer Resources
+* [Contributing (Under Construction)](https://github.com/conformal/btcd/wiki/Contributing)
 * [Legacy JSON-RPC Reference](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
 * [Websocket JSON-RPC Reference](https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API)
 * Conformal Bitcoin-related Go Packages:
