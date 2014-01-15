@@ -190,5 +190,5 @@ Rejoice as you will now be listed as a [contributor](https://github.com/conforma
 <a name="Licensing" />
 ### 6.2. Licensing of Contributions
 
-All contributions are expected to be licensed with the [ISC license](https://github.com/conformal/btcd/blob/master/LICENSE).  This is same license as all of the code in the btcd suite.
+All contributions must be licensed with the [ISC license](https://github.com/conformal/btcd/blob/master/LICENSE).  This is same license as all of the code in the btcd suite.
 
