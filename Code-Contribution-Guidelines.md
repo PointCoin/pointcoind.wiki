@@ -118,16 +118,16 @@ func CompactToBig(compact uint32) *big.Int {
 - Comments in the body of the code are highly encouraged, but they should explain the intention of the code as opposed to just calling out the obvious<br /><br />
 **WRONG**
 ```Go
-// return err if amt is greater than 5460
-if amt > 5460 {
+// return err if amt is less than 5460
+if amt < 5460 {
 	return err
 }
 ```
 **RIGHT**
 ```Go
-// When the transaction amount is larger than the amount which is considered
+// When the transaction amount is less than the amount which is considered
 // dust, treat it as a non-standard transaction.
-if amt > 5460 {
+if amt < 5460 {
 	return err
 }
 ```
