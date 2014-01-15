@@ -11,6 +11,8 @@ It is a flat, binary file containing bitcoin blockchain data starting from the g
 
 See [this](https://bitcointalk.org/index.php?topic=145386.0) thread on bitcointalk for more details.
 
+**NOTE:** Using bootstrap.dat is entire optional.  Btcd will download the block chain from other peers through the bitcoin protocol with no extra configuration needed.
+
 <a name="ProsCons" />
 ### 2. What are the pros and cons of using bootstrap.dat?
 
