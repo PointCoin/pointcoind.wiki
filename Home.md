@@ -3,7 +3,6 @@ Welcome to the btcd wiki!
 ### Getting Started
 * Under construction
 * [Using the boostrap.dat Torrent](https://github.com/conformal/btcd/wiki/Using-bootstrap.dat-Torrent)
-* [RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#wiki-ExampleGoApp)
 
 ### Network Configuration
 * [What Ports Are Used by Default?](https://github.com/conformal/btcd/wiki/What-Ports-Are-Used-by-Default%3F)
@@ -14,6 +13,7 @@ Welcome to the btcd wiki!
 ### Developer Resources
 * [Code Contribution Guidelines](https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines)
 * [Legacy JSON-RPC Reference](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
+  * [RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#wiki-ExampleGoApp)
 * [Websocket JSON-RPC Reference](https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API)
 * Conformal Bitcoin-related Go Packages:
   * [btcjson](https://github.com/conformal/btcjson) - Provides an extensive API for controlling and communicating with the client using JSON-RPC calls
