@@ -8,11 +8,11 @@
 <a name="What" />
 ### 1. What is bootstrap.dat?
 
-It is a flat, binary file containing bitcoin blockchain data starting from the genesis block through a relatively recent height depending on the last time it was updated.
+It is a flat, binary file containing bitcoin blockchain data starting from the genesis block and continuing through a relatively recent block height depending on the last time it was updated.
 
 See [this](https://bitcointalk.org/index.php?topic=145386.0) thread on bitcointalk for more details.
 
-**NOTE:** Using bootstrap.dat is entire optional.  Btcd will download the block chain from other peers through the bitcoin protocol with no extra configuration needed.
+**NOTE:** Using bootstrap.dat is entirely optional.  Btcd will download the block chain from other peers through the Bitcoin protocol with no extra configuration needed.
 
 <a name="ProsCons" />
 ### 2. What are the pros and cons of using bootstrap.dat?
