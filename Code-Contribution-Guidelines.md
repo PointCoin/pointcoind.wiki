@@ -59,7 +59,7 @@ This approach has several benefits:
 - Announcing your plans to work on a feature **before** you begin work avoids duplicate work
 - It permits discussions which can help you achieve your goals in a way that is consistent with the existing architecture
 - It minimizes the chances of you spending time and energy on a change that might not fit with the consensus of the community or existing architecture and potentially be rejected as a result
-- Developing incrementally helps ensure you are on the right track with regards to the rest of the community
+- Incremental development helps ensure you are on the right track with regards to the rest of the community
 - The quicker your changes are merged to master, the less time you will need to spend rebasing and otherwise trying to keep up with the main code base
 
 <a name="Testing" />
@@ -177,18 +177,18 @@ Rejoice as you will now be listed as a [contributor](https://github.com/conforma
 <a name="Checklist" />
 ### 6.1. Contribution Checklist
 
-- [ ] All changes are Go version 1.2 compliant
-- [ ] The code being submitted is commented according to the [Code Documentation and Commenting](#CodeDocumentation) section
-- [ ] For new code: Code is accompanied by tests which exercise both the positive and negative (error paths) conditions (if applicable)
-- [ ] For bug fixes: Code is accompanied by new tests which trigger the bug being fixed to prevent regressions
-- [ ] Any new logging statements use an appropriate subsystem and logging level
-- [ ] Code has been formatted with `go fmt`
-- [ ] Running `go test` does not fail any tests
-- [ ] Running `go vet` does not report any issues
-- [ ] Running [golint](https://github.com/golang/lint) does not report any **new** issues that did not already exist
+- [&nbsp;&nbsp;] All changes are Go version 1.2 compliant
+- [&nbsp;&nbsp;] The code being submitted is commented according to the [Code Documentation and Commenting](#CodeDocumentation) section
+- [&nbsp;&nbsp;] For new code: Code is accompanied by tests which exercise both the positive and negative (error paths) conditions (if applicable)
+- [&nbsp;&nbsp;] For bug fixes: Code is accompanied by new tests which trigger the bug being fixed to prevent regressions
+- [&nbsp;&nbsp;] Any new logging statements use an appropriate subsystem and logging level
+- [&nbsp;&nbsp;] Code has been formatted with `go fmt`
+- [&nbsp;&nbsp;] Running `go test` does not fail any tests
+- [&nbsp;&nbsp;] Running `go vet` does not report any issues
+- [&nbsp;&nbsp;] Running [golint](https://github.com/golang/lint) does not report any **new** issues that did not already exist
 
 <a name="Licensing" />
 ### 6.2. Licensing of Contributions
 
-All contributions must be licensed with the [ISC license](https://github.com/conformal/btcd/blob/master/LICENSE).  This is same license as all of the code in the btcd suite.
+All contributions must be licensed with the [ISC license](https://github.com/conformal/btcd/blob/master/LICENSE).  This is the same license as all of the code in the btcd suite.
 
