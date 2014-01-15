@@ -2,6 +2,7 @@ Welcome to the btcd wiki!
 
 ### Getting Started
 * Under construction
+* [Using the boostrap.dat Torrent](https://github.com/conformal/btcd/wiki/Using-bootstrap.dat-Torrent)
 * [RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#wiki-ExampleGoApp)
 
 ### Network Configuration
