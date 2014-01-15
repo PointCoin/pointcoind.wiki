@@ -98,7 +98,7 @@ func CompactToBig(compact uint32) *big.Int {
 // the exponent, and the mantissa. They are broken out as follows:
 //
 //        * the most significant 8 bits represent the unsigned base 256 exponent
-//         * bit 23 (the 24th bit) represents the sign bit
+//        * bit 23 (the 24th bit) represents the sign bit
 //        * the least significant 23 bits represent the mantissa
 //
 //        -------------------------------------------------
