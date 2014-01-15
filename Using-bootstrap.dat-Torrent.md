@@ -8,7 +8,7 @@
 <a name="What" />
 ### 1. What is bootstrap.dat?
 
-It is a flat, binary file containing bitcoin blockchain data starting from the genesis block through a relatively recent height depending on that last time it was updated.
+It is a flat, binary file containing bitcoin blockchain data starting from the genesis block through a relatively recent height depending on the last time it was updated.
 
 See [this](https://bitcointalk.org/index.php?topic=145386.0) thread on bitcointalk for more details.
 
