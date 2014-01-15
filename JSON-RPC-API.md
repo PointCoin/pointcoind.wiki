@@ -69,7 +69,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |21|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
 |22|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
 |23|[stop](#stop)|Shutdown btcd.|
-|24|<font color="red">submitblock</font>|<font color="red">Not Yet Implemented</font>|
+|24|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
 |25|[verifychain](#verifychain)|Verifies the block chain database.|
 
 <a name="MethodDetails" />
@@ -286,6 +286,17 @@ The following is an overview of the RPC methods and their current status.  Click
 |Notes|<font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
 |Returns|`"hash" (string) the hash of the transaction`|
 |Example Return|`"1697a19cede08694278f19584e8dcc87945f40c6b59a942dd8906f133ad3f9cc"`|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+<a name="submitblock"/>
+
+|   |   |
+|---|---|
+|Method|submitblock|
+|Parameters|1. data (string, required) serialized, hex-encoded block<br />2. params (json object, optional, default=nil) this parameter is currently ignored|
+|Description|Attempts to submit a new serialized, hex-encoded block to the network.|
+|Returns (success)|Success: Nothing<br />Failure: `"rejected: reason"` (string)|
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
