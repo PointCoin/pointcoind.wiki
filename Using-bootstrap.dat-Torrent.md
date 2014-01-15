@@ -34,7 +34,7 @@ The bootstrap.dat file is made available via a torrent.  See [this](https://bitc
 <a name="Trust" />
 ### 4. How do I know I can trust the bootstrap.dat I downloaded?
 
-You don't need to trust the file as the `addblock` utility verifies every block using the same rules that are used when downloading the block chain normally through the bitcoin protocol.  Additionally, the chain rules contain hard-coded checkpoints for the known-good block chain at periodic intervals.  This ensures that not only is it a valid chain, but it is the same chain that everyone else is using.
+You don't need to trust the file as the `addblock` utility verifies every block using the same rules that are used when downloading the block chain normally through the Bitcoin protocol.  Additionally, the chain rules contain hard-coded checkpoints for the known-good block chain at periodic intervals.  This ensures that not only is it a valid chain, but it is the same chain that everyone else is using.
 
 <a name="Importing" />
 ### 5. How do I use bootstrap.dat with btcd?
