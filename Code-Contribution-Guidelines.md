@@ -125,8 +125,8 @@ if amt < 5460 {
 ```
 **RIGHT**
 ```Go
-// When the transaction amount is less than the amount which is considered
-// dust, treat it as a non-standard transaction.
+// Treat transactions with amounts less than the amount which is considered dust
+// as non-standard.
 if amt < 5460 {
 	return err
 }
