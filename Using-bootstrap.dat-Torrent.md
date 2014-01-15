@@ -2,7 +2,8 @@
 1. [What is bootstrap.dat?](#What)<br />
 2. [What are the pros and cons of using bootstrap.dat?](#ProsCons)
 3. [Where do I get bootstrap.dat?](#Obtaining)
-4. [How do I use bootstrap.dat with btcd?](#Importing)
+4. [How do I know I can trust the bootstrap.dat I downloaded?](#Trust)
+5. [How do I use bootstrap.dat with btcd?](#Importing)
 
 <a name="What" />
 ### 1. What is bootstrap.dat?
@@ -30,8 +31,13 @@ Cons:
 
 The bootstrap.dat file is made available via a torrent.  See [this](https://bitcointalk.org/index.php?topic=145386.0) thread on bitcointalk for the torrent download details.
 
+<a name="Trust" />
+### 4. How do I know I can trust the bootstrap.dat I downloaded?
+
+You don't need to trust the file as every block is verified using the same rules that are used when downloading the block chain normally through the bitcoin protocol.  Additionally, the chain rules contain hard-coded checkpoints for the known-good block chain at periodic intervals.  This ensures that not only is it a valid chain, but it is the same chain that everyone else is using.
+
 <a name="Importing" />
-### 4. How do I use bootstrap.dat with btcd?
+### 5. How do I use bootstrap.dat with btcd?
 
 btcd comes with a separate utility named `addblock` which can be used to import `bootstrap.dat`.  This approach is used since the import is a one-time operation and we prefer to keep the daemon itself as lightweight as possible.  
 
