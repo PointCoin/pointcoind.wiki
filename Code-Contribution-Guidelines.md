@@ -30,7 +30,7 @@ We highly encourage code contributions, however it is imperative that you adhere
 The following list is a set of core competencies that we recommend you possess before you really start attempting to contribute code to the project.  These are not hard requirements as we will gladly accept code contributions as long as they follow the guidelines set forth on this page.  That said, if you don't have the following basic qualifications you will likely find it quite difficult to contribute.
 
 - A reasonable understanding of bitcoin at a high level (see the [Required Reading](#ReqReading) section for the original white paper)
-- At least 2 years of experience in some type of C-like language
+- Experience in some type of C-like language
 - An understanding of data structures and their performance implications
 - Familiarity with unit testing
 - Debugging experience
