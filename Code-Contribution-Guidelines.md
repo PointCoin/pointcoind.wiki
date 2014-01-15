@@ -90,9 +90,9 @@ func CompactToBig(compact uint32) *big.Int {
 ```
 **RIGHT**
 ```Go
-// CompactToBig converts a compact representation of a whole number N to an
-// unsigned 32-bit number. The representation is similar to IEEE754 floating
-// point numbers.
+// CompactToBig converts a compact representation of a whole number N to a
+// big integer.  The representation is similar to IEEE754 floating point
+// numbers.
 //
 // Like IEEE754 floating point, there are three basic components: the sign,
 // the exponent, and the mantissa. They are broken out as follows:
