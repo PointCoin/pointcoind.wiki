@@ -40,7 +40,7 @@ btcd comes with a separate utility named `addblock` which can be used to import 
 3. Run the addblock utility with the `-i` argument pointing to the location of boostrap.dat:<br /><br />
 **Windows:**
 ```bat
-C:\> "%PROGRAMFILES%/Btcd Suite\Btcd\addblock" -i C:\Path\To\bootstrap.dat
+C:\> "%PROGRAMFILES%\Btcd Suite\Btcd\addblock" -i C:\Path\To\bootstrap.dat
 ```
 **Linux/Unix/BSD/POSIX:**
 ```bash
