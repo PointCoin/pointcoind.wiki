@@ -2,7 +2,7 @@ Welcome to the btcd wiki!
 
 ### Getting Started
 * Under construction
-* [Using the boostrap.dat Torrent](https://github.com/conformal/btcd/wiki/Using-bootstrap.dat-Torrent)
+* [Using boostrap.dat](https://github.com/conformal/btcd/wiki/Using-bootstrap.dat)
 
 ### Network Configuration
 * [What Ports Are Used by Default?](https://github.com/conformal/btcd/wiki/What-Ports-Are-Used-by-Default%3F)
