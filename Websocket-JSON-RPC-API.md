@@ -68,7 +68,7 @@ The following is an overview of the RPC extension requests available to websocke
 
 |   |   |
 |---|---|
-|Method|notifynewblocks|
+|Method|notifyblocks|
 |Notification|[blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected)|
 |Parameters|None|
 |Description|Request notifications for whenever a block is connected or disconnected from the main (best) chain.|
