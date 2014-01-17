@@ -239,13 +239,13 @@ func main() {
 	marshaledReplies := make(chan string)
 	go func() {
 		for {
-			var b []byte
-			err := websocket.Message.Receive(ws, &b)
+			var s string
+			err := websocket.Message.Receive(ws, &s)
 			if err != nil {
 				log.Fatalf("cannot receive btcd message: %v", err)
 			}
 
-			marshaledReplies <- string(b)
+			marshaledReplies <- s
 		}
 	}()
 
