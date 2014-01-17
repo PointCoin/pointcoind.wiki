@@ -202,9 +202,9 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 ### 4. Example Go Applications
 
 <a name="RescanAndBlockconnected" />
-**Rescan and blockconnected**</br>
+**Rescan and notifyblocks**</br>
 
-The following Go application shows how to open a btcd websocket connection and send/receive messages to/from btcd.  A rescan request is created for a single address, and notification handlers are set up for the processedtx (sent as a rescan result) and blockconnected notification.
+The following Go application shows how to open a btcd websocket connection and send/receive messages to/from btcd.  Notifications are requested for connected and disconnected blocks, and a rescan request is created for a single address.  Notification handlers are set up for the processedtx (sent as a rescan result), blockconnected, and blockdisconnected notifications.
 
 ```Go
 package main
