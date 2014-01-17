@@ -68,6 +68,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|notifynewtxs|
+|Notification|[processedtx](#processedtx)|
 |Parameters|1. Addresses (JSON array, required)<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`|
 |Description|Send a processedtx notification when a mempool or attached block transaction's txout spends to any number of addresses.|
 |Returns|Nothing|
@@ -80,6 +81,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|notifyspent|
+|Notification|[txspent](#txspent)|
 |Parameters|1. Txid (string, required) the hex-encoded bytes of the outpoint transaction hash<br />2. Index (numeric, required) the txout index of the outpoint|
 |Description|Send a txspent notification when a block is attached with a transaction that spends a given outpoint.|
 |Returns|Nothing|
@@ -92,6 +94,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|rescan|
+|Notification|[processedtx](#processedtx)|
 |Parameters|1. BeginBlock (numeric, required) block height to begin rescanning from<br />2. Addresses (JSON object, required)<br />&nbsp;`{ (JSON object)`<br />&nbsp;&nbsp;`"bitcoinaddress": null,`<br />&nbsp;&nbsp;`...`<br />&nbsp;`}`<br />3. EndBlock (numeric, option) height of final block to rescan|
 |Description|Rescan blockchain for transactions to addresses, starting at block height BeginBlock and ending at height EndBlock.  If EndBlock is omitted, the rescan continues through the best block in the main chain.  Rescan results are sent as processedtx notifications.  This call returns once the rescan completes.|
 |Returns|Nothing|
@@ -123,6 +126,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |   |   |
 |---|---|
 |Method|blockconnected|
+|Request|[notifyblocks](#notifyblocks)|
 |Parameters|1. BlockHash (string) hex-encoded bytes of the attached block hash<br />2. BlockHeight (numeric) height of the attached block|
 |Description|Notifies when a block has been added to the main chain.  Notification is sent to all connected clients.|
 |Example|Example blockconnected notification for mainnet block 280330 (newlines added for readability):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "blockconnected",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"000000000000000004cbdfe387f4df44b914e464ca79838a8ab777b3214dbffd",`<br />&nbsp;&nbsp;&nbsp;`280330`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null`<br />`}`|
@@ -135,6 +139,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |   |   |
 |---|---|
 |Method|blockdisconnected|
+|Request|[notifyblocks](#notifyblocks)|
 |Parameters|1. BlockHash (string) hex-encoded bytes of the disconnected block hash<br />2. BlockHeight (numeric) height of the disconnected block|
 |Description|Notifies when a block has been removed from the main chain.  Notification is sent to all connected clients.|
 |Example|Example blockdisconnected notification for mainnet block 280330 (newlines added for readability):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "blockdisconnected",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"000000000000000004cbdfe387f4df44b914e464ca79838a8ab777b3214dbffd",`<br />&nbsp;&nbsp;&nbsp;`280330`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null`<br />`}`|
@@ -147,6 +152,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |   |   |
 |---|---|
 |Method|processedtx|
+|Request|[rescan](#rescan) or [notifynewtxs](#notifynewtxs)|
 |Parameters|1. Receiver (string) address the txout spends to<br />2. Amount (numeric) amount spent by the txout, calculated in satoshis<br />3. TxID (string) hex-encoded bytes of the transaction hash<br />4. TxOutIndex (numeric) index of the transaction output<br />5. PkScript (string) hex-encoded bytes of the txout's pubkey script<br />6. BlockHash (string) hex-encoded bytes of the block hash this transaction output appears in<br />7. BlockHeight (numeric) block height of block this transaction output appears in<br />8. BlockIndex (numeric) transaction index for block this transaction output appears in<br />9. BlockTime (numeric) unix time of block this transaction output appears in<br />10. Spent (boolean) whether this transaction output is currently spent by another validated transaction|
 |Description|Notifies a client when a transaction is processed that outputs to a requested address.  One processedtx notification is sent per transaction output.  If a transaction is processed without belonging in a block (for example, accepting a transaction to the btcd mempool) all Block* parameters will be set to their zero values, except for BlockHeight which is set to -1.|
 |Example|Example processedtx notification for mainnet transaction 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad when processed by mempool (newlines added for readability):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "processedtx",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH",`<br />&nbsp;&nbsp;&nbsp;`10000000,`<br />&nbsp;&nbsp;&nbsp;`"61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad",`<br />&nbsp;&nbsp;&nbsp;`0,`<br />&nbsp;&nbsp;&nbsp;`"76a914479ed307831d0ac19ebc5f63de7d5f1a430ddb9d88ac",`<br />&nbsp;&nbsp;&nbsp;`"",`<br />&nbsp;&nbsp;&nbsp;`-1,`<br />&nbsp;&nbsp;&nbsp;`0,`<br />&nbsp;&nbsp;&nbsp;`0,`<br />&nbsp;&nbsp;&nbsp;`false`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null`<br />`}`<br />The processedtx notification for the same txout, after the transaction was mined into block 276425:<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "processedtx",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH",`<br />&nbsp;&nbsp;&nbsp;`10000000,`<br />&nbsp;&nbsp;&nbsp;`"61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad",`<br />&nbsp;&nbsp;&nbsp;`0,`<br />&nbsp;&nbsp;&nbsp;`"76a914479ed307831d0ac19ebc5f63de7d5f1a430ddb9d88ac",`<br />&nbsp;&nbsp;&nbsp;`"000000000000000325474bb799b9e591f965ca4461b72cb7012b808db92bb2fc",`<br/>&nbsp;&nbsp;&nbsp;`276425,`<br />&nbsp;&nbsp;&nbsp;`684,`<br />&nbsp;&nbsp;&nbsp;`1387737310,`<br />&nbsp;&nbsp;&nbsp;`false`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null`<br />`}`|
@@ -159,6 +165,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |   |   |
 |---|---|
 |Method|txmined|
+|Request|[sendrawtransaction](https://github.com/conformal/btcd/wiki/JSON-RPC-API#wiki-sendrawtransaction)|
 |Parameters|1. TxID (string) hex-encoded bytes of the transaction hash<br />2. BlockHash (string) hex-encoded bytes of the block hash this transaction appears in<br />3. BlockHeight (numeric) block height of block this transaction appears in<br />4. BlockTime (numeric) unix time of block this transaction appears in<br />5. Index (numeric) transaction index for block this transaction appears in|
 |Description|Notifies a client after a transaction sent with the `sendrawtransaction` standard RPC request is mined into a block and attached to the main chain.|
 |Example|Example txmined notification for mainnet transaction 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad after being mined into block 276425 (newlines added for readability):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "txmined",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad",`<br />&nbsp;&nbsp;&nbsp;`"000000000000000325474bb799b9e591f965ca4461b72cb7012b808db92bb2fc",`<br />&nbsp;&nbsp;&nbsp;`276425,`<br />&nbsp;&nbsp;&nbsp;`1387737310,`<br />&nbsp;&nbsp;&nbsp;`684`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null`<br />`}`|
@@ -171,6 +178,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |   |   |
 |---|---|
 |Method|txspent|
+|Request|[notifyspent](#notifyspent)|
 |Parameters|1. TxID (string) hex-encoded bytes of the transaction hash of the spent outpoint<br />2. TxOutIndex (numeric) transaction output index of the spent outpoint.<br />3. SpendingTx (string) hex-encoded bytes of the txid of the transaction spending this outpoint|
 |Description|Notifies a client when an outpoint requested with a notifyspent request is spent by a transaction appearing in a block connected to the main chain.|
 |Example|Example txspent notification for mainnet outpoint 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad:0 after being spent by transaction 4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece (newlines added for readability):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "txspent",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad",`<br />&nbsp;&nbsp;&nbsp;`0,`<br />&nbsp;&nbsp;&nbsp;`"4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece"`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null`<br />`}`|
