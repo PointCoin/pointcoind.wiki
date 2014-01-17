@@ -214,15 +214,17 @@ func main() {
 
 	// Receive replies/notifications from btcd and send across
 	// a channel to handle from another goroutine.
-	marshaledReplies := make(chan []byte)
+	marshaledReplies := make(chan string)
 	go func() {
-		var b []byte
-		err := websocket.Message.Receive(ws, &b)
-		if err != nil {
-			log.Fatalf("cannot receive btcd message: %v", err)
-		}
+		for {
+			var b []byte
+			err := websocket.Message.Receive(ws, &b)
+			if err != nil {
+				log.Fatalf("cannot receive btcd message: %v", err)
+			}
 
-		marshaledReplies <- b
+			marshaledReplies <- string(b)
+		}
 	}()
 
 	// Send commands received from a channel to btcd.
@@ -243,12 +245,17 @@ func main() {
 		}
 	}()
 
+	// Marshal and send a request for blockconnected and blockdisconnected
+	// notifications.
+	blockCmd := btcws.NewNotifyBlocksCmd(0)
+	sendCmd <- blockCmd
+
 	// Marshal and send a rescan request (starting at block height 276000)
 	// for a single address.
 	addrs := map[string]struct{}{
 		"17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH": struct{}{},
 	}
-	rescanCmd, err := btcws.NewRescanCmd(0, 276000, addrs)
+	rescanCmd, err := btcws.NewRescanCmd(1, 276000, addrs)
 	if err == nil {
 		sendCmd <- rescanCmd
 	}
@@ -259,14 +266,17 @@ func main() {
 
 		// Try unmarshaling as a notification.  btcjson.Cmds
 		// with no IDs are notifications.
-		if n, err := btcjson.ParseMarshaledCmd(reply); err == nil {
+		if n, err := btcjson.ParseMarshaledCmd([]byte(reply)); err == nil {
 			if n.Id() != nil {
 				log.Printf("received a request")
 				continue
 			}
 			switch cn := n.(type) {
 			case *btcws.BlockConnectedNtfn:
-				log.Printf("block %v connected at height %v", cn.Hash, cn.Height)
+				log.Printf("block %v (height %v) connected to chain", cn.Hash, cn.Height)
+
+			case *btcws.BlockDisconnectedNtfn:
+				log.Printf("block %v (height %v) disconnected from chain", cn.Hash, cn.Height)
 
 			case *btcws.ProcessedTxNtfn: // from a rescan request
 				log.Printf("rescanned block %v includes outpoint %v:%v to %v",
@@ -309,7 +319,8 @@ func BtcdWS(connect string, certificates []byte, user, pass string) (*websocket.
 Example output:
 
 ```
-2014/01/13 17:02:16 sent rescan request with id 0
-2014/01/13 17:02:17 rescanned block 0000000000000002ef165b60dc2b602e173d53a185660eeee28ef09c227e97c1 includes outpoint 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad:0 to 17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH
-2014/01/13 17:03:00 block 0000000000000000b876330236b9f27ad6676f93756ddb59a028e2b84ae2991a connected at height 280358
+2014/01/17 17:21:17 sent notifyblocks request with id 0
+2014/01/17 17:21:17 sent rescan request with id 1
+2014/01/17 17:21:22 rescanned block 000000000000000325474bb799b9e591f965ca4461b72cb7012b808db92bb2fc includes outpoint 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad:0 to 17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH
+2014/01/17 17:21:30 block 000000000000000048699651891a930f05f38df38dd01d4a196ed23a792345cc (height 281034) connected to chain
 ```
