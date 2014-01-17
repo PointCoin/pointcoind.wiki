@@ -31,9 +31,10 @@ The following is an overview of the RPC extension requests available to websocke
 |---|------|-----------|
 |1|[getbestblock](#getbestblock)|Get block height and hash of best block in the main chain.|
 |2|[getcurrentnet](#getcurrentnet)|Get bitcoin network btcd is running on.|
-|3|[notifynewtxs](#notifynewtxs)|Send notifications when a txout spends to an address.|
-|4|[notifyspent](#notifyspent)|Send notification when a txout is spent.|
-|5|[rescan](#rescan)|Rescan blockchain for transactions to addresses.|
+|3|[notifyblocks](#notifyblocks)|Send notifications when a block is connected or disconnected from the best chain.|
+|4|[notifynewtxs](#notifynewtxs)|Send notifications when a txout spends to an address.|
+|5|[notifyspent](#notifyspent)|Send notification when a txout is spent.|
+|6|[rescan](#rescan)|Rescan blockchain for transactions to addresses.|
 
 <a name="ExtensionRequestDetails" />
 **2.2 Extension Request Details**<br />
@@ -59,6 +60,19 @@ The following is an overview of the RPC extension requests available to websocke
 |Description|Get bitcoin network btcd is running on.|
 |Returns|numeric|
 |Example Return|`3652501241` (mainnet)<br />`118034699` (testnet3)|
+[Return to Request Overview](#ExtensionRequestOverview)<br />
+
+***
+
+<a name="notifyblocks"/>
+
+|   |   |
+|---|---|
+|Method|notifynewblocks|
+|Notification|[blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected)|
+|Parameters|None|
+|Description|Request notifications for whenever a block is connected or disconnected from the main (best) chain.|
+|Returns|Nothing|
 [Return to Request Overview](#ExtensionRequestOverview)<br />
 
 ***
