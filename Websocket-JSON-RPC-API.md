@@ -51,7 +51,7 @@ This is the preferred authentication method as it is typically much easier to si
 <a name="JSONAuth" />
 **2.3 JSON-RPC Authenticate Command**<br />
 
-While the base HTTP Authorization header is the preferred authentication method, the ability to set HTTP headers from websockets is not always available.  In that case, you will need to use the [authenticate](#authenticate) JSON-RPC method.
+While the basic HTTP Authorization header is the preferred authentication method, the ability to set HTTP headers from websockets is not always available.  In that case, you will need to use the [authenticate](#authenticate) JSON-RPC method.
 
 The [authenticate](#authenticate) command must be the first command sent after connecting to the websocket.  Sending any other commands before authenticating, supplying invalid credentials, or attempting to authenticate again when already authenticated will cause the websocket to be closed immediately.
 
