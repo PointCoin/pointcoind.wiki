@@ -2,7 +2,7 @@
 1. [Overview](#Overview)<br />
 2. [Authentication](#Authentication)<br />
 2.1.  [Overview](#AuthenticationOverview)<br />
-2.2.  [HTTP Authorization Header](#HTTPAuth)<br />
+2.2.  [HTTP Basic Access Authentication](#HTTPAuth)<br />
 3. [Command-line Utility](#CLIUtil)<br />
 4. [Methods](#Methods)<br />
 4.1. [Method Overview](#MethodOverview)<br />
@@ -37,9 +37,9 @@ The following authentication details are needed before establishing a connection
 **NOTE:** As mentioned above, btcd is secure by default which means the RPC server is not running unless configured with a **rpcuser** and **rpcpass** and uses TLS authentication for all connections.  TODO: Insert link to documentation for configuring the RPC server here.
 
 <a name="HTTPAuth" />
-**2.2 HTTP Authorization Header**<br />
+**2.2 HTTP Basic Access Authentication**<br />
 
-The btcd legacy RPC server requires the basic HTTP Authorization header with the **rpcuser** and **rpcpass** specified above.  If the supplied credentials are invalid, you will be disconnected immediately upon making the connection.
+The btcd legacy RPC server uses HTTP [basic access authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with the **rpcuser** and **rpcpass** detailed above.  If the supplied credentials are invalid, you will be disconnected immediately upon making the connection.
 
 <a name="CLIUtil" />
 ### 3. Command-line Utility
