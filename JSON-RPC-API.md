@@ -25,7 +25,7 @@ The original bitcoind JSON-RPC API documentation is available at [https://en.bit
 <a name="Authentication" />
 ### 2. Authentication
 
-<a name="HTTPAuth" />
+<a name="AuthenticationOverview" />
 **2.1 Authentication Overview**<br />
 
 The following authentication details are needed before establishing a connection to a btcd RPC server:
