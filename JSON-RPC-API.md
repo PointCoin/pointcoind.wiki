@@ -74,7 +74,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
 |17|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
 |18|<font color="red">getwork</font>|<font color="red">Not Yet Implemented</font>|
-|19|<font color="red">help</font>|<font color="red">Not Yet Implemented</font>|
+|19|[help](#help)|Returns a list of all commands or help for a specified command.|
 |20|[ping](#ping)|Queues a ping to be sent to each connected peer.|
 |21|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
 |22|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
@@ -259,13 +259,25 @@ The following is an overview of the RPC methods and their current status.  Click
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
+<a name="help"/>
+
+|   |   |
+|---|---|
+|Method|help|
+|Parameters|1. command (string, optional) - the command to get help for|
+|Description|Returns a list of all commands or help for a specified command.<br />When no `command` parameter is specified, a list of avaialable commands is returned<br />When `command` is a valid method, the help text for that method is returned.|
+|Returns|string|
+|Example Return|getblockcount<br />Returns a numeric for the number of blocks in the longest block chain.|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
 <a name="ping"/>
 
 |   |   |
 |---|---|
 |Method|ping|
 |Parameters|None|
-|Description|Queues a ping to be sent to each connected peer.  Ping times are provided by [getpeerinfo](#getpeerinfo) via the `pingtime` and `pingwait` fields.|
+|Description|Queues a ping to be sent to each connected peer.<br />Ping times are provided by [getpeerinfo](#getpeerinfo) via the `pingtime` and `pingwait` fields.|
 |Returns|Nothing|
 [Return to Method Overview](#MethodOverview)<br />
 
