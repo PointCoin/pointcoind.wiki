@@ -53,8 +53,7 @@ This is the preferred authentication method as it is typically much easier to si
 
 While the base HTTP Authorization header is the preferred authentication method, the ability to set HTTP headers from websockets is not always available.  In that case, you will need to use the [authenticate](#authenticate) JSON-RPC method.
 
-
-
+The [authenticate](#authenticate) command must be the first command sent after connecting to the websocket.  If the supplied credentials are invalid, you will be disconnected immediately.  Also, if you try to authenticate again after being successfully authenticated, you will be disconnected immediately.
 
 <a name="ExtensionRequests" />
 ### 3. Extension Requests
