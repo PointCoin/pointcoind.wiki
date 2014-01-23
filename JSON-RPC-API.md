@@ -65,22 +65,20 @@ The following is an overview of the RPC methods and their current status.  Click
 |7|[getblock](#getblock)|Returns information about a block given its hash.|
 |8|[getblockcount](#getblockcount)|Returns the number of blocks in the longest block chain.|
 |9|[getblockhash](#getblockhash)|Returns hash of the block in best block chain at the given height.|
-|10|<font color="red">getblocktemplate</font>|<font color="red">Not Yet Implemented</font>|
-|11|[getconnectioncount](#getconnectioncount)|Returns the number of active connections to other peers.|
-|12|[getdifficulty](#getdifficulty)|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
-|13|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
-|14|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.|
-|15|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.<br /><font color="orange">NOTE: btcd does NOT yet implement all fields.</font>|
-|16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
-|17|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
-|18|<font color="red">getwork</font>|<font color="red">Not Yet Implemented</font>|
-|19|[help](#help)|Returns a list of all commands or help for a specified command.|
-|20|[ping](#ping)|Queues a ping to be sent to each connected peer.|
-|21|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
-|22|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
-|23|[stop](#stop)|Shutdown btcd.|
-|24|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
-|25|[verifychain](#verifychain)|Verifies the block chain database.|
+|10|[getconnectioncount](#getconnectioncount)|Returns the number of active connections to other peers.|
+|11|[getdifficulty](#getdifficulty)|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
+|12|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
+|13|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.|
+|14|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.<br /><font color="orange">NOTE: btcd does NOT yet implement all fields.</font>|
+|15|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
+|16|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
+|17|[help](#help)|Returns a list of all commands or help for a specified command.|
+|18|[ping](#ping)|Queues a ping to be sent to each connected peer.|
+|19|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
+|20|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
+|21|[stop](#stop)|Shutdown btcd.|
+|22|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
+|23|[verifychain](#verifychain)|Verifies the block chain database.|
 
 <a name="MethodDetails" />
 **4.2 Method Details**<br />
