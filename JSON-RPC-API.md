@@ -265,7 +265,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |---|---|
 |Method|ping|
 |Parameters|None|
-|Description|Queues a ping to be sent to each connected peer.  Ping times are provided by [getpeerinfo](#getpeerinfo) via the `pingtime` and `pingwait` fields.  Since the ping is queued with all other commands, it measures processing backlog rather than only the network ping.|
+|Description|Queues a ping to be sent to each connected peer.  Ping times are provided by [getpeerinfo](#getpeerinfo) via the `pingtime` and `pingwait` fields.|
 |Returns|Nothing|
 [Return to Method Overview](#MethodOverview)<br />
 
