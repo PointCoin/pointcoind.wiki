@@ -44,7 +44,7 @@ Armed with these details, you can choose one of two, mutually exclusive, methods
 <a name="HTTPAuth" />
 **2.2 HTTP Authorization Header**<br />
 
-The btcd RPC server understands the basic HTTP authorization header.  When a websocket connection is established with the header, it will be used to validate your credentials.  If the supplied credentials are invalid, you will be disconnected immediately upon making the connection.  When the credentials are valid, your websocket is marked authenticated and all commands are available with no further action needed.
+The btcd RPC server understands the basic HTTP Authorization header.  When a websocket connection is established with the header, it will be used to validate your credentials.  If the supplied credentials are invalid, you will be disconnected immediately upon making the connection.  When the credentials are valid, your websocket is marked authenticated and all commands are available with no further action needed.
 
 This is the preferred authentication method as it is typically much easier to simply set your authentication information in the HTTP headers before establishing the connection.
 
