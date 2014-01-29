@@ -2,7 +2,7 @@
 1. [Overview](#Overview)<br />
 2. [Authentication](#Authentication)<br />
 2.1.  [Overview](#AuthenticationOverview)<br />
-2.2.  [HTTP Authorization Header](#HTTPAuth)<br />
+2.2.  [HTTP Basic Access Authentication](#HTTPAuth)<br />
 2.3.  [JSON-RPC Authenticate Command](#JSONAuth)<br />
 3. [Extension Requests](#ExtensionRequests)<br />
 3.1. [Extension Request Overview](#ExtensionRequestOverview)<br />
@@ -44,16 +44,16 @@ Armed with these details, you can choose one of two, mutually exclusive, methods
 - [Use the JSON-RPC "authenticate" command](#JSONAuth)
 
 <a name="HTTPAuth" />
-**2.2 HTTP Authorization Header**<br />
+**2.2 HTTP Basic Access Authentication**<br />
 
-The btcd RPC server understands the basic HTTP Authorization header.  When a websocket connection is established with the header, it will be used to validate your credentials.  If the supplied credentials are invalid, you will be disconnected immediately upon making the connection.  When the credentials are valid, your websocket is marked authenticated and all commands are available with no further action needed.
+The btcd RPC server uses HTTP [basic access authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with the **rpcuser** and **rpcpass** detailed above.  When a websocket connection is established with the Authorization header, it will be used to validate your credentials.  If the supplied credentials are invalid, you will be disconnected immediately upon making the connection.  When the credentials are valid, your websocket is marked authenticated and all commands are available with no further action needed.
 
 This is the preferred authentication method as it is typically much easier to simply set your authentication information in the HTTP headers before establishing the connection.
 
 <a name="JSONAuth" />
 **2.3 JSON-RPC Authenticate Command**<br />
 
-While the basic HTTP Authorization header is the preferred authentication method, the ability to set HTTP headers from websockets is not always available.  In that case, you will need to use the [authenticate](#authenticate) JSON-RPC method.
+While the HTTP basic access authentication method is the preferred method, the ability to set HTTP headers from websockets is not always available.  In that case, you will need to use the [authenticate](#authenticate) JSON-RPC method.
 
 The [authenticate](#authenticate) command must be the first command sent after connecting to the websocket.  Sending any other commands before authenticating, supplying invalid credentials, or attempting to authenticate again when already authenticated will cause the websocket to be closed immediately.
 
@@ -251,7 +251,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 ### 5. Example Go Applications
 
 <a name="RescanAndBlockconnected" />
-### 5.1 Rescan and notifyblocks
+**5.1 Rescan and notifyblocks**<br />
 
 The following Go application shows how to open a btcd websocket connection and send/receive messages to/from btcd.  Notifications are requested for connected and disconnected blocks, and a rescan request is created for a single address.  Notification handlers are set up for the processedtx (sent as a rescan result), blockconnected, and blockdisconnected notifications.
 
@@ -400,7 +400,7 @@ Example output:
 ### 6. Example node.js Code
 
 <a name="ExampleNotifyBlocks" />
-### 6.1 Using notifyblocks to be Notified of Block Connects and Disconnects
+**6.1 Using notifyblocks to be Notified of Block Connects and Disconnects**<br />
 
 The following is example node.js code which uses [ws](https://github.com/einaros/ws) (can be installed with `npm install ws`) to connect with a btcd instance, issues [notifyblocks](#notifyblocks) to register for [blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected) notifications, and displays all incoming messages.
 
