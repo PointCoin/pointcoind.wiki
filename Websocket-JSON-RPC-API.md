@@ -17,11 +17,11 @@
 
 <a name="Overview" />
 ### 1. Overview
-In addition to [legacy RPC](https://github.com/conformal/btcd/wiki/JSON-RPC-API) using HTTP POST, btcd provides additional support for RPC over websockets.  Websockets are the preferred transport for btcd RPC and are used by applications such as [btcwallet](https://github.com/conformal/btcwallet) for inter-process communication with btcd.
+In addition to [standard RPC](https://github.com/conformal/btcd/wiki/JSON-RPC-API) using HTTP POST, btcd provides additional support for RPC over websockets.  Websockets are the preferred transport for btcd RPC and are used by applications such as [btcwallet](https://github.com/conformal/btcwallet) for inter-process communication with btcd.
 
-btcd websocket RPC, like legacy RPC, is performed using requests and responses following the [JSON-RPC specification](http://json-rpc.org/wiki/specification).  All implemented legacy RPC requests are also available for use by websocket connections, with the only difference being that all requests and responses are sent asynchronously.  Please reference the [JSON-RPC API](JSON RPC API) for documentation on btcd legacy command support.
+btcd websocket RPC, like standard RPC, is performed using requests and responses following the [JSON-RPC specification](http://json-rpc.org/wiki/specification).  All implemented standard RPC requests are also available for use by websocket connections, with the only difference being that all requests and responses are sent asynchronously.  Please reference the [JSON-RPC API](JSON RPC API) for documentation on btcd standard command support.
 
-In addition to the legacy API, an extension API has been developed that is exclusive to clients using websockets.  In its current state, this API attempts to cover features found missing in the legacy API during the development of [btcwallet](https://github.com/conformal/btcwallet).
+In addition to the standard API, an extension API has been developed that is exclusive to clients using websockets.  In its current state, this API attempts to cover features found missing in the standard API during the development of [btcwallet](https://github.com/conformal/btcwallet).
 
 The extension API should be considered a work in progress, incomplete, and susceptible to changes (both additions and removals).
 
