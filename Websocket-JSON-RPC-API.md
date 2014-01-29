@@ -399,7 +399,7 @@ Example output:
 <a name="ExampleNodeJsCode" />
 ### 6. Example node.js Code
 
-<a name="ExampleGetBlockCount" />
+<a name="ExampleNotifyBlocks" />
 ### 6.1 Using notifyblocks to be Notified of Block Connects and Disconnects
 
 The following is example node.js code which uses [ws](https://github.com/einaros/ws) (can be installed with `npm install ws`) to connect with a btcd instance, issues [notifyblocks](#notifyblocks) to register for [blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected) notifications, and displays all incoming messages.
