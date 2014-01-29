@@ -39,7 +39,7 @@ The following authentication details are needed before establishing a connection
 <a name="HTTPAuth" />
 **2.2 HTTP Basic Access Authentication**<br />
 
-The btcd legacy RPC server uses HTTP [basic access authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with the **rpcuser** and **rpcpass** detailed above.  If the supplied credentials are invalid, you will be disconnected immediately upon making the connection.
+The btcd RPC server uses HTTP [basic access authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) with the **rpcuser** and **rpcpass** detailed above.  If the supplied credentials are invalid, you will be disconnected immediately upon making the connection.
 
 <a name="CLIUtil" />
 ### 3. Command-line Utility
