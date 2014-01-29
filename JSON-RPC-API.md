@@ -402,7 +402,7 @@ The following is an overview of the RPC methods which are implemented by btcd, b
 The following section provides examples of using the RPC interface using Go and [btcjson](https://github.com/conformal/btcjson).
 
 <a name="ExampleGetBlockCount" />
-### 6.1 Using getblockcount to Retrieve the Current Block Height
+**6.1 Using getblockcount to Retrieve the Current Block Height**<br />
 
 The following is an example Go application which uses [btcjson](https://github.com/conformal/btcjson) to connect with a btcd instance, issues [getblockcount](#getblockcount) to retrieve the current block height, and displays it.
 
@@ -460,7 +460,7 @@ Which results in:
 ```
 
 <a name="ExampleGetBlock" />
-### 6.2 Using getblock to Retrieve the Genesis Block
+**6.2 Using getblock to Retrieve the Genesis Block**<br />
 
 The following is an example Go application which uses [btcjson](https://github.com/conformal/btcjson) to connect with a btcd instance, issues [getblock](#getblock) to retrieve information about the Genesis block, and display a few details about it.
 
