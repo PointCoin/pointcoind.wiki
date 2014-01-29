@@ -439,6 +439,6 @@ ws.on('error', function(derp) {
   console.log('ERROR:' + derp);
 })
 ws.on('close', function(data) {
-  console.log('DISCONNECTEED');
+  console.log('DISCONNECTED');
 })
 ```
