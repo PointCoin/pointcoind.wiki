@@ -12,7 +12,7 @@ Welcome to the btcd wiki!
 
 ### Developer Resources
 * [Code Contribution Guidelines](https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines)
-* [Legacy JSON-RPC Reference](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
+* [Standard JSON-RPC Reference](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
   * [RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#wiki-ExampleGoApp)
 * [Websocket JSON-RPC Reference](https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API)
   * [Websocket RPC Examples](https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API#wiki-ExampleGoApplications)
