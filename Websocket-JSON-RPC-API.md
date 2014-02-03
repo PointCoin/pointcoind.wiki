@@ -363,7 +363,7 @@ func main() {
 
 // BtcdWS opens a websocket connection to a btcd instance.
 func BtcdWS(connect string, certificates []byte, user, pass string) (*websocket.Conn, error) {
-	url := fmt.Sprintf("wss://%s/wallet", connect)
+	url := fmt.Sprintf("wss://%s/ws", connect)
 	config, err := websocket.NewConfig(url, "https://localhost/")
 	if err != nil {
 		return nil, err
@@ -419,7 +419,7 @@ var password = "yourpassword";
 // Initiate the websocket connection.  The btcd generated certificate acts as
 // its own certificate authority, so it needs to be specified in the 'ca' array
 // for the certificate to properly validate.
-var ws = new WebSocket('wss://127.0.0.1:8334/wallet', {
+var ws = new WebSocket('wss://127.0.0.1:8334/ws', {
   headers: {
     'Authorization': 'Basic '+new Buffer(user+':'+password).toString('base64')
   },
