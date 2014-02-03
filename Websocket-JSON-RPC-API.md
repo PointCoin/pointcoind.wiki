@@ -17,7 +17,7 @@
 
 <a name="Overview" />
 ### 1. Overview
-In addition to [standard RPC](https://github.com/conformal/btcd/wiki/JSON-RPC-API) using HTTP POST, btcd provides additional support for RPC over websockets.  Websockets are the preferred transport for btcd RPC and are used by applications such as [btcwallet](https://github.com/conformal/btcwallet) for inter-process communication with btcd.
+In addition to [standard RPC](https://github.com/conformal/btcd/wiki/JSON-RPC-API) using HTTP POST, btcd provides additional support for RPC over websockets.  Websockets are the preferred transport for btcd RPC and are used by applications such as [btcwallet](https://github.com/conformal/btcwallet) for inter-process communication with btcd.  The websocket connection endpoint for btcd is `wss://your_ip_or_domain:8334/ws`.
 
 btcd websocket RPC, like standard RPC, is performed using requests and responses following the [JSON-RPC specification](http://json-rpc.org/wiki/specification).  All implemented standard RPC requests are also available for use by websocket connections, with the only difference being that all requests and responses are sent asynchronously.  Please reference the [JSON-RPC API](JSON RPC API) for documentation on btcd standard command support.
 
