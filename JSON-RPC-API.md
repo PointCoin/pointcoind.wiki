@@ -69,16 +69,17 @@ The following is an overview of the RPC methods and their current status.  Click
 |11|[getdifficulty](#getdifficulty)|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
 |12|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
 |13|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.|
-|14|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.<br />|
-|15|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
-|16|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
-|17|[help](#help)|Returns a list of all commands or help for a specified command.|
-|18|[ping](#ping)|Queues a ping to be sent to each connected peer.|
-|19|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
-|20|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
-|21|[stop](#stop)|Shutdown btcd.|
-|22|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
-|23|[verifychain](#verifychain)|Verifies the block chain database.|
+|14|[getnettotals](#getnettotals)|Returns a JSON object containing network traffic statistics.|
+|15|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.|
+|16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
+|17|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
+|18|[help](#help)|Returns a list of all commands or help for a specified command.|
+|19|[ping](#ping)|Queues a ping to be sent to each connected peer.|
+|20|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
+|21|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
+|22|[stop](#stop)|Shutdown btcd.|
+|23|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
+|24|[verifychain](#verifychain)|Verifies the block chain database.|
 
 <a name="MethodDetails" />
 **4.2 Method Details**<br />
@@ -241,6 +242,18 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns a recent hashes per second performance measurement while generating coins (mining).|
 |Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.</font>|
 |Returns|`0` (numeric)|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+<a name="getnettotals"/>
+
+|   |   |
+|---|---|
+|Method|getnettotals|
+|Parameters|None|
+|Description|Returns a JSON object containing network traffic statistics.|
+|Returns|`{`<br />&nbsp;&nbsp;`"totalbytesrecv": n,  (numeric) total bytes received`<br />&nbsp;&nbsp;`"totalbytessent": n,  (numeric) total bytes sent`<br />&nbsp;&nbsp;`"timemillis": n  (numeric) number of milliseconds since 1 Jan 1970 GMT`<br />`}`|
+|Example Return|`{`<br />&nbsp;&nbsp;`"totalbytesrecv": 1150990,`<br />&nbsp;&nbsp;`"totalbytessent": 206739,`<br />&nbsp;&nbsp;`"timemillis": 1391616299156506`<br />`}`|
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
