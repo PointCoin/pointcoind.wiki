@@ -70,16 +70,17 @@ The following is an overview of the RPC methods and their current status.  Click
 |12|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
 |13|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.|
 |14|[getnettotals](#getnettotals)|Returns a JSON object containing network traffic statistics.|
-|15|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.|
-|16|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
-|17|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
-|18|[help](#help)|Returns a list of all commands or help for a specified command.|
-|19|[ping](#ping)|Queues a ping to be sent to each connected peer.|
-|20|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
-|21|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
-|22|[stop](#stop)|Shutdown btcd.|
-|23|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
-|24|[verifychain](#verifychain)|Verifies the block chain database.|
+|15|[getnetworkhashps](#getnetworkhashps)|Returns the estimated network hashes per second for the block heights provided by the parameters.|
+|16|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.|
+|17|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
+|18|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
+|19|[help](#help)|Returns a list of all commands or help for a specified command.|
+|20|[ping](#ping)|Queues a ping to be sent to each connected peer.|
+|21|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
+|22|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
+|23|[stop](#stop)|Shutdown btcd.|
+|24|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
+|25|[verifychain](#verifychain)|Verifies the block chain database.|
 
 <a name="MethodDetails" />
 **4.2 Method Details**<br />
@@ -254,6 +255,18 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns a JSON object containing network traffic statistics.|
 |Returns|`{`<br />&nbsp;&nbsp;`"totalbytesrecv": n,  (numeric) total bytes received`<br />&nbsp;&nbsp;`"totalbytessent": n,  (numeric) total bytes sent`<br />&nbsp;&nbsp;`"timemillis": n  (numeric) number of milliseconds since 1 Jan 1970 GMT`<br />`}`|
 |Example Return|`{`<br />&nbsp;&nbsp;`"totalbytesrecv": 1150990,`<br />&nbsp;&nbsp;`"totalbytessent": 206739,`<br />&nbsp;&nbsp;`"timemillis": 1391626433845`<br />`}`|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+<a name="getnetworkhashps"/>
+
+|   |   |
+|---|---|
+|Method|getnetworkhashps|
+|Parameters|1. blocks (numeric, optional, default=120) - The number of blocks, or -1 for blocks since last difficulty change<br />2. height (numeric, optional, default=-1) - Perform estimate ending with this height or -1 for current best chain block height|
+|Description|Returns the estimated network hashes per second for the block heights provided by the parameters.|
+|Returns|numeric|
+|Example Return|`6573971939`|
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
