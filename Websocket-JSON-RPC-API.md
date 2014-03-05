@@ -119,7 +119,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|notifyblocks|
-|Notification|[blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected)|
+|Notifications|[blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected)|
 |Parameters|None|
 |Description|Request notifications for whenever a block is connected or disconnected from the main (best) chain.|
 |Returns|Nothing|
@@ -132,7 +132,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|notifynewtxs|
-|Notification|[recvtx](#recvtx)|
+|Notifications|[recvtx](#recvtx)|
 |Parameters|1. Addresses (JSON array, required)<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`|
 |Description|Send a recvtx notification when a transaction added to mempool or appears in a newly-attached block contains a txout pkScript sending to any of the passed addresses.|
 |Returns|Nothing|
@@ -145,7 +145,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|notifyspent|
-|Notification|[redeemingtx](#redeemingtx)|
+|Notifications|[redeemingtx](#redeemingtx)|
 |Parameters|1. TxSha (string, required) the hex-encoded bytes of the outpoint transaction hash<br />2. Index (numeric, required) the txout index of the outpoint|
 |Description|Send a redeemingtx notification when a transaction spending the outpoint appears in mempool (if relayed to this btcd instance) and when such a transaction first appears in a newly-attached block.|
 |Returns|Nothing|
@@ -171,7 +171,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|notifyallnewtxs|
-|Notification|[alltx](#alltx) or [allverbosetx](#allverbosetx)|
+|Notifications|[alltx](#alltx) or [allverbosetx](#allverbosetx)|
 |Parameters|1. verbose (boolean, optional, default=false) - specifies which type of notification to receive.  If verbose is true, then the caller receives [allverbosetx](#allverbosetx), otherwise the caller receives [alltx](#alltx)|
 |Description|Send either an [alltx](#alltx) or an [allverbosetx](#allverbosetx) notification when a new transaction is accepted.|
 |Returns|Nothing|
