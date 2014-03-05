@@ -193,7 +193,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |1|[blockconnected](#blockconnected)|Block connected to the main chain.|
 |2|[blockdisconnected](#blockdisconnected)|Block disconnected from the main chain.|
 |3|[recvtx](#recvtx)|Processed a transaction output spending to a wallet address.|
-|4|[txspent](#txspent)|Processed a block containing a transaction that spends a requested outpoint.|
+|4|[redeemingtx](#redeemingtx)|Processed a transaction that spends a registered outpoint.|
 |5|[alltx](#alltx)|Received a new transaction after requesting simple notifications of all new transactions.|
 |6|[allverbosetx](#allverbosetx)|Received a new transaction after requesting verbose notifications of all new transactions.|
 
