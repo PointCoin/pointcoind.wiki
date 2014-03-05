@@ -132,9 +132,9 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|notifynewtxs|
-|Notifications|[recvtx](#recvtx)|
+|Notifications|[recvtx](#recvtx) and [redeemingtx](#redeemingtx)|
 |Parameters|1. Addresses (JSON array, required)<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`|
-|Description|Send a recvtx notification when a transaction added to mempool or appears in a newly-attached block contains a txout pkScript sending to any of the passed addresses.|
+|Description|Send a recvtx notification when a transaction added to mempool or appears in a newly-attached block contains a txout pkScript sending to any of the passed addresses.  Matching outpoints are automatically registered for redeemingtx notifications.|
 |Returns|Nothing|
 [Return to Request Overview](#ExtensionRequestOverview)<br />
 
