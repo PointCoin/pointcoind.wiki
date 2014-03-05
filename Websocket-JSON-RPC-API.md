@@ -294,8 +294,10 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/base64"
+	"encoding/hex"
 	"fmt"
 	"github.com/conformal/btcjson"
+	"github.com/conformal/btcutil"
 	"github.com/conformal/btcws"
 	"io/ioutil"
 	"log"
@@ -380,9 +382,37 @@ func main() {
 			case *btcws.BlockDisconnectedNtfn:
 				log.Printf("block %v (height %v) disconnected from chain", cn.Hash, cn.Height)
 
-			case *btcws.ProcessedTxNtfn: // from a rescan request
-				log.Printf("rescanned block %v includes outpoint %v:%v to %v",
-					cn.BlockHash, cn.TxID, cn.TxOutIndex, cn.Receiver)
+			case *btcws.RecvTxNtfn: // from a rescan request
+				if cn.Block == nil {
+					continue
+				}
+				serializedTx, err := hex.DecodeString(cn.HexTx)
+				if err != nil {
+					log.Printf("cannot parse transaction hex: %v", err)
+				}
+				tx, err := btcutil.NewTxFromBytes(serializedTx)
+				if err != nil {
+					log.Printf("cannot parse transaction: %v", err)
+					continue
+				}
+				log.Printf("rescanned block %v includes tx %v sending to a registered address",
+					cn.Block.Hash, tx.Sha())
+
+			case *btcws.RedeemingTxNtfn: // from a rescan request
+				if cn.Block == nil {
+					continue
+				}
+				serializedTx, err := hex.DecodeString(cn.HexTx)
+				if err != nil {
+					log.Printf("cannot parse transaction hex: %v", err)
+				}
+				tx, err := btcutil.NewTxFromBytes(serializedTx)
+				if err != nil {
+					log.Printf("cannot parse transaction: %v", err)
+					continue
+				}
+				log.Printf("rescanned block %v includes tx %v spending a registered outpoint",
+					cn.Block.Hash, tx.Sha())
 			}
 		}
 
@@ -421,10 +451,11 @@ func BtcdWS(connect string, certificates []byte, user, pass string) (*websocket.
 Example output:
 
 ```
-2014/01/17 17:21:17 sent notifyblocks request with id 0
-2014/01/17 17:21:17 sent rescan request with id 1
-2014/01/17 17:21:22 rescanned block 000000000000000325474bb799b9e591f965ca4461b72cb7012b808db92bb2fc includes outpoint 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad:0 to 17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH
-2014/01/17 17:21:30 block 000000000000000048699651891a930f05f38df38dd01d4a196ed23a792345cc (height 281034) connected to chain
+2014/03/05 11:34:38 sent notifyblocks request with id 0
+2014/03/05 11:34:38 sent rescan request with id 1
+2014/03/05 11:34:44 rescanned block 000000000000000325474bb799b9e591f965ca4461b72cb7012b808db92bb2fc includes tx 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad sending to a registered address
+2014/03/05 11:35:23 rescanned block 00000000000000017188b968a371bab95aa43522665353b646e41865abae02a4 includes tx 4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece spending a registered outpoint
+2014/03/05 11:38:05 block 0000000000000000a421dd7fe41f8a75e3d32b85b6c5cd45af15b1338991110a (height 289059) connected to chain
 ```
 
 <a name="ExampleNodeJsCode" />
