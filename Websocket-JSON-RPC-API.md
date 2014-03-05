@@ -239,15 +239,15 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 
 ***
 
-<a name="txspent"/>
+<a name="redeemingtx"/>
 
 |   |   |
 |---|---|
-|Method|txspent|
-|Request|[notifyspent](#notifyspent)|
-|Parameters|1. TxID (string) hex-encoded bytes of the transaction hash of the spent outpoint<br />2. TxOutIndex (numeric) transaction output index of the spent outpoint.<br />3. SpendingTx (string) hex-encoded bytes of the txid of the transaction spending this outpoint|
-|Description|Notifies a client when an outpoint requested with a notifyspent request is spent by a transaction appearing in a block connected to the main chain.|
-|Example|Example txspent notification for mainnet outpoint 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad:0 after being spent by transaction 4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece (newlines added for readability):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "txspent",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad",`<br />&nbsp;&nbsp;&nbsp;`0,`<br />&nbsp;&nbsp;&nbsp;`"4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece"`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null`<br />`}`|
+|Method|redeemingtx|
+|Requests|[notifyspent](#notifyspent) and [rescan](#rescan)|
+|Parameters|1. Transaction (string) full transaction encodeded as a hex string<br />2. Block details (object, optional) details about a block and the index of the transaction within a block, if the transaction is mined|
+|Description|Notifies a client when an registered outpoint is spent by a transaction accepted to mempool and/or mined into a block.|
+|Example|Example redeemingtx notification for mainnet outpoint 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad:0 after being spent by transaction 4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece (newlines added for readability):<br />`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "txspent",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`"61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad",`<br />&nbsp;&nbsp;&nbsp;`0,`<br />&nbsp;&nbsp;&nbsp;`"4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece"`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null`<br />`}`|
 [Return to Notification Overview](#NotificationOverview)<br />
 
 ***
