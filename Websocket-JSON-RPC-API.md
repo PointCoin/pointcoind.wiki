@@ -132,7 +132,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|notifynewtxs|
-|Notification|[processedtx](#processedtx)|
+|Notification|[recvtx](#recvtx)|
 |Parameters|1. Addresses (JSON array, required)<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`|
 |Description|Send a recvtx notification when a transaction added to mempool or appears in a newly-attached block contains a txout pkScript sending to any of the passed addresses.|
 |Returns|Nothing|
@@ -145,7 +145,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|notifyspent|
-|Notification|[txspent](#txspent)|
+|Notification|[redeemingtx](#redeemingtx)|
 |Parameters|1. TxSha (string, required) the hex-encoded bytes of the outpoint transaction hash<br />2. Index (numeric, required) the txout index of the outpoint|
 |Description|Send a redeemingtx notification when a transaction spending the outpoint appears in mempool (if relayed to this btcd instance) and when such a transaction first appears in a newly-attached block.|
 |Returns|Nothing|
@@ -158,7 +158,7 @@ The following is an overview of the RPC extension requests available to websocke
 |   |   |
 |---|---|
 |Method|rescan|
-|Notification|[processedtx](#processedtx)|
+|Notifications|[recvtx](#recvtx) and [redeemingtx](#redeemingtx)|
 |Parameters|1. BeginBlock (numeric, required) block height to begin rescanning from<br />2. Addresses (JSON object, required)<br />&nbsp;`{ (JSON object)`<br />&nbsp;&nbsp;`"bitcoinaddress": null,`<br />&nbsp;&nbsp;`...`<br />&nbsp;`}`<br />3. EndBlock (numeric, option) height of final block to rescan|
 |Description|Rescan blockchain for transactions to addresses, starting at block height BeginBlock and ending at height EndBlock.  If EndBlock is omitted, the rescan continues through the best block in the main chain.  Rescan results are sent as recvtx and redeemingtx notifications.  This call returns once the rescan completes.|
 |Returns|Nothing|
