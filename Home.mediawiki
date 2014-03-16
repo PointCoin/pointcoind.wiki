@@ -54,6 +54,14 @@ rpcpass=SomeDecentp4ssw0rd
 *[https://github.com/conformal/btcd/wiki/How-To-Listen-on-Specific-Interfaces How To Listen on Specific Interfaces]
 *[https://github.com/conformal/btcd/wiki/Configuring-Tor Configuring btcd with Tor]
 
+==Contact==
+===IRC===
+*[irc://irc.conformal.com:+6697 irc.conformal.com], port 6697, channel #btcd
+===Mailing Lists===
+To subscribe to a given list, send email to listname+subscribe@opensource.conformal.com.
+*btcd: discussion of btcd and its packages.
+*btcd-commits: readonly mail-out of source code changes.
+
 ==Developer Resources==
 *[https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines Code Contribution Guidelines]
 *[https://github.com/conformal/btcd/wiki/JSON-RPC-API Standard JSON-RPC Reference]
