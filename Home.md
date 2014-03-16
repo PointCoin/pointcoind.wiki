@@ -1,4 +1,5 @@
-Welcome to the btcd wiki!
+### About
+btcd is a full node bitcoin implementation written in [Go](http://golang.org).
 
 ### Getting Started
 * Under construction
