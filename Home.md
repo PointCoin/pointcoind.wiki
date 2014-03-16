@@ -34,8 +34,9 @@ btcctl is a command line utility that can be used to both control and query btcd
 btcd does _not_ enable its RPC server by default;  You must configure at minimum both an RPC username and password:
 
 * Command line
-
-``$ btcd -u myuser -P SomeDecentp4ssw0rd``
+<pre>
+$ btcd -u myuser -P SomeDecentp4ssw0rd
+</pre>
 
 * Configuration file
 <pre>
