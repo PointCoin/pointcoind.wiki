@@ -1,34 +1,34 @@
-### About
-btcd is a full node bitcoin implementation written in [Go](http://golang.org), licensed under the [copyfree](http://www.copyfree.org) ISC License.
+== About ==
+
+btcd is a full node bitcoin implementation written in [http://golang.org Go], licensed under the [http://www.copyfree.org copyfree] ISC License.
 
 This project is currently under active development and is in an Alpha state.
 
-It currently properly downloads, validates, and serves the block chain using the exact rules (including bugs) for block acceptance as the reference implementation, [bitcoind](https://github.com/bitcoin/bitcoin). We have taken great care to avoid btcd causing a fork to the block chain. It passes all of the '[official](https://github.com/TheBlueMatt/test-scripts)' block acceptance tests.
+It currently properly downloads, validates, and serves the block chain using the exact rules (including bugs) for block acceptance as the reference implementation, [https://github.com/bitcoin/bitcoin bitcoind]. We have taken great care to avoid btcd causing a fork to the block chain. It passes all of the '[https://github.com/TheBlueMatt/test-scripts/ official]' block acceptance tests.
 
 It also properly relays newly mined blocks, maintains a transaction pool, and relays individual transactions that have not yet made it into a block. It ensures all individual transactions admitted to the pool follow the rules required into the block chain and also includes the vast majority of the more strict checks which filter transactions based on miner requirements ("standard" transactions).
 
-One key difference between btcd and bitcoind is that btcd does NOT include wallet functionality and this was a very intentional design decision. See the [blog entry](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon) for more details. This means you can't actually make or receive payments directly with btcd. That functionality is provided by the [btcwallet](https://github.com/conformal/btcwallet) and [btcgui](https://github.com/conformal/btcgui) projects which are both under active development.
+One key difference between btcd and bitcoind is that btcd does NOT include wallet functionality and this was a very intentional design decision. See the [https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon blog entry] for more details. This means you can't actually make or receive payments directly with btcd. That functionality is provided by the [https://github.com/conformal/btcwallet btcwallet] and [https://github.com/conformal/btcgui btcgui] projects which are both under active development.
 
-### Getting Started
-#### Installation
+==Getting Started==
+===Installation===
 
-**Windows**
+====Windows====
 
-1. Install the MSI available at: https://github.com/conformal/btcd/releases
-2. Launch btcd from the Start Menu
+# Install the MSI available at: https://github.com/conformal/btcd/releases
+# Launch btcd from the Start Menu
 
-**Linux/BSD/MacOSX/POSIX**
+====Linux/BSD/MacOSX/POSIX====
 
-1. Install Go according to the installation instructions here: http://golang.org/doc/install
-2. Run the following command to obtain btcd, its dependencies, and install it:<br />
-   ``$ go get github.com/conformal/btcd/...``
+# Install Go according to the installation instructions here: http://golang.org/doc/install
+# Run the following command to obtain btcd, its dependencies, and install it:
+   <pre>$ go get github.com/conformal/btcd/...</pre>
 
-   To upgrade, run the following command:<br />
+   To upgrade, run the following command:
     ``$ go get -u github.com/conformal/btcd/...``
+# Run btcd: <pre>$ btcd</pre>
 
-3. Run btcd: ``$ btcd``
-
-### Configuration
+===Configuration===
 
 btcd has a number of configuration options, which can be viewed by running: ``$ btcd --help``
 
