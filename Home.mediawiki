@@ -1,15 +1,19 @@
 == About ==
-
+<p align="justify">
 btcd is a full node bitcoin implementation written in [http://golang.org Go], licensed under the [http://www.copyfree.org copyfree] ISC License.
-
+</p>
+<p align="justify">
 This project is currently under active development and is in an Alpha state.
-
+</p>
+<p align="justify">
 It currently properly downloads, validates, and serves the block chain using the exact rules (including bugs) for block acceptance as the reference implementation, [https://github.com/bitcoin/bitcoin bitcoind]. We have taken great care to avoid btcd causing a fork to the block chain. It passes all of the '[https://github.com/TheBlueMatt/test-scripts/ official]' block acceptance tests.
-
+</p>
+<p align="justify">
 It also properly relays newly mined blocks, maintains a transaction pool, and relays individual transactions that have not yet made it into a block. It ensures all individual transactions admitted to the pool follow the rules required into the block chain and also includes the vast majority of the more strict checks which filter transactions based on miner requirements ("standard" transactions).
-
+</p>
+<p align="justify">
 One key difference between btcd and bitcoind is that btcd does NOT include wallet functionality and this was a very intentional design decision. See the [https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon blog entry] for more details. This means you can't actually make or receive payments directly with btcd. That functionality is provided by the [https://github.com/conformal/btcwallet btcwallet] and [https://github.com/conformal/btcgui btcgui] projects which are both under active development.
-
+</p>
 ==Getting Started==
 ===Installation===
 
