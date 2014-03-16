@@ -45,13 +45,14 @@ rpcuser=myuser
 rpcpass=SomeDecentp4ssw0rd
 </pre>
 
+==Help==
+===Startup===
 * [https://github.com/conformal/btcd/wiki/Using-bootstrap.dat Using boostrap.dat]
 
 ===Network Configuration===
 *[https://github.com/conformal/btcd/wiki/What-Ports-Are-Used-by-Default%3F What Ports Are Used by Default?]
 *[https://github.com/conformal/btcd/wiki/How-To-Listen-on-Specific-Interfaces How To Listen on Specific Interfaces]
 *[https://github.com/conformal/btcd/wiki/Configuring-Tor Configuring btcd with Tor]
-*More to come...
 
 ==Developer Resources==
 *[https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines Code Contribution Guidelines]
