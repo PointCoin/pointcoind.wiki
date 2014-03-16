@@ -31,7 +31,7 @@ One key difference between btcd and bitcoind is that btcd does NOT include walle
 
 ===Configuration===
 
-btcd has a number of configuration options, which can be viewed by running: $ btcd --help
+btcd has a number of configuration options, which can be viewed by running: <pre>$ btcd --help</pre>
 
 ===Controlling and querying btcd via btcctl===
 
