@@ -47,7 +47,8 @@ rpcpass=SomeDecentp4ssw0rd
 
 ==Help==
 ===Startup===
-* [https://github.com/conformal/btcd/wiki/Using-bootstrap.dat Using boostrap.dat]
+====Bootstrap====
+*[https://github.com/conformal/btcd/wiki/Using-bootstrap.dat Using bootstrap.dat]
 
 ===Network Configuration===
 *[https://github.com/conformal/btcd/wiki/What-Ports-Are-Used-by-Default%3F What Ports Are Used by Default?]
@@ -56,11 +57,10 @@ rpcpass=SomeDecentp4ssw0rd
 
 ==Contact==
 ===IRC===
-*[irc://irc.conformal.com:+6697 irc.conformal.com], port 6697, channel #btcd
+*[irc://irc.conformal.com:+6697 irc.conformal.com], port 6697, tls, channel #btcd
 ===Mailing Lists===
-To subscribe to a given list, send email to listname+subscribe@opensource.conformal.com.
-*btcd: discussion of btcd and its packages.
-*btcd-commits: readonly mail-out of source code changes.
+*[mailto:btcd+subscribe@opensource.conformal.com btcd]: discussion of btcd and its packages.
+*[mailto:btcd-commits+subscribe@opensource.conformal.com btcd-commits]: readonly mail-out of source code changes.
 
 ==Developer Resources==
 *[https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines Code Contribution Guidelines]
