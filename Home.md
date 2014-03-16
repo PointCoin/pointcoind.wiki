@@ -28,6 +28,22 @@ One key difference between btcd and bitcoind is that btcd does NOT include walle
 
 3. Run btcd: ``$ btcd``
 
+### Controlling and querying btcd via btcctl
+
+btcctl is a command line utility that can be used to both control and query btcd via [RPC](http://en.wikipedia.org/wiki/Remote_procedure_call).
+btcd does _not_ enable its RPC server by default;  You must configure at minimum both an RPC username and password:
+
+* Command line
+
+``$ btcd -u myuser -P SomeDecentp4ssw0rd``
+
+* Configuration file
+<pre>
+[Application Options]
+rpcuser=myuser
+rpcpass=SomeDecentp4ssw0rd
+</pre>
+
 * [Using boostrap.dat](https://github.com/conformal/btcd/wiki/Using-bootstrap.dat)
 
 ### Network Configuration
