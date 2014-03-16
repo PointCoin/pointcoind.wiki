@@ -38,11 +38,6 @@ btcd has a number of configuration options, which can be viewed by running: ``$ 
 btcctl is a command line utility that can be used to both control and query btcd via [http://www.wikipedia.org/wiki/Remote_procedure_call RPC].
 btcd does <strong>not</strong> enable its RPC server by default;  You must configure at minimum both an RPC username and password:
 
-* Command line
-<pre>
-$ btcd -u myuser -P SomeDecentp4ssw0rd
-</pre>
-
 * btcd.conf configuration file
 <pre>
 [Application Options]
