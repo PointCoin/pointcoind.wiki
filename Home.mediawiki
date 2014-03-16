@@ -32,10 +32,10 @@ One key difference between btcd and bitcoind is that btcd does NOT include walle
 
 btcd has a number of configuration options, which can be viewed by running: ``$ btcd --help``
 
-### Controlling and querying btcd via btcctl
+===Controlling and querying btcd via btcctl===
 
 btcctl is a command line utility that can be used to both control and query btcd via [http://www.wikipedia.org/wiki/Remote_procedure_call RPC].
-btcd does _not_ enable its RPC server by default;  You must configure at minimum both an RPC username and password:
+btcd does <strong>not</strong> enable its RPC server by default;  You must configure at minimum both an RPC username and password:
 
 * Command line
 <pre>
