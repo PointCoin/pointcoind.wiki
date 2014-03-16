@@ -45,6 +45,15 @@ rpcuser=myuser
 rpcpass=SomeDecentp4ssw0rd
 </pre>
 
+* btcctl.conf configuration file
+<pre>
+[Application Options]
+rpcuser=myuser
+rpcpass=SomeDecentp4ssw0rd
+</pre>
+
+For a list of available options, run: <pre>$ btcctl --help</pre>
+
 ==Help==
 ===Startup===
 ====Bootstrap.dat====
