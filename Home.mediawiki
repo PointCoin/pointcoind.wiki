@@ -52,23 +52,23 @@ rpcpass=SomeDecentp4ssw0rd
 * [https://github.com/conformal/btcd/wiki/Using-bootstrap.dat Using boostrap.dat]
 
 ===Network Configuration===
-* [https://github.com/conformal/btcd/wiki/What-Ports-Are-Used-by-Default%3F What Ports Are Used by Default?]
-* [https://github.com/conformal/btcd/wiki/How-To-Listen-on-Specific-Interfaces How To Listen on Specific Interfaces]
-* [https://github.com/conformal/btcd/wiki/Configuring-Tor Configuring btcd with Tor]
-* More to come...
+*[https://github.com/conformal/btcd/wiki/What-Ports-Are-Used-by-Default%3F What Ports Are Used by Default?]
+*[https://github.com/conformal/btcd/wiki/How-To-Listen-on-Specific-Interfaces How To Listen on Specific Interfaces]
+*[https://github.com/conformal/btcd/wiki/Configuring-Tor Configuring btcd with Tor]
+*More to come...
 
 ===Developer Resources===
-* [https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines Code Contribution Guidelines]
-* [https://github.com/conformal/btcd/wiki/JSON-RPC-API Standard JSON-RPC Reference]
-  * [https://github.com/conformal/btcd/wiki/JSON-RPC-API#wiki-ExampleGoApp RPC Examples]
-* [https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API Websocket JSON-RPC Reference]
-  * [https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API#wiki-ExampleGoApplications Websocket RPC Examples]
-* Conformal Bitcoin-related Go Packages:
-  * [https://github.com/conformal/btcjson btcjson] - Provides an extensive API for controlling and communicating with the client using JSON-RPC calls
-  * [https://github.com/conformal/btcws btcws] - Custom types for btcd websocket extension commands (registers the websocket extension commands with [btcjson](https://github.com/conformal/btcjson))
-  * [https://github.com/conformal/btcwire btcwire] - Implements the bitcoin wire protocol and is a core package from btcd
-  * [https://github.com/conformal/btcchain btcchain] - Implements Bitcoin block handling and chain selection rules
-  * [https://github.com/conformal/btcscript btcscript] - Implements the Bitcoin transaction scripting language
-  * [https://github.com/conformal/btcec btcec] - Implements support for the elliptic curve cryptographic functions needed for the Bitcoin scripts
-  * [https://github.com/conformal/btcdb btcdb] - Provides a database interface for the Bitcoin block chain
-  * [https://github.com/conformal/btcutil btcutil] - Provides Bitcoin-specific convenience functions and types
+*[https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines Code Contribution Guidelines]
+*[https://github.com/conformal/btcd/wiki/JSON-RPC-API Standard JSON-RPC Reference]
+**[https://github.com/conformal/btcd/wiki/JSON-RPC-API%23wiki-ExampleGoApp RPC Examples]
+*[https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API Websocket JSON-RPC Reference]
+**[https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API%23wiki-ExampleGoApplications Websocket RPC Examples]
+*Conformal Bitcoin-related Go Packages:
+**[https://github.com/conformal/btcjson btcjson] - Provides an extensive API for controlling and communicating with the client using JSON-RPC calls
+**[https://github.com/conformal/btcws btcws] - Custom types for btcd websocket extension commands (registers the extension commands with [https://github.com/conformal/btcjson btcjson])
+**[https://github.com/conformal/btcwire btcwire] - Implements the bitcoin wire protocol and is a core package from btcd
+**[https://github.com/conformal/btcchain btcchain] - Implements Bitcoin block handling and chain selection rules
+**[https://github.com/conformal/btcscript btcscript] - Implements the Bitcoin transaction scripting language
+**[https://github.com/conformal/btcec btcec] - Implements support for the elliptic curve cryptographic functions needed for the Bitcoin scripts
+**[https://github.com/conformal/btcdb btcdb] - Provides a database interface for the Bitcoin block chain
+**[https://github.com/conformal/btcutil btcutil] - Provides Bitcoin-specific convenience functions and types
