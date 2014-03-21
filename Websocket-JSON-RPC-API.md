@@ -356,10 +356,8 @@ func main() {
 
 	// Marshal and send a rescan request (starting at block height 276000)
 	// for a single address.
-	addrs := map[string]struct{}{
-		"17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH": struct{}{},
-	}
-	rescanCmd, err := btcws.NewRescanCmd(1, 276000, addrs)
+	addrs := []string{"17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH"}
+	rescanCmd, err := btcws.NewRescanCmd(1, 276000, addrs, nil)
 	if err == nil {
 		sendCmd <- rescanCmd
 	}
