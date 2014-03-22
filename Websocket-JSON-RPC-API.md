@@ -73,7 +73,7 @@ The following is an overview of the RPC extension requests available to websocke
 |4|[notifyblocks](#notifyblocks)|Send notifications when a block is connected or disconnected from the best chain.|
 |5|[notifynewtxs](#notifynewtxs)|Send notifications when a txout spends to an address.|
 |6|[notifyspent](#notifyspent)|Send notification when a txout is spent.|
-|7|[rescan](#rescan)|Rescan blockchain for transactions to addresses.|
+|7|[rescan](#rescan)|Rescan block chain for transactions to addresses.|
 |8|[notifyallnewtxs](#notifyallnewtxs)|Send notifications for all new transactions|
 
 <a name="ExtensionRequestDetails" />
@@ -160,7 +160,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Method|rescan|
 |Notifications|[recvtx](#recvtx) and [redeemingtx](#redeemingtx)|
 |Parameters|1. BeginBlock (numeric, required) block height to begin rescanning from<br />2. Addresses (JSON array, required)<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...` <br />&nbsp;`]`<br />3. Outpoints (JSON array, required)<br />&nbsp;`[ (JSON array)`<br />&nbsp;&nbsp;`{ (JSON object)`<br />&nbsp;&nbsp;&nbsp;`"hash":"data", (string) the hex-encoded bytes of the outpoint hash`<br />&nbsp;&nbsp;&nbsp;`"index":n (numeric) the txout index of the outpoint`<br />&nbsp;&nbsp;`},`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`<br />4. EndBlock (numeric, option) height of final block to rescan|
-|Description|Rescan blockchain for transactions to addresses, starting at block height BeginBlock and ending at height EndBlock.  If EndBlock is omitted, the rescan continues through the best block in the main chain.  The current known UTXO set for all passed addresses at height BeginBlock should included in the Outpoints argument.  Rescan results are sent as recvtx and redeemingtx notifications.  This call returns once the rescan completes.|
+|Description|Rescan block chain for transactions to addresses, starting at block height BeginBlock and ending at height EndBlock.  If EndBlock is omitted, the rescan continues through the best block in the main chain.  The current known UTXO set for all passed addresses at height BeginBlock should included in the Outpoints argument.  Rescan results are sent as recvtx and redeemingtx notifications.  This call returns once the rescan completes.|
 |Returns|Nothing|
 [Return to Request Overview](#ExtensionRequestOverview)<br />
 
@@ -284,7 +284,7 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 <a name="RescanAndBlockconnected" />
 **5.1 Rescan and notifyblocks**<br />
 
-The following Go application shows how to open a btcd websocket connection and send/receive messages to/from btcd.  Notifications are requested for connected and disconnected blocks, and a rescan request is created for a single address.  Notification handlers are set up for the processedtx (sent as a rescan result), blockconnected, and blockdisconnected notifications.
+The following Go application shows how to open a btcd websocket connection and send/receive messages to/from btcd.  Notifications are requested for connected and disconnected blocks, and a rescan request is created for a single address.  Notification handlers are set up for recvtx and redeemingtx (for rescan results), and blockconnected and blockdisconnected notifications.
 
 ```Go
 package main
