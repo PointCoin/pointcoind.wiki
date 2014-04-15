@@ -71,7 +71,7 @@ The following is an overview of the RPC extension requests available to websocke
 |2|[getbestblock](#getbestblock)|Get block height and hash of best block in the main chain.|
 |3|[getcurrentnet](#getcurrentnet)|Get bitcoin network btcd is running on.|
 |4|[notifyblocks](#notifyblocks)|Send notifications when a block is connected or disconnected from the best chain.|
-|5|[notifynewtxs](#notifynewtxs)|Send notifications when a txout spends to an address.|
+|5|[notifyreceived](#notifyreceived)|Send notifications when a txout spends to an address.|
 |6|[notifyspent](#notifyspent)|Send notification when a txout is spent.|
 |7|[rescan](#rescan)|Rescan block chain for transactions to addresses.|
 |8|[notifyallnewtxs](#notifyallnewtxs)|Send notifications for all new transactions|
@@ -127,11 +127,11 @@ The following is an overview of the RPC extension requests available to websocke
 
 ***
 
-<a name="notifynewtxs"/>
+<a name="notifyreceived"/>
 
 |   |   |
 |---|---|
-|Method|notifynewtxs|
+|Method|notifyreceived|
 |Notifications|[recvtx](#recvtx) and [redeemingtx](#redeemingtx)|
 |Parameters|1. Addresses (JSON array, required)<br />&nbsp;`[ (json array of strings)`<br />&nbsp;&nbsp;`"bitcoinaddress", (string) the bitcoin address`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`|
 |Description|Send a recvtx notification when a transaction added to mempool or appears in a newly-attached block contains a txout pkScript sending to any of the passed addresses.  Matching outpoints are automatically registered for redeemingtx notifications.|
