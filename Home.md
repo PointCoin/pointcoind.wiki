@@ -50,6 +50,7 @@ The first step is to install btcd.  See one of the following sections for detail
 **2.1.2 Linux/BSD/MacOSX/POSIX Installation**<br />
 
 * Install Go according to the installation instructions here: http://golang.org/doc/install
+* Run the following command to ensure your Go version is at least version 1.2: `$ go version`
 * Run the following command to obtain btcd, its dependencies, and install it: `$ go get github.com/conformal/btcd/...`<br />
     * To upgrade, run the following command: `$ go get -u github.com/conformal/btcd/...`
 * Run btcd: `$ btcd`
