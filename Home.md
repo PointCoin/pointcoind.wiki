@@ -38,6 +38,8 @@ One key difference between btcd and bitcoind is that btcd does NOT include walle
 <a name="Installation" />
 **2.1 Installation**<br />
 
+The first step is to install btcd.  See one of the following sections for details on how to install on the supported operating systems.
+
 <a name="WindowsInstallation" />
 **2.1.1 Windows Installation**<br />
 
