@@ -60,7 +60,7 @@ btcd has a number of [configuration](http://godoc.org/github.com/conformal/btcd)
 <a name="BtcctlConfig" />
 **2.3 Controlling and Querying btcd via btcctl**<br />
 
-btcctl is a command line utility that can be used to both control and query btcd via [http://www.wikipedia.org/wiki/Remote_procedure_call RPC].
+btcctl is a command line utility that can be used to both control and query btcd via [RPC](http://www.wikipedia.org/wiki/Remote_procedure_call).
 btcd does <strong>not</strong> enable its RPC server by default;  You must configure at minimum both an RPC username and password:
 
 * btcd.conf configuration file
