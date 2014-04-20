@@ -85,6 +85,8 @@ For a list of available options, run: `$ btcctl --help`
 <a name="Startup" />
 **3.1 Startup**<br />
 
+Typically btcd will run and start downloading the block chain with no extra configuration necessary, however, there is an optional method to use a `bootstrap.dat` file that may speed up the initial block chain download process.
+
 <a name="BootstrapDat" />
 **3.1.1 bootstrap.dat**<br />
 * [Using bootstrap.dat](https://github.com/conformal/btcd/wiki/Using-bootstrap.dat)
