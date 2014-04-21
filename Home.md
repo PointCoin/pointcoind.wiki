@@ -16,7 +16,7 @@
     2. [Mailing Lists](#MailingLists)
 5. [Developer Resources](#DeveloperResources)
     1. [Code Contribution Guidelines](#ContributionGuidelines)
-    2. [JSON-RPC Reference](#JSONRPCReference)
+    2. [Standard JSON-RPC Reference](#JSONRPCReference)
     3. [Websocket JSON-RPC Reference](#WebsocketReference)
     3. [Conformal Bitcoin-related Go Packages](#GoPackages)
 
