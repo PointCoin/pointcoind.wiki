@@ -74,7 +74,7 @@ The following is an overview of the RPC extension requests available to websocke
 |5|[notifyreceived](#notifyreceived)|Send notifications when a txout spends to an address.|[recvtx](#recvtx) and [redeemingtx](#redeemingtx)|
 |6|[notifyspent](#notifyspent)|Send notification when a txout is spent.|[redeemingtx](#redeemingtx)|
 |7|[rescan](#rescan)|Rescan block chain for transactions to addresses.|[recvtx](#recvtx), [redeemingtx](#redeemingtx), and [rescanprogress](#rescanprogress)|
-|8|[notifynewtransactions](#notifynewtransactions)|Send notifications for all new transactions|[txaccepted](#txaccepted) or [txacceptedverbose](#txacceptedverbose)|
+|8|[notifynewtransactions](#notifynewtransactions)|Send notifications for all new transactions as they are accepted to the mempool.|[txaccepted](#txaccepted) or [txacceptedverbose](#txacceptedverbose)|
 
 <a name="ExtensionRequestDetails" />
 **3.2 Extension Request Details**<br />
@@ -173,7 +173,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Method|notifynewtransactions|
 |Notifications|[txaccepted](#txaccepted) or [txacceptedverbose](#txacceptedverbose)|
 |Parameters|1. verbose (boolean, optional, default=false) - specifies which type of notification to receive.  If verbose is true, then the caller receives [txacceptedverbose](#txacceptedverbose), otherwise the caller receives [txaccepted](#txaccepted)|
-|Description|Send either an [txaccepted](#txaccepted) or an [txacceptedverbose](#txacceptedverbose) notification when a new transaction is accepted.|
+|Description|Send either an [txaccepted](#txaccepted) or an [txacceptedverbose](#txacceptedverbose) notification when a new transaction is accepted to the mempool.|
 |Returns|Nothing|
 [Return to Request Overview](#ExtensionRequestOverview)<br />
 
