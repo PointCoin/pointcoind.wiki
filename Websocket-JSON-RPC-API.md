@@ -74,7 +74,7 @@ The following is an overview of the RPC extension requests available to websocke
 |5|[notifyreceived](#notifyreceived)|Send notifications when a txout spends to an address.|[recvtx](#recvtx) and [redeemingtx](#redeemingtx)|
 |6|[notifyspent](#notifyspent)|Send notification when a txout is spent.|[redeemingtx](#redeemingtx)|
 |7|[rescan](#rescan)|Rescan block chain for transactions to addresses.|[recvtx](#recvtx), [redeemingtx](#redeemingtx), and [rescanprogress](#rescanprogress)|
-|8|[notifynewtransactions](#notifynewtransactions)|Send notifications for all new transactions as they are accepted to the mempool.|[txaccepted](#txaccepted) or [txacceptedverbose](#txacceptedverbose)|
+|8|[notifynewtransactions](#notifynewtransactions)|Send notifications for all new transactions as they are accepted into the mempool.|[txaccepted](#txaccepted) or [txacceptedverbose](#txacceptedverbose)|
 
 <a name="ExtensionRequestDetails" />
 **3.2 Extension Request Details**<br />
@@ -173,7 +173,7 @@ The following is an overview of the RPC extension requests available to websocke
 |Method|notifynewtransactions|
 |Notifications|[txaccepted](#txaccepted) or [txacceptedverbose](#txacceptedverbose)|
 |Parameters|1. verbose (boolean, optional, default=false) - specifies which type of notification to receive.  If verbose is true, then the caller receives [txacceptedverbose](#txacceptedverbose), otherwise the caller receives [txaccepted](#txaccepted)|
-|Description|Send either an [txaccepted](#txaccepted) or an [txacceptedverbose](#txacceptedverbose) notification when a new transaction is accepted to the mempool.|
+|Description|Send either a [txaccepted](#txaccepted) or a [txacceptedverbose](#txacceptedverbose) notification when a new transaction is accepted into the mempool.|
 |Returns|Nothing|
 [Return to Request Overview](#ExtensionRequestOverview)<br />
 
@@ -194,8 +194,8 @@ The following is an overview of the JSON-RPC notifications used for websocket co
 |2|[blockdisconnected](#blockdisconnected)|Block disconnected from the main chain.|[notifyblocks](#notifyblocks)|
 |3|[recvtx](#recvtx)|Processed a transaction output spending to a wallet address.|[notifyreceived](#notifyreceived) and [rescan](#rescan)|
 |4|[redeemingtx](#redeemingtx)|Processed a transaction that spends a registered outpoint.|[notifyspent](#notifyspent) and [rescan](#rescan)|
-|5|[txaccepted](#txaccepted)|Received a new transaction after requesting simple notifications of all new transactions.|[notifynewtransactions](#notifynewtransactions)|
-|6|[txacceptedverbose](#txacceptedverbose)|Received a new transaction after requesting verbose notifications of all new transactions.|[notifynewtransactions](#notifynewtransactions)|
+|5|[txaccepted](#txaccepted)|Received a new transaction after requesting simple notifications of all new transactions accepted to the mempool.|[notifynewtransactions](#notifynewtransactions)|
+|6|[txacceptedverbose](#txacceptedverbose)|Received a new transaction after requesting verbose notifications of all new transactions accepted to the mempool.|[notifynewtransactions](#notifynewtransactions)|
 |7|[rescanprogress](#rescanprogress)|A rescan operation that is underway has made progress.|[rescan](#rescan)|
 
 <a name="NotificationDetails" />
