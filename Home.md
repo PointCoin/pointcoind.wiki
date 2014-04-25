@@ -122,7 +122,7 @@ btcd was intentionally developed without an integrated wallet for security reaso
 * [Code Contribution Guidelines](https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines)
 <a name="JSONRPCReference" />
 * [Standard JSON-RPC Reference](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
-    * [Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#ExampleGoApp RPC)
+    * [Standard RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#ExampleGoApp)
 <a name="WebsocketReference" />
 * [Websocket JSON-RPC Reference](https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API)
     * [Websocket RPC Examples](https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API#ExampleGoApplications)
