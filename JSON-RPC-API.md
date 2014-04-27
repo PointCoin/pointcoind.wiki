@@ -524,7 +524,7 @@ func main() {
 	// Create a new "getblock" command for the genesis block and marshal it
 	// into JSON so it can be sent to the RPC server.
 	blockHash := "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
-	getBlockCountCmd, err := btcjson.NewGetBlockCmd(1, blockHash, true)
+	cmd, err := btcjson.NewGetBlockCmd(1, blockHash, true)
 	if err != nil {
 		log.Fatal(err)
 	}
