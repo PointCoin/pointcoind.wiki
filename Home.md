@@ -6,6 +6,7 @@
         2. [Linux/BSD/MacOSX/POSIX](#PosixInstallation)
     2. [Configuration](#Configuration)
     3. [Controlling and Querying btcd via btcctl](#BtcctlConfig)
+    4. [Mining](#Mining)
 3. [Help](#Help)
     1. [Startup](#Startup)
         1. [Using bootstrap.data](#BootstrapDat)
@@ -79,6 +80,31 @@ rpcuser=myuser
 rpcpass=SomeDecentp4ssw0rd
 ```
 For a list of available options, run: `$ btcctl --help`
+
+<a name="Mining" />
+**2.4 Mining**<br />
+btcd currently only supports the `getwork` RPC call; `getblocktemplate` support is under development.<br />
+
+**1. Add the payment pubkey(s) to `btcd.conf` with the `getworkkey` option.**
+```
+[Application Options]
+rpcuser=myuser
+rpcpass=SomeDecentp4ssw0rd
+getworkkey=02bbc4567df8ea6c0bc4107cd4582625a394c9e61978b0222798e39ac7f60495cc
+```
+The pubkey can be found by issuing a `validateaddress` request with `btcctl`.
+```
+$ btcctl --wallet validateaddress 1CAD1b2AzyzBsLyh5bZSG9P3zmo7FtJZVW
+{
+        "isvalid": true,
+        "address": "1CAD1b2AzyzBsLyh5bZSG9P3zmo7FtJZVW",
+        "ismine": true,
+        "pubkey": "02bbc4567df8ea6c0bc4107cd4582625a394c9e61978b0222798e39ac7f60495cc",
+        "iscompressed": true
+}
+```
+**2. Add btcd's RPC TLS certificate to system Certificate Authority list.
+Both `cgminer` and `bfgminer` use (http://curl.haxx.se/)[curl] to fetch data.
 
 <a name="Help" />
 ### 3. Help
