@@ -91,8 +91,9 @@ btcd currently only supports the `getwork` RPC call; `getblocktemplate` support 
 rpcuser=myuser
 rpcpass=SomeDecentp4ssw0rd
 getworkkey=02bbc4567df8ea6c0bc4107cd4582625a394c9e61978b0222798e39ac7f60495cc
+getworkkey=020a8c88e27abb3665657943eb1c6dfd8334e76034d3cf072afb54c141699b541f
 ```
-The pubkey can be found by issuing a `validateaddress` request with `btcctl`.
+Pubkeys can be found by issuing a `validateaddress` request with `btcctl`.
 ```
 $ btcctl --wallet validateaddress 1CAD1b2AzyzBsLyh5bZSG9P3zmo7FtJZVW
 {
@@ -104,7 +105,7 @@ $ btcctl --wallet validateaddress 1CAD1b2AzyzBsLyh5bZSG9P3zmo7FtJZVW
 }
 ```
 **2. Add btcd's RPC TLS certificate to system Certificate Authority list.**<br />
-Both `cgminer` and `bfgminer` use [curl](http://curl.haxx.se/) to fetch data from the RPC server.  Since curl validates the certificate by default, we must install the `btcd` RPC certificate into the default system Certificate Authority list.<br />
+`cgminer` uses [curl](http://curl.haxx.se/) to fetch data from the RPC server.  Since curl validates the certificate by default, we must install the `btcd` RPC certificate into the default system Certificate Authority list.<br />
 <br />
 **Ubuntu**<br />
 1. Copy rpc.cert to /usr/share/ca-certificates: `# cp /home/user/.btcd/rpc.cert /usr/share/ca-certificates/btcd.crt`<br />
