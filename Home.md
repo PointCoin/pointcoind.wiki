@@ -85,25 +85,13 @@ For a list of available options, run: `$ btcctl --help`
 **2.4 Mining**<br />
 btcd currently only supports the `getwork` RPC call; `getblocktemplate` support is under development.<br />
 
-**1. Add the payment addresses and pubkey to `btcd.conf` with the `getworkkey` option.**
+**1. Add the payment addresses with the `getworkkey` option.**
 ```
 [Application Options]
 rpcuser=myuser
 rpcpass=SomeDecentp4ssw0rd
-getworkkey=02bbc4567df8ea6c0bc4107cd4582625a394c9e61978b0222798e39ac7f60495cc
-getworkkey=020a8c88e27abb3665657943eb1c6dfd8334e76034d3cf072afb54c141699b541f
 getworkkey=12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX
-```
-Pubkeys can be found by issuing a `validateaddress` request with `btcctl`.
-```
-$ btcctl --wallet validateaddress 1CAD1b2AzyzBsLyh5bZSG9P3zmo7FtJZVW
-{
-        "isvalid": true,
-        "address": "1CAD1b2AzyzBsLyh5bZSG9P3zmo7FtJZVW",
-        "ismine": true,
-        "pubkey": "02bbc4567df8ea6c0bc4107cd4582625a394c9e61978b0222798e39ac7f60495cc",
-        "iscompressed": true
-}
+getworkkey=1M83ju3EChKYyysmM2FXtLNftbacagd8FR
 ```
 **2. Add btcd's RPC TLS certificate to system Certificate Authority list.**<br />
 `cgminer` uses [curl](http://curl.haxx.se/) to fetch data from the RPC server.  Since curl validates the certificate by default, we must install the `btcd` RPC certificate into the default system Certificate Authority list.<br />
