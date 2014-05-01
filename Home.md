@@ -85,13 +85,14 @@ For a list of available options, run: `$ btcctl --help`
 **2.4 Mining**<br />
 btcd currently only supports the `getwork` RPC call; `getblocktemplate` support is under development.<br />
 
-**1. Add the payment pubkey(s) to `btcd.conf` with the `getworkkey` option.**
+**1. Add the payment addresses and pubkey to `btcd.conf` with the `getworkkey` option.**
 ```
 [Application Options]
 rpcuser=myuser
 rpcpass=SomeDecentp4ssw0rd
 getworkkey=02bbc4567df8ea6c0bc4107cd4582625a394c9e61978b0222798e39ac7f60495cc
 getworkkey=020a8c88e27abb3665657943eb1c6dfd8334e76034d3cf072afb54c141699b541f
+getworkkey=12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX
 ```
 Pubkeys can be found by issuing a `validateaddress` request with `btcctl`.
 ```
