@@ -69,19 +69,21 @@ The following is an overview of the RPC methods and their current status.  Click
 |11|[getdifficulty](#getdifficulty)|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
 |12|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
 |13|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.|
-|14|[getnettotals](#getnettotals)|Returns a JSON object containing network traffic statistics.|
-|15|[getnetworkhashps](#getnetworkhashps)|Returns the estimated network hashes per second for the block heights provided by the parameters.|
-|16|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.|
-|17|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
-|18|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
-|19|[getwork](#getwork)|Returns formatted hash data to work on or checks and submits solved data.<br /><font color="orange">NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--getworkkeys` option to provide which public keys to pay created blocks to for this RPC to function.</font>|
-|20|[help](#help)|Returns a list of all commands or help for a specified command.|
-|21|[ping](#ping)|Queues a ping to be sent to each connected peer.|
-|22|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
-|23|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
-|24|[stop](#stop)|Shutdown btcd.|
-|25|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
-|26|[verifychain](#verifychain)|Verifies the block chain database.|
+|14|[getinfo](#getinfo)|Returns a JSON object containing various state info.|
+|15|getmininginfo|Returns a JSON object containing mining-related information. **(Not Yet Implemented)**|
+|16|[getnettotals](#getnettotals)|Returns a JSON object containing network traffic statistics.|
+|17|[getnetworkhashps](#getnetworkhashps)|Returns the estimated network hashes per second for the block heights provided by the parameters.|
+|18|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.|
+|19|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
+|20|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
+|21|[getwork](#getwork)|Returns formatted hash data to work on or checks and submits solved data.<br /><font color="orange">NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--getworkkeys` option to provide which public keys to pay created blocks to for this RPC to function.</font>|
+|22|[help](#help)|Returns a list of all commands or help for a specified command.|
+|23|[ping](#ping)|Queues a ping to be sent to each connected peer.|
+|24|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
+|25|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
+|26|[stop](#stop)|Shutdown btcd.|
+|27|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
+|28|[verifychain](#verifychain)|Verifies the block chain database.|
 
 <a name="MethodDetails" />
 **4.2 Method Details**<br />
@@ -244,6 +246,19 @@ The following is an overview of the RPC methods and their current status.  Click
 |Description|Returns a recent hashes per second performance measurement while generating coins (mining).|
 |Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.</font>|
 |Returns|`0` (numeric)|
+[Return to Method Overview](#MethodOverview)<br />
+
+***
+<a name="getinfo"/>
+
+|   |   |
+|---|---|
+|Method|getinfo|
+|Parameters|None|
+|Description|Returns a JSON object containing various state info.|
+|Notes|NOTE: Since btcd does NOT contain wallet functionality, wallet-related fields are not returned.  See getinfo in btcwallet for a version which includes that information.|
+|Returns|`{ (json object)`<br />&nbsp;&nbsp;`"version": n,  (numeric) the version of the server`<br />&nbsp;&nbsp;`"protocolversion": n,  (numeric) the latest supported protocol version`<br />&nbsp;&nbsp;`"blocks": n,  (numeric) the number of blocks processed`<br />&nbsp;&nbsp;`"timeoffset": n,  the time offset(numeric)`<br />&nbsp;&nbsp;`"proxy": "host:port",  (string) the proxy used by the server`<br />&nbsp;&nbsp;`"difficulty": n.nn,  (numeric) the current target difficulty`<br />&nbsp;&nbsp;`"testnet": true or false,  (boolean) whether or not the server is using testnet`<br />&nbsp;&nbsp;`"relayfee": n.nn,  (numeric) the minimum relay fee for non-free transactions in BTC/KB`<br />`}`|
+|Example Return|`{`<br />&nbsp;&nbsp;`"version": 70000`<br />&nbsp;&nbsp;`"protocolversion": 70001,  `<br />&nbsp;&nbsp;`"blocks": 298963,`<br />&nbsp;&nbsp;`"timeoffset": 0,`<br />&nbsp;&nbsp;`"proxy": "",`<br />&nbsp;&nbsp;`"difficulty": 8000872135.97,`<br />&nbsp;&nbsp;`"testnet": false,`<br />&nbsp;&nbsp;`"relayfee": 0.00001,`<br />`}`|
 [Return to Method Overview](#MethodOverview)<br />
 
 ***
