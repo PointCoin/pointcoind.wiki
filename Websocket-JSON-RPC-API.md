@@ -146,8 +146,8 @@ The following is an overview of the RPC extension requests available to websocke
 |---|---|
 |Method|notifyspent|
 |Notifications|[redeemingtx](#redeemingtx)|
-|Parameters|1. Outpoint (JSON object, required) the transaction outpoint to be notified about when spent<br />`{ (JSON object)`<br />&nbsp;&nbsp;`"hash": "data", (string) the hex-encoded bytes of the outpoint hash`<br />&nbsp;&nbsp;`"index":n (numeric) the txout index of the outpoint`<br />`}`|
-|Description|Send a redeemingtx notification when a transaction spending the outpoint appears in mempool (if relayed to this btcd instance) and when such a transaction first appears in a newly-attached block.|
+|Parameters|1. Outpoints (JSON array, required)<br />&nbsp;`[ (JSON array)`<br />&nbsp;&nbsp;`{ (JSON object)`<br />&nbsp;&nbsp;&nbsp;`"hash":"data", (string) the hex-encoded bytes of the outpoint hash`<br />&nbsp;&nbsp;&nbsp;`"index":n (numeric) the txout index of the outpoint`<br />&nbsp;&nbsp;`},`<br />&nbsp;&nbsp;`...`<br />&nbsp;`]`<br />`|
+|Description|Send a redeemingtx notification when a transaction spending an outpoint appears in mempool (if relayed to this btcd instance) and when such a transaction first appears in a newly-attached block.|
 |Returns|Nothing|
 [Return to Request Overview](#ExtensionRequestOverview)<br />
 
