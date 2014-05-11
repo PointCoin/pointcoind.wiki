@@ -12,7 +12,7 @@
 6. [Extension Methods](#ExtensionMethods)<br />
 6.1. [Method Overview](#ExtMethodOverview)<br />
 6.2. [Method Details](#ExtMethodDetails)<br />
-7. [Websocket-specific Extension Methods](#WSExtMethods)<br />
+7. [Websocket Extension Methods (Websocket-specific)](#WSExtMethods)<br />
 7.1. [Method Overview](#WSExtMethodOverview)<br />
 7.2. [Method Details](#WSExtMethodDetails)<br />
 8. [Notifications (Websocket-specific)](#Notifications)<br />
@@ -510,7 +510,7 @@ The following is an overview of the RPC methods which are implemented by btcd, b
 
 
 <a name="WSExtMethods" />
-### 7. Extension Methods
+### 7. Websocket Extension Methods (Websocket-specific)
 
 <a name="WSExtMethodOverview" />
 **7.1 Method Overview**<br />
