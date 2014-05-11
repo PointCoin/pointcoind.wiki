@@ -17,8 +17,7 @@
     2. [Mailing Lists](#MailingLists)
 5. [Developer Resources](#DeveloperResources)
     1. [Code Contribution Guidelines](#ContributionGuidelines)
-    2. [Standard JSON-RPC Reference](#JSONRPCReference)
-    3. [Websocket JSON-RPC Reference](#WebsocketReference)
+    2. [JSON-RPC Reference](#JSONRPCReference)
     3. [Conformal Bitcoin-related Go Packages](#GoPackages)
 
 <a name="About" />
@@ -146,11 +145,8 @@ btcd was intentionally developed without an integrated wallet for security reaso
 <a name="ContributionGuidelines" />
 * [Code Contribution Guidelines](https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines)
 <a name="JSONRPCReference" />
-* [Standard JSON-RPC Reference](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
-    * [Standard RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#ExampleGoApp)
-<a name="WebsocketReference" />
-* [Websocket JSON-RPC Reference](https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API)
-    * [Websocket RPC Examples](https://github.com/conformal/btcd/wiki/Websocket-JSON-RPC-API#ExampleGoApplications)
+* [JSON-RPC Reference](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
+    * [RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#ExampleCode)
 <a name="GoPackages" />
 * Conformal Bitcoin-related Go Packages:
     * [btcjson](https://github.com/conformal/btcjson) - Provides an extensive API for controlling and communicating with the client using JSON-RPC calls
