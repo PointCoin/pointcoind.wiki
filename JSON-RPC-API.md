@@ -27,7 +27,7 @@ The original bitcoind JSON-RPC API documentation is available at [https://en.bit
 <a name="HttpPostVsWebsockets" />
 ### 2. HTTP POST Versus Websockets
 
-All of the [standard](#Methods) and [extension](#ExtensionMethods) methods described in this documentation can be accessed through either [HTTP POST](http://en.wikipedia.org/wiki/POST_%28HTTP%29) requests or through the preferred approach of using [Websockets](http://en.wikipedia.org/wiki/WebSocket).
+The btcd RPC server supports both [HTTP POST](http://en.wikipedia.org/wiki/POST_%28HTTP%29) requests and the preferred [Websockets](http://en.wikipedia.org/wiki/WebSocket).  All of the [standard](#Methods) and [extension](#ExtensionMethods) methods described in this documentation can be accessed through both.
 
 The links in the above paragraph can be followed for further details, but at a high level, the most important differences as it pertains to the JSON-RPC API are:
 
