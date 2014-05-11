@@ -18,9 +18,9 @@
 8. [Notifications (Websocket-specific)](#Notifications)<br />
 8.1. [Notification Overview](#NotificationOverview)<br />
 8.2. [Notification Details](#NotificationDetails)<br />
-9. [Example Go Applications](#ExampleGoApp)<br />
-9.1 [Using getblockcount to Retrieve the Current Block Height](#ExampleGetBlockCount)<br />
-9.2 [Using getblock to Retrieve the Genesis Block](#ExampleGetBlock)</br >
+9. [Example Code](#ExampleCode)<br />
+9.1. [Go](#ExampleGoApp)<br />
+9.2. [node.js](#ExampleNodeJsCode)<br />
 
 <a name="Overview" />
 ### 1. Overview
@@ -746,10 +746,14 @@ The following is an overview of the JSON-RPC notifications used for Websocket co
 <a name="ExampleGoApp" />
 ### 9. Example Go Applications
 
-The following section provides examples of using the RPC interface using Go and [btcjson](https://github.com/conformal/btcjson).
+The following section provides examples of using the RPC interface using Go and the [btcjson](https://github.com/conformal/btcjson) and [btcws](https://github.com/conformal/btcws) packages.
+
+* [Using getblockcount to Retrieve the Current Block Height](#ExampleGetBlockCount)
+* [Using getblock to Retrieve the Genesis Block](#ExampleGetBlock)
+* [Using Rescan and notifyblocks (Websocket-specific)](#ExampleRescanAndBlockConnected)
 
 <a name="ExampleGetBlockCount" />
-**9.1 Using getblockcount to Retrieve the Current Block Height**<br />
+**9.1.1 Using getblockcount to Retrieve the Current Block Height**<br />
 
 The following is an example Go application which uses [btcjson](https://github.com/conformal/btcjson) to connect with a btcd instance, issues [getblockcount](#getblockcount) to retrieve the current block height, and displays it.
 
@@ -803,7 +807,7 @@ Which results in:
 ```
 
 <a name="ExampleGetBlock" />
-**9.2 Using getblock to Retrieve the Genesis Block**<br />
+**9.1.2 Using getblock to Retrieve the Genesis Block**<br />
 
 The following is an example Go application which uses [btcjson](https://github.com/conformal/btcjson) to connect with a btcd instance, issues [getblock](#getblock) to retrieve information about the Genesis block, and display a few details about it.
 
@@ -895,3 +899,224 @@ Size (in bytes): 285
 Num transactions: 1
 ```
 
+<a name="ExampleRescanAndBlockConnected" />
+**9.1.3 Rescan and notifyblocks (Websocket-specific)**<br />
+
+The following Go application shows how to open a btcd websocket connection and send/receive messages to/from btcd.  Notifications are requested for connected and disconnected blocks, and a rescan request is created for a single address.  Notification handlers are set up for recvtx and redeemingtx (for rescan results), and blockconnected and blockdisconnected notifications.
+
+```Go
+package main
+
+import (
+	"code.google.com/p/go.net/websocket"
+	"crypto/tls"
+	"crypto/x509"
+	"encoding/base64"
+	"encoding/hex"
+	"fmt"
+	"github.com/conformal/btcjson"
+	"github.com/conformal/btcutil"
+	"github.com/conformal/btcws"
+	"io/ioutil"
+	"log"
+)
+
+func main() {
+	// Read certificates for TLS connection.
+	certs, err := ioutil.ReadFile("/path/to/btcd/appdata/rpc.cert")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Open websocket connection to mainnet btcd.
+	ws, err := BtcdWS("localhost:8334", certs, "user", "pass")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Receive replies/notifications from btcd and send across
+	// a channel to handle from another goroutine.
+	marshaledReplies := make(chan string)
+	go func() {
+		for {
+			var s string
+			err := websocket.Message.Receive(ws, &s)
+			if err != nil {
+				log.Fatalf("cannot receive btcd message: %v", err)
+			}
+
+			marshaledReplies <- s
+		}
+	}()
+
+	// Send commands received from a channel to btcd.
+	sendCmd := make(chan btcjson.Cmd)
+	go func() {
+		for cmd := range sendCmd {
+			mcmd, err := cmd.MarshalJSON()
+			if err != nil {
+				log.Printf("cannot marshal request: %v", err)
+				continue
+			}
+			err = websocket.Message.Send(ws, mcmd)
+			if err != nil {
+				log.Printf("cannot send request: %v", err)
+				continue
+			}
+			log.Printf("sent %v request with id %v\n", cmd.Method(), cmd.Id())
+		}
+	}()
+
+	// Marshal and send a request for blockconnected and blockdisconnected
+	// notifications.
+	blockCmd := btcws.NewNotifyBlocksCmd(0)
+	sendCmd <- blockCmd
+
+	// Marshal and send a rescan request (starting at block height 276000)
+	// for a single address.
+	addrs := []string{"17XhEvq9Nahdj7Xe1nv6oRe1tEmaHUuynH"}
+	rescanCmd, err := btcws.NewRescanCmd(1, 276000, addrs, nil)
+	if err == nil {
+		sendCmd <- rescanCmd
+	}
+
+	// Wait for and handle btcd notifications.
+	for {
+		reply := <-marshaledReplies
+
+		// Try unmarshaling as a notification.  btcjson.Cmds
+		// with no IDs are notifications.
+		if n, err := btcjson.ParseMarshaledCmd([]byte(reply)); err == nil {
+			if n.Id() != nil {
+				log.Printf("received a request")
+				continue
+			}
+			switch cn := n.(type) {
+			case *btcws.BlockConnectedNtfn:
+				log.Printf("block %v (height %v) connected to chain", cn.Hash, cn.Height)
+
+			case *btcws.BlockDisconnectedNtfn:
+				log.Printf("block %v (height %v) disconnected from chain", cn.Hash, cn.Height)
+
+			case *btcws.RecvTxNtfn: // from a rescan request
+				if cn.Block == nil {
+					continue
+				}
+				serializedTx, err := hex.DecodeString(cn.HexTx)
+				if err != nil {
+					log.Printf("cannot parse transaction hex: %v", err)
+				}
+				tx, err := btcutil.NewTxFromBytes(serializedTx)
+				if err != nil {
+					log.Printf("cannot parse transaction: %v", err)
+					continue
+				}
+				log.Printf("rescanned block %v includes tx %v sending to a registered address",
+					cn.Block.Hash, tx.Sha())
+
+			case *btcws.RedeemingTxNtfn: // from a rescan request
+				if cn.Block == nil {
+					continue
+				}
+				serializedTx, err := hex.DecodeString(cn.HexTx)
+				if err != nil {
+					log.Printf("cannot parse transaction hex: %v", err)
+				}
+				tx, err := btcutil.NewTxFromBytes(serializedTx)
+				if err != nil {
+					log.Printf("cannot parse transaction: %v", err)
+					continue
+				}
+				log.Printf("rescanned block %v includes tx %v spending a registered outpoint",
+					cn.Block.Hash, tx.Sha())
+			}
+		}
+
+		// Should be a response.  Real code would unmashal as one,
+		// check the id, and pass to a handler specific for the
+		// expected result.
+	}
+}
+
+// BtcdWS opens a websocket connection to a btcd instance.
+func BtcdWS(connect string, certificates []byte, user, pass string) (*websocket.Conn, error) {
+	url := fmt.Sprintf("wss://%s/ws", connect)
+	config, err := websocket.NewConfig(url, "https://localhost/")
+	if err != nil {
+		return nil, err
+	}
+
+	// btcd uses a self-signed TLS certifiate which is used as the CA.
+	pool := x509.NewCertPool()
+	pool.AppendCertsFromPEM(certificates)
+	config.TlsConfig = &tls.Config{
+		RootCAs:    pool,
+		MinVersion: tls.VersionTLS12,
+	}
+
+	// btcd requires basic authorization, so set the Authorization header.
+	login := user + ":" + pass
+	auth := "Basic " + base64.StdEncoding.EncodeToString([]byte(login))
+	config.Header.Add("Authorization", auth)
+
+	// Dial connection.
+	return websocket.DialConfig(config)
+}
+```
+
+Example output:
+
+```
+2014/03/05 11:34:38 sent notifyblocks request with id 0
+2014/03/05 11:34:38 sent rescan request with id 1
+2014/03/05 11:34:44 rescanned block 000000000000000325474bb799b9e591f965ca4461b72cb7012b808db92bb2fc includes tx 61d3696de4c888730cbe06b0ad8ecb6d72d6108e893895aa9bc067bd7eba3fad sending to a registered address
+2014/03/05 11:35:23 rescanned block 00000000000000017188b968a371bab95aa43522665353b646e41865abae02a4 includes tx 4ad0c16ac973ff675dec1f3e5f1273f1c45be2a63554343f21b70240a1e43ece spending a registered outpoint
+2014/03/05 11:38:05 block 0000000000000000a421dd7fe41f8a75e3d32b85b6c5cd45af15b1338991110a (height 289059) connected to chain
+```
+
+<a name="ExampleNodeJsCode" />
+### 9.2. Example node.js Code
+
+<a name="ExampleNotifyBlocks" />
+**9.2.1 Using notifyblocks to be Notified of Block Connects and Disconnects**<br />
+
+The following is example node.js code which uses [ws](https://github.com/einaros/ws) (can be installed with `npm install ws`) to connect with a btcd instance, issues [notifyblocks](#notifyblocks) to register for [blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected) notifications, and displays all incoming messages.
+
+```javascript
+var fs = require('fs');
+var WebSocket = require('ws');
+
+// Load the certificate for the TLS connection which is automatically
+// generated by btcd when it starts the RPC server and doesn't already
+// have one.
+var cert = fs.readFileSync('/path/to/btcd/appdata/rpc.cert');
+var user = "yourusername";
+var password = "yourpassword";
+
+
+// Initiate the websocket connection.  The btcd generated certificate acts as
+// its own certificate authority, so it needs to be specified in the 'ca' array
+// for the certificate to properly validate.
+var ws = new WebSocket('wss://127.0.0.1:8334/ws', {
+  headers: {
+    'Authorization': 'Basic '+new Buffer(user+':'+password).toString('base64')
+  },
+  cert: cert,
+  ca: [cert]
+});
+ws.on('open', function() {
+    console.log('CONNECTED');
+    // Send a JSON-RPC command to be notified when blocks are connected and
+    // disconnected from the chain.
+    ws.send('{"jsonrpc":"1.0","id":"0","method":"notifyblocks","params":[]}');
+});
+ws.on('message', function(data, flags) {
+    console.log(data);
+});
+ws.on('error', function(derp) {
+  console.log('ERROR:' + derp);
+})
+ws.on('close', function(data) {
+  console.log('DISCONNECTED');
+})
+```
