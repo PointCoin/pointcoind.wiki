@@ -4,7 +4,7 @@
 3. [Authentication](#Authentication)<br />
 3.1.  [Overview](#AuthenticationOverview)<br />
 3.2.  [HTTP Basic Access Authentication](#HTTPAuth)<br />
-3.3.  [JSON-RPC Authenticate Command (Websfocket-specific)](#JSONAuth)<br />
+3.3.  [JSON-RPC Authenticate Command (Websocket-specific)](#JSONAuth)<br />
 4. [Command-line Utility](#CLIUtil)<br />
 5. [Standard Methods](#Methods)<br />
 5.1. [Method Overview](#MethodOverview)<br />
