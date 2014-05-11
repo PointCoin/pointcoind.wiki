@@ -4,7 +4,7 @@
 3. [Authentication](#Authentication)<br />
 3.1.  [Overview](#AuthenticationOverview)<br />
 3.2.  [HTTP Basic Access Authentication](#HTTPAuth)<br />
-3.3.  [JSON-RPC Authenticate Command (Websocket-specific)](#JSONAuth)<br />
+3.3.  [JSON-RPC Authenticate Command (Websfocket-specific)](#JSONAuth)<br />
 4. [Command-line Utility](#CLIUtil)<br />
 5. [Standard Methods](#Methods)<br />
 5.1. [Method Overview](#MethodOverview)<br />
@@ -743,14 +743,23 @@ The following is an overview of the JSON-RPC notifications used for Websocket co
 [Return to Overview](#NotificationOverview)<br />
 
 
-<a name="ExampleGoApp" />
-### 9. Example Go Applications
+<a name="ExampleCode" />
+### 9. Example Code
 
-The following section provides examples of using the RPC interface using Go and the [btcjson](https://github.com/conformal/btcjson) and [btcws](https://github.com/conformal/btcws) packages.
+This section provides example code for interacting with the JSON-RPC API in various languages.
+
+* [Go](#ExampleGoApp)
+* [node.js](#ExampleNodeJsCode)
+
+<a name="ExampleGoApp" />
+**9.1 Go**
+
+This section provides examples of using the RPC interface using Go and the [btcjson](https://github.com/conformal/btcjson) and [btcws](https://github.com/conformal/btcws) packages.
 
 * [Using getblockcount to Retrieve the Current Block Height](#ExampleGetBlockCount)
 * [Using getblock to Retrieve the Genesis Block](#ExampleGetBlock)
 * [Using Rescan and notifyblocks (Websocket-specific)](#ExampleRescanAndBlockConnected)
+
 
 <a name="ExampleGetBlockCount" />
 **9.1.1 Using getblockcount to Retrieve the Current Block Height**<br />
