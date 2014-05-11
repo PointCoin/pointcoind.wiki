@@ -492,6 +492,8 @@ The following is an overview of the RPC methods which are implemented by btcd, b
 |#|Method|Description|
 |---|------|-----------|
 |1|[debuglevel](#debuglevel)|Dynamically changes the debug logging level.|
+|2|[getbestblock](#getbestblock)|Get block height and hash of best block in the main chain.|None|
+|3|[getcurrentnet](#getcurrentnet)|Get bitcoin network btcd is running on.|None|
 
 <a name="ExtMethodDetails" />
 **6.2 Method Details**<br />
@@ -508,6 +510,32 @@ The following is an overview of the RPC methods which are implemented by btcd, b
 |Example `show` Return|`Supported subsystems [AMGR BCDB BMGR BTCD CHAN DISC PEER RPCS SCRP SRVR TXMP]`|
 [Return to Overview](#ExtMethodOverview)<br />
 
+***
+
+<a name="getbestblock"/>
+
+|   |   |
+|---|---|
+|Method|getbestblock|
+|Parameters|None|
+|Description|Get block height and hash of best block in the main chain.|
+|Returns|`{ (json object)`<br />&nbsp;`"hash": "data",  (string) the hex-encoded bytes of the best block hash`<br />&nbsp;`"height": n (numeric) the block height of the best block`<br />`}`|
+[Return to Overview](#ExtMethodOverview)<br />
+
+***
+
+<a name="getcurrentnet"/>
+
+|   |   |
+|---|---|
+|Method|getcurrentnet|
+|Parameters|None|
+|Description|Get bitcoin network btcd is running on.|
+|Returns|numeric|
+|Example Return|`3652501241` (mainnet)<br />`118034699` (testnet3)|
+[Return to Overview](#ExtMethodOverview)<br />
+
+***
 
 <a name="WSExtMethods" />
 ### 7. Websocket Extension Methods (Websocket-specific)
@@ -520,13 +548,11 @@ The following is an overview of the RPC method requests available exclusively to
 |#|Method|Description|Notifications|
 |---|------|-----------|-------------|
 |1|[authenticate](#authenticate)|Authenticate the connection against the username and passphrase configured for the RPC server.<br /><font color="orange">NOTE: This is only required if an HTTP Authorization header is not being used.</font>|None|
-|2|[getbestblock](#getbestblock)|Get block height and hash of best block in the main chain.|None|
-|3|[getcurrentnet](#getcurrentnet)|Get bitcoin network btcd is running on.|None|
-|4|[notifyblocks](#notifyblocks)|Send notifications when a block is connected or disconnected from the best chain.|[blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected)|
-|5|[notifyreceived](#notifyreceived)|Send notifications when a txout spends to an address.|[recvtx](#recvtx) and [redeemingtx](#redeemingtx)|
-|6|[notifyspent](#notifyspent)|Send notification when a txout is spent.|[redeemingtx](#redeemingtx)|
-|7|[rescan](#rescan)|Rescan block chain for transactions to addresses and spent transaction outpoints.|[recvtx](#recvtx), [redeemingtx](#redeemingtx), and [rescanprogress](#rescanprogress)|
-|8|[notifynewtransactions](#notifynewtransactions)|Send notifications for all new transactions as they are accepted into the mempool.|[txaccepted](#txaccepted) or [txacceptedverbose](#txacceptedverbose)|
+|3|[notifyblocks](#notifyblocks)|Send notifications when a block is connected or disconnected from the best chain.|[blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected)|
+|4|[notifyreceived](#notifyreceived)|Send notifications when a txout spends to an address.|[recvtx](#recvtx) and [redeemingtx](#redeemingtx)|
+|5|[notifyspent](#notifyspent)|Send notification when a txout is spent.|[redeemingtx](#redeemingtx)|
+|6|[rescan](#rescan)|Rescan block chain for transactions to addresses and spent transaction outpoints.|[recvtx](#recvtx), [redeemingtx](#redeemingtx), and [rescanprogress](#rescanprogress)|
+|7|[notifynewtransactions](#notifynewtransactions)|Send notifications for all new transactions as they are accepted into the mempool.|[txaccepted](#txaccepted) or [txacceptedverbose](#txacceptedverbose)|
 
 <a name="WSExtMethodDetails" />
 **7.2 Method Details**<br />
@@ -540,31 +566,6 @@ The following is an overview of the RPC method requests available exclusively to
 |Description|Authenticate the connection against the username and password configured for the RPC server.<br />  Invoking any other method before authenticating with this command will close the connection.<br /><font color="orange">NOTE: This is only required if an HTTP Authorization header is not being used.</font>|
 |Returns|Success: Nothing<br />Failure: Nothing (websocket disconnected)|
 [Return to Overview](#ExtensionRequestOverview)<br />
-
-<a name="getbestblock"/>
-
-|   |   |
-|---|---|
-|Method|getbestblock|
-|Parameters|None|
-|Description|Get block height and hash of best block in the main chain.|
-|Returns|`{ (json object)`<br />&nbsp;`"hash": "data",  (string) the hex-encoded bytes of the best block hash`<br />&nbsp;`"height": n (numeric) the block height of the best block`<br />`}`|
-[Return to Overview](#ExtensionRequestOverview)<br />
-
-***
-
-<a name="getcurrentnet"/>
-
-|   |   |
-|---|---|
-|Method|getcurrentnet|
-|Parameters|None|
-|Description|Get bitcoin network btcd is running on.|
-|Returns|numeric|
-|Example Return|`3652501241` (mainnet)<br />`118034699` (testnet3)|
-[Return to Overview](#ExtensionRequestOverview)<br />
-
-***
 
 <a name="notifyblocks"/>
 
