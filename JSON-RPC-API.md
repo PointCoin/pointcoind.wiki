@@ -87,7 +87,7 @@ The [authenticate](#authenticate) command must be the first command sent after c
 <a name="CLIUtil" />
 ### 4. Command-line Utility
 
-btcd comes with a separate utility named `btcctl` which can be used to issue these RPC commands to btcd after configuring it with the information in the [Authentication](#Authentication) section above.  It can also be used to communicate with any server/daemon/service which provides a JSON-RPC API compatible with the original bitcoind/bitcoin-qt client.
+btcd comes with a separate utility named `btcctl` which can be used to issue these RPC commands via HTTP POST requests to btcd after configuring it with the information in the [Authentication](#Authentication) section above.  It can also be used to communicate with any server/daemon/service which provides a JSON-RPC API compatible with the original bitcoind/bitcoin-qt client.
 
 <a name="Methods" />
 ### 5. Standard Methods
@@ -765,7 +765,7 @@ This section provides examples of using the RPC interface using Go and the [btcj
 <a name="ExampleGetBlockCount" />
 **9.1.1 Using getblockcount to Retrieve the Current Block Height**<br />
 
-The following is an example Go application which uses [btcrpcclient](https://github.com/conformal/btcrpcclient) to connect with a btcd instance using an HTTP POST request, issues [getblockcount](#getblockcount) to retrieve the current block height, and displays it.
+The following is an example Go application which uses the [btcrpcclient](https://github.com/conformal/btcrpcclient) package to connect with a btcd instance using an HTTP POST request, issues [getblockcount](#getblockcount) to retrieve the current block height, and displays it.
 
 ```Go
 package main
