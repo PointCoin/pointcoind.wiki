@@ -816,7 +816,7 @@ func main() {
 Which results in:
 
 ```bash
-276978
+Block count: 276978
 ```
 
 <a name="ExampleGetBlock" />
