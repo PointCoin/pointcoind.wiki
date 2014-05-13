@@ -755,7 +755,7 @@ This section provides example code for interacting with the JSON-RPC API in vari
 <a name="ExampleGoApp" />
 **9.1 Go**
 
-This section provides examples of using the RPC interface using Go and the [btcjson](https://github.com/conformal/btcjson) and [btcws](https://github.com/conformal/btcws) packages.
+This section provides examples of using the RPC interface using Go and the [btcrpcclient](https://github.com/conformal/btcrpcclient) package.
 
 * [Using getblockcount to Retrieve the Current Block Height](#ExampleGetBlockCount)
 * [Using getblock to Retrieve the Genesis Block](#ExampleGetBlock)
