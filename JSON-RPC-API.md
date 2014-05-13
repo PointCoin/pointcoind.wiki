@@ -765,7 +765,7 @@ This section provides examples of using the RPC interface using Go and the [btcj
 <a name="ExampleGetBlockCount" />
 **9.1.1 Using getblockcount to Retrieve the Current Block Height**<br />
 
-The following is an example Go application which uses the [btcrpcclient](https://github.com/conformal/btcrpcclient) package to connect with a btcd instance using an HTTP POST request, issues [getblockcount](#getblockcount) to retrieve the current block height, and displays it.
+The following is an example Go application which uses the [btcrpcclient](https://github.com/conformal/btcrpcclient) package to connect with a btcd instance, issues [getblockcount](#getblockcount) to retrieve the current block height, and displays it.
 
 ```Go
 package main
@@ -822,7 +822,7 @@ Block count: 276978
 <a name="ExampleGetBlock" />
 **9.1.2 Using getblock to Retrieve the Genesis Block**<br />
 
-The following is an example Go application which uses [btcjson](https://github.com/conformal/btcjson) to connect with a btcd instance, issues [getblock](#getblock) to retrieve information about the Genesis block, and display a few details about it.
+The following is an example Go application which uses the [btcrpcclient](https://github.com/conformal/btcrpcclient) package to connect with a btcd instance, issues [getblock](#getblock) to retrieve information about the Genesis block, and display a few details about it.
 
 ```Go
 package main
