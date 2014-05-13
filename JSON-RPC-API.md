@@ -876,16 +876,16 @@ func main() {
 		log.Fatal(err)
 	}
 
- 	// Display some details about the returned block.
+	// Display some details about the returned block.
 	log.Printf("Hash: %v\n", block.Hash)
-        log.Printf("Previous Block: %v\n", block.PreviousHash)
-        log.Printf("Next Block: %v\n", block.NextHash)
-        log.Printf("Merkle root: %v\n", block.MerkleRoot)
-        log.Printf("Timestamp: %v\n", time.Unix(block.Time, 0).UTC())
-        log.Printf("Confirmations: %v\n", block.Confirmations)
-        log.Printf("Difficulty: %f\n", block.Difficulty)
-        log.Printf("Size (in bytes): %v\n", block.Size)
-        log.Printf("Num transactions: %v\n", len(block.Tx))
+	log.Printf("Previous Block: %v\n", block.PreviousHash)
+	log.Printf("Next Block: %v\n", block.NextHash)
+	log.Printf("Merkle root: %v\n", block.MerkleRoot)
+	log.Printf("Timestamp: %v\n", time.Unix(block.Time, 0).UTC())
+	log.Printf("Confirmations: %v\n", block.Confirmations)
+	log.Printf("Difficulty: %f\n", block.Difficulty)
+	log.Printf("Size (in bytes): %v\n", block.Size)
+	log.Printf("Num transactions: %v\n", len(block.Tx))
 }
 ```
 
