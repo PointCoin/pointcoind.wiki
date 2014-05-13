@@ -149,7 +149,8 @@ btcd was intentionally developed without an integrated wallet for security reaso
     * [RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#ExampleCode)
 <a name="GoPackages" />
 * Conformal Bitcoin-related Go Packages:
-    * [btcjson](https://github.com/conformal/btcjson) - Provides an extensive API for controlling and communicating with the client using JSON-RPC calls
+    * [btcrpcclient](https://github.com/conformal/btcrpcclient) - Implements a robust and easy to use Websocket-enabled Bitcoin JSON-RPC client
+    * [btcjson](https://github.com/conformal/btcjson) - Provides an extensive API for the underlying JSON-RPC command and return values
     * [btcws](https://github.com/conformal/btcws) - Custom types for btcd websocket extension commands (registers the extension commands with [btcjson](https://github.com/conformal/btcjson))
     * [btcwire](https://github.com/conformal/btcwire) - Implements the bitcoin wire protocol
     * [btcchain](https://github.com/conformal/btcchain) - Implements Bitcoin block handling and chain selection rules
