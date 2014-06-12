@@ -119,11 +119,11 @@ The following is an overview of the RPC methods and their current status.  Click
 |18|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.|
 |19|[getrawmempool](#getrawmempool)|Returns an array of hashes for all of the transactions currently in the memory pool.|
 |20|[getrawtransaction](#getrawtransaction)|Returns information about a transaction given its hash.|
-|21|[getwork](#getwork)|Returns formatted hash data to work on or checks and submits solved data.<br /><font color="orange">NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--getworkkeys` option to provide which public keys to pay created blocks to for this RPC to function.</font>|
+|21|[getwork](#getwork)|Returns formatted hash data to work on or checks and submits solved data.<br /><font color="orange">NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--miningaddr` option to provide which payment addresses to pay created blocks to for this RPC to function.</font>|
 |22|[help](#help)|Returns a list of all commands or help for a specified command.|
 |23|[ping](#ping)|Queues a ping to be sent to each connected peer.|
 |24|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
-|25|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br/>NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--miningaddr` option to provide which public keys to pay created blocks to for this RPC to function.|
+|25|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br/>NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--miningaddr` option to provide which payment addresses to pay created blocks to for this RPC to function.|
 |26|[stop](#stop)|Shutdown btcd.|
 |27|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
 |28|[verifychain](#verifychain)|Verifies the block chain database.|
@@ -372,7 +372,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|getwork|
 |Parameters|1. data (string, optional) - The hex|
 |Description|Returns information about a transaction given its hash.|
-|Notes|<font color="orange">NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--getworkkeys` option to provide which public keys to pay created blocks to for this RPC to function.</font>
+|Notes|<font color="orange">NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--miningaddr` option to provide which payment addresses to pay created blocks to for this RPC to function.</font>
 |Returns (data not specified)|`{ (json object)`<br />&nbsp;&nbsp;`"data": "hex",  (string) hex-encoded block data`<br />&nbsp;&nbsp;`"hash1": "hex",  (string)  (DEPRECATED) hex-encoded formatted hash buffer`<br />&nbsp;&nbsp;`"midstate": "hex",  (string) (DEPRECATED) hex-encoded precomputed hash state after hashing first half of the data`<br />&nbsp;&nbsp;`"target": "hex",  (string) the hex-encoded little-endian hash target`<br />`}`|
 |Returns (data specified)|`true` or `false` (boolean)|
 |Example Return (data not specified)|`{`<br />&nbsp;&nbsp;`"data": "00000002c39b5d2b7a1e8f7356a1efce26b24bd15d7d906e85341ef9cec99b6a000000006474f...",`<br />&nbsp;&nbsp;`"hash1": "00000000000000000000000000000000000000000000000000000000000000000000008000000...",`<br />&nbsp;&nbsp;`"midstate": "ae4a80fc51476e452de855b4e20d5f33418c50fc7cae3b1ecd5badb819b8a584",`<br />&nbsp;&nbsp;`"target": "0000000000000000000000000000000000000000000000008c96010000000000",`<br />`}`|
@@ -425,7 +425,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|setgenerate|
 |Parameters|1. generate (boolean, required) - `true` to enable generation, `false` to disable it<br />2. genproclimit (numeric, optional) - the number of processors (cores) to limit generation to or `-1` for default|
 |Description|Set the server to generate coins (mine) or not.|
-|Notes|NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--miningaddr` option to provide which public keys to pay created blocks to for this RPC to function.|
+|Notes|NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--miningaddr` option to provide which payment addresses to pay created blocks to for this RPC to function.|
 |Returns|Nothing|
 [Return to Overview](#MethodOverview)<br />
 
