@@ -110,10 +110,10 @@ The following is an overview of the RPC methods and their current status.  Click
 |9|[getblockhash](#getblockhash)|Returns hash of the block in best block chain at the given height.|
 |10|[getconnectioncount](#getconnectioncount)|Returns the number of active connections to other peers.|
 |11|[getdifficulty](#getdifficulty)|Returns the proof-of-work difficulty as a multiple of the minimum difficulty.|
-|12|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
-|13|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).<br /><font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.|
+|12|[getgenerate](#getgenerate)|Return if the server is set to generate coins (mine) or not.|
+|13|[gethashespersec](#gethashespersec)|Returns a recent hashes per second performance measurement while generating coins (mining).|
 |14|[getinfo](#getinfo)|Returns a JSON object containing various state info.|
-|15|[getmininginfo](#getmininginfo)|Returns a JSON object containing mining-related information.<br />NOTE: Since btcd does not provide a built-in miner, the miner related fields will always be at the disabled miner settings.|
+|15|[getmininginfo](#getmininginfo)|Returns a JSON object containing mining-related information.|
 |16|[getnettotals](#getnettotals)|Returns a JSON object containing network traffic statistics.|
 |17|[getnetworkhashps](#getnetworkhashps)|Returns the estimated network hashes per second for the block heights provided by the parameters.|
 |18|[getpeerinfo](#getpeerinfo)|Returns information about each connected network peer as an array of json objects.|
@@ -123,7 +123,7 @@ The following is an overview of the RPC methods and their current status.  Click
 |22|[help](#help)|Returns a list of all commands or help for a specified command.|
 |23|[ping](#ping)|Queues a ping to be sent to each connected peer.|
 |24|[sendrawtransaction](#sendrawtransaction)|Submits the serialized, hex-encoded transaction to the local peer and relays it to the network.<br /><font color="orange">btcd does not yet implement the `allowhighfees` parameter, so it has no effect</font>|
-|25|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br /><font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
+|25|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br/>NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--miningaddr` option to provide which public keys to pay created blocks to for this RPC to function.|
 |26|[stop](#stop)|Shutdown btcd.|
 |27|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
 |28|[verifychain](#verifychain)|Verifies the block chain database.|
@@ -275,7 +275,6 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|getgenerate|
 |Parameters|None|
 |Description|Return if the server is set to generate coins (mine) or not.|
-|Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return false.  It is only provided for compatibility.</font>|
 |Returns|`false` (boolean)|
 [Return to Overview](#MethodOverview)<br />
 
@@ -287,7 +286,6 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|gethashespersec|
 |Parameters|None|
 |Description|Returns a recent hashes per second performance measurement while generating coins (mining).|
-|Notes|<font color="orange">NOTE: btcd does NOT mine, so this will always return 0.  It is only provided for compatibility.</font>|
 |Returns|`0` (numeric)|
 [Return to Overview](#MethodOverview)<br />
 
@@ -312,7 +310,6 @@ The following is an overview of the RPC methods and their current status.  Click
 |Method|getmininginfo|
 |Parameters|None|
 |Description|Returns a JSON object containing mining-related information.|
-|Notes|NOTE: Since btcd does not provide a built-in miner, the miner related fields will always be at the disabled miner settings.<br />In particular these fields will always be set as follows:<br />`generate: false`<br />`genproclimit: -1`<br />`hashespersec: 0`|
 |Returns|`{ (json object)`<br />&nbsp;&nbsp;`"blocks": n,  (numeric) latest best block`<br />&nbsp;&nbsp;`"currentblocksize": n,  (numeric) size of the latest best block`<br />&nbsp;&nbsp;`"currentblocktx": n,  (numeric) number of transactions in the latest best block`<br />&nbsp;&nbsp;`"difficulty": n.nn,  (numeric) current target difficulty`<br />&nbsp;&nbsp;`"errors": "errors",  (string) any current errors`<br />&nbsp;&nbsp;`"generate": true or false,  (boolean) whether or not server is set to generate coins`<br />&nbsp;&nbsp;`"genproclimit": n,  (numeric) number of processors to use for coin generation (-1 when disabled)`<br />&nbsp;&nbsp;`"hashespersec": n,  (numeric) recent hashes per second performance measurement while generating coins`<br />&nbsp;&nbsp;`"networkhashps": n,  (numeric) estimated network hashes per second for the most recent blocks`<br />&nbsp;&nbsp;`"pooledtx": n,  (numeric) number of transactions in the memory pool`<br />&nbsp;&nbsp;`"testnet": true or false,  (boolean) whether or not server is using testnet`<br />`}`|
 |Example Return|`{`<br />&nbsp;&nbsp;`"blocks": 236526,`<br />&nbsp;&nbsp;`"currentblocksize": 185,`<br />&nbsp;&nbsp;`"currentblocktx": 1,`<br />&nbsp;&nbsp;`"difficulty": 256,`<br />&nbsp;&nbsp;`"errors": "",`<br />&nbsp;&nbsp;`"generate": false,`<br />&nbsp;&nbsp;`"genproclimit": -1,`<br />&nbsp;&nbsp;`"hashespersec": 0,`<br />&nbsp;&nbsp;`"networkhashps": 33081554756,`<br />&nbsp;&nbsp;`"pooledtx": 8,`<br />&nbsp;&nbsp;`"testnet": true,`<br />`}`|
 [Return to Overview](#MethodOverview)<br />
@@ -426,9 +423,9 @@ The following is an overview of the RPC methods and their current status.  Click
 |   |   |
 |---|---|
 |Method|setgenerate|
-|Parameters|1. generate (boolean, required) - `true` to enable generation, `false` to disable it<br />2. genproclimit (numeric, optional) - the number of processors (cores) to limit generation to or `-1` for unlimited|
+|Parameters|1. generate (boolean, required) - `true` to enable generation, `false` to disable it<br />2. genproclimit (numeric, optional) - the number of processors (cores) to limit generation to or `-1` for default|
 |Description|Set the server to generate coins (mine) or not.|
-|Notes|<font color="orange">NOTE: btcd does NOT mine, so this call has no effect.  It is only provided for compatibility.</font>|
+|Notes|NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--miningaddr` option to provide which public keys to pay created blocks to for this RPC to function.|
 |Returns|Nothing|
 [Return to Overview](#MethodOverview)<br />
 
