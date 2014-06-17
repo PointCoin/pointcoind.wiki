@@ -9,7 +9,7 @@
     4. [Mining](#Mining)
 3. [Help](#Help)
     1. [Startup](#Startup)
-        1. [Using bootstrap.data](#BootstrapDat)
+        1. [Using bootstrap.dat](#BootstrapDat)
     2. [Network Configuration](#NetworkConfig)
     3. [Wallet](#Wallet)
 4. [Contact](#Contact)
