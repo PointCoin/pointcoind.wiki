@@ -82,15 +82,15 @@ For a list of available options, run: `$ btcctl --help`
 
 <a name="Mining" />
 **2.4 Mining**<br />
-btcd currently only supports the `getwork` RPC call; `getblocktemplate` support is under development.<br />
+btcd currently only supports the `miningaddr` RPC call; `getblocktemplate` support is under development.<br />
 
-**1. Add the payment addresses with the `getworkkey` option.**
+**1. Add the payment addresses with the `miningaddr` option.**
 ```
 [Application Options]
 rpcuser=myuser
 rpcpass=SomeDecentp4ssw0rd
-getworkkey=12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX
-getworkkey=1M83ju3EChKYyysmM2FXtLNftbacagd8FR
+miningaddr=12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX
+miningaddr=1M83ju3EChKYyysmM2FXtLNftbacagd8FR
 ```
 **2. Add btcd's RPC TLS certificate to system Certificate Authority list.**<br />
 `cgminer` uses [curl](http://curl.haxx.se/) to fetch data from the RPC server.  Since curl validates the certificate by default, we must install the `btcd` RPC certificate into the default system Certificate Authority list.<br />
