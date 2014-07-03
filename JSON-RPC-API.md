@@ -126,7 +126,8 @@ The following is an overview of the RPC methods and their current status.  Click
 |25|[setgenerate](#setgenerate) |Set the server to generate coins (mine) or not.<br/>NOTE: Since btcd does not have the wallet integrated to provide payment addresses, btcd must be configured via the `--miningaddr` option to provide which payment addresses to pay created blocks to for this RPC to function.|
 |26|[stop](#stop)|Shutdown btcd.|
 |27|[submitblock](#submitblock)|Attempts to submit a new serialized, hex-encoded block to the network.|
-|28|[verifychain](#verifychain)|Verifies the block chain database.|
+|28|[validateaddress](#validateaddress)|Verifies the given address is valid.  NOTE: Since btcd does not have a wallet integrated, btcd will only return whether the address is valid or not.|
+|29|[verifychain](#verifychain)|Verifies the block chain database.|
 
 <a name="MethodDetails" />
 **5.2 Method Details**<br />
@@ -462,6 +463,17 @@ The following is an overview of the RPC methods and their current status.  Click
 |Parameters|None|
 |Description|Shutdown btcd.|
 |Returns|`"btcd stopping."` (string)|
+[Return to Overview](#MethodOverview)<br />
+
+***
+<a name="validateaddress"/>
+
+|   |   |
+|---|---|
+|Method|validateaddress|
+|Parameters|1. address (string, required) - bitcoin address|
+|Description|Verify an address is valid.|
+|Returns|`{ (json object)`<br />&nbsp;&nbsp;`"isvalid": true or false,  (bool) whether or not the address is valid.`<br />&nbsp;&nbsp;`"address": "bitcoinaddress", (string) the bitcoin address validated.`<br />}|
 [Return to Overview](#MethodOverview)<br />
 
 ***
