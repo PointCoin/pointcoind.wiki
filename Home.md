@@ -82,7 +82,7 @@ For a list of available options, run: `$ btcctl --help`
 
 <a name="Mining" />
 **2.4 Mining**<br />
-btcd currently only supports the `miningaddr` RPC call; `getblocktemplate` support is under development.<br />
+btcd supports both the `getwork` and `getblocktemplate` RPCs although the `getwork` RPC is deprecated and will likely be removed in a future release.<br />
 
 **1. Add the payment addresses with the `miningaddr` option.**
 ```
