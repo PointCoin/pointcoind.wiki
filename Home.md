@@ -84,7 +84,8 @@ For a list of available options, run: `$ btcctl --help`
 **2.4 Mining**<br />
 btcd supports both the `getwork` and `getblocktemplate` RPCs although the `getwork` RPC is deprecated and will likely be removed in a future release.<br />
 
-**1. Add the payment addresses with the `miningaddr` option.**
+**1. Add the payment addresses with the `miningaddr` option.**<br />
+
 ```
 [Application Options]
 rpcuser=myuser
@@ -92,18 +93,21 @@ rpcpass=SomeDecentp4ssw0rd
 miningaddr=12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX
 miningaddr=1M83ju3EChKYyysmM2FXtLNftbacagd8FR
 ```
+
 **2. Add btcd's RPC TLS certificate to system Certificate Authority list.**<br />
-`cgminer` uses [curl](http://curl.haxx.se/) to fetch data from the RPC server.  Since curl validates the certificate by default, we must install the `btcd` RPC certificate into the default system Certificate Authority list.<br />
-<br />
+
+`cgminer` uses [curl](http://curl.haxx.se/) to fetch data from the RPC server.  Since curl validates the certificate by default, we must install the `btcd` RPC certificate into the default system Certificate Authority list.
+
 **Ubuntu**<br />
+
 1. Copy rpc.cert to /usr/share/ca-certificates: `# cp /home/user/.btcd/rpc.cert /usr/share/ca-certificates/btcd.crt`<br />
 2. Add btcd.crt to /etc/ca-certificates.conf: `# echo btcd.crt >> /etc/ca-certificates.conf`<br />
 3. Update the CA certificate list: `# update-ca-certificates`<br />
-<br />
-**3. Set your mining software url to use https.**
-```
+
+**3. Set your mining software url to use https.**<br />
+
 `$ cgminer -o https://127.0.0.1:8334 -u rpcuser -p rpcpassword`
-```
+
 <a name="Help" />
 ### 3. Help
 
