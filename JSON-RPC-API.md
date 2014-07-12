@@ -761,7 +761,7 @@ The following is an overview of the JSON-RPC notifications used for Websocket co
 |---|---|
 |Method|rescanfinished|
 |Request|[rescan](#rescan)|
-|Parameters|1. LastProcessed (numeric) the last processed block height|
+|Parameters|1. LastProcessed (numeric) the last processed block height, or -1 if no blocks were rescanned|
 |Description|Notifies a client that the [rescan](#rescan) has completed and no further notifications will be sent.|
 |Example|`{`<br />&nbsp;`"jsonrpc": "1.0",`<br />&nbsp;`"method": "rescanfinished",`<br />&nbsp;`"params":`<br />&nbsp;&nbsp;`[`<br />&nbsp;&nbsp;&nbsp;`306315,`<br />&nbsp;&nbsp;`],`<br />&nbsp;`"id": null`<br />`}`|
 [Return to Overview](#NotificationOverview)<br />
