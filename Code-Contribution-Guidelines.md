@@ -177,7 +177,7 @@ Rejoice as you will now be listed as a [contributor](https://github.com/conforma
 <a name="Checklist" />
 ### 6.1. Contribution Checklist
 
-- [&nbsp;&nbsp;] All changes are Go version 1.2 compliant
+- [&nbsp;&nbsp;] All changes are Go version 1.3 compliant
 - [&nbsp;&nbsp;] The code being submitted is commented according to the [Code Documentation and Commenting](#CodeDocumentation) section
 - [&nbsp;&nbsp;] For new code: Code is accompanied by tests which exercise both the positive and negative (error paths) conditions (if applicable)
 - [&nbsp;&nbsp;] For bug fixes: Code is accompanied by new tests which trigger the bug being fixed to prevent regressions
