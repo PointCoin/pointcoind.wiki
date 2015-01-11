@@ -124,6 +124,7 @@ Typically btcd will run and start downloading the block chain with no extra conf
 **3.1.2 Network Configuration**<br />
 * [What Ports Are Used by Default?](https://github.com/conformal/btcd/wiki/What-Ports-Are-Used-by-Default%3F)
 * [How To Listen on Specific Interfaces](https://github.com/conformal/btcd/wiki/How-To-Listen-on-Specific-Interfaces)
+* [How To Configure RPC Server to Listen on Specific Interfaces](https://github.com/conformal/btcd/wiki/How-To-Configure-RPC-Server-to-Listen-on-Specific-Interfaces)
 * [Configuring btcd with Tor](https://github.com/conformal/btcd/wiki/Configuring-Tor)
 
 <a name="Wallet" />
