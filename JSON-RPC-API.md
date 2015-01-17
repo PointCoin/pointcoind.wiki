@@ -26,11 +26,11 @@
 ### 1. Overview
 
 btcd provides a [JSON-RPC](http://json-rpc.org/wiki/specification) API that is fully compatible with the original bitcoind/bitcoin-qt.  There are a few key differences between btcd and bitcoind as far as how RPCs are serviced:
-* Unlike bitcoind that has the wallet and chain intermingled in the same process which leads to several issues, btcd intentionally splits the wallet and chain services into independent processes.  See the blog post [here](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon/) for further details on why they were separated.  This means that if you are talking directly to btcd, only chain-related RPCs are available.  However both chain-related and wallet-related RPCs are available via [btcwallet](https://github.com/conformal/btcwallet).
+* Unlike bitcoind that has the wallet and chain intermingled in the same process which leads to several issues, btcd intentionally splits the wallet and chain services into independent processes.  See the blog post [here](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon/) for further details on why they were separated.  This means that if you are talking directly to btcd, only chain-related RPCs are available.  However both chain-related and wallet-related RPCs are available via [btcwallet](https://github.com/btcsuite/btcwallet).
 * btcd is secure by default which means that the RPC connection is TLS-enabled by default
 * btcd provides access to the API through both [HTTP POST](http://en.wikipedia.org/wiki/POST_%28HTTP%29) requests and [Websockets](http://en.wikipedia.org/wiki/WebSocket)
 
-Websockets are the preferred transport for btcd RPC and are used by applications such as [btcwallet](https://github.com/conformal/btcwallet) for inter-process communication with btcd.  The websocket connection endpoint for btcd is `wss://your_ip_or_domain:8334/ws`.
+Websockets are the preferred transport for btcd RPC and are used by applications such as [btcwallet](https://github.com/btcsuite/btcwallet) for inter-process communication with btcd.  The websocket connection endpoint for btcd is `wss://your_ip_or_domain:8334/ws`.
 
 In addition to the [standard API](#Methods), an [extension API](#WSExtMethods) has been developed that is exclusive to clients using Websockets. In its current state, this API attempts to cover features found missing in the standard API during the development of btcwallet.
 
@@ -778,7 +778,7 @@ This section provides example code for interacting with the JSON-RPC API in vari
 <a name="ExampleGoApp" />
 **9.1 Go**
 
-This section provides examples of using the RPC interface using Go and the [btcrpcclient](https://github.com/conformal/btcrpcclient) package.
+This section provides examples of using the RPC interface using Go and the [btcrpcclient](https://github.com/btcsuite/btcrpcclient) package.
 
 * [Using getblockcount to Retrieve the Current Block Height](#ExampleGetBlockCount)
 * [Using getblock to Retrieve the Genesis Block](#ExampleGetBlock)
@@ -788,14 +788,14 @@ This section provides examples of using the RPC interface using Go and the [btcr
 <a name="ExampleGetBlockCount" />
 **9.1.1 Using getblockcount to Retrieve the Current Block Height**<br />
 
-The following is an example Go application which uses the [btcrpcclient](https://github.com/conformal/btcrpcclient) package to connect with a btcd instance via Websockets, issues [getblockcount](#getblockcount) to retrieve the current block height, and displays it.
+The following is an example Go application which uses the [btcrpcclient](https://github.com/btcsuite/btcrpcclient) package to connect with a btcd instance via Websockets, issues [getblockcount](#getblockcount) to retrieve the current block height, and displays it.
 
 ```Go
 package main
 
 import (
-	"github.com/conformal/btcrpcclient"
-	"github.com/conformal/btcutil"
+	"github.com/btcsuite/btcrpcclient"
+	"github.com/btcsuite/btcutil"
 	"io/ioutil"
 	"log"
 	"path/filepath"
@@ -845,15 +845,15 @@ Block count: 276978
 <a name="ExampleGetBlock" />
 **9.1.2 Using getblock to Retrieve the Genesis Block**<br />
 
-The following is an example Go application which uses the [btcrpcclient](https://github.com/conformal/btcrpcclient) package to connect with a btcd instance via Websockets, issues [getblock](#getblock) to retrieve information about the Genesis block, and display a few details about it.
+The following is an example Go application which uses the [btcrpcclient](https://github.com/btcsuite/btcrpcclient) package to connect with a btcd instance via Websockets, issues [getblock](#getblock) to retrieve information about the Genesis block, and display a few details about it.
 
 ```Go
 package main
 
 import (
-	"github.com/conformal/btcrpcclient"
-	"github.com/conformal/btcutil"
-	"github.com/conformal/btcwire"
+	"github.com/btcsuite/btcrpcclient"
+	"github.com/btcsuite/btcutil"
+	"github.com/btcsuite/btcwire"
 	"io/ioutil"
 	"log"
 	"path/filepath"
@@ -929,15 +929,15 @@ Num transactions: 1
 <a name="ExampleNotifyBlocks" />
 **9.1.3 Using notifyblocks to Receive blockconnected and blockdisconnected Notifications (Websocket-specific)**<br />
 
-The following is an example Go application which uses the [btcrpcclient](https://github.com/conformal/btcrpcclient) package to connect with a btcd instance via Websockets and registers for [blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected) notifications with [notifyblocks](#notifyblocks).  It also sets up handlers for the notifications.
+The following is an example Go application which uses the [btcrpcclient](https://github.com/btcsuite/btcrpcclient) package to connect with a btcd instance via Websockets and registers for [blockconnected](#blockconnected) and [blockdisconnected](#blockdisconnected) notifications with [notifyblocks](#notifyblocks).  It also sets up handlers for the notifications.
 
 ```Go
 package main
 
 import (
-	"github.com/conformal/btcrpcclient"
-	"github.com/conformal/btcutil"
-	"github.com/conformal/btcwire"
+	"github.com/btcsuite/btcrpcclient"
+	"github.com/btcsuite/btcutil"
+	"github.com/btcsuite/btcwire"
 	"io/ioutil"
 	"log"
 	"path/filepath"
