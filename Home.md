@@ -30,7 +30,7 @@ It currently properly downloads, validates, and serves the block chain using the
 
 It also properly relays newly mined blocks, maintains a transaction pool, and relays individual transactions that have not yet made it into a block. It ensures all individual transactions admitted to the pool follow the rules required into the block chain and also includes the vast majority of the more strict checks which filter transactions based on miner requirements ("standard" transactions).
 
-One key difference between btcd and bitcoind is that btcd does NOT include wallet functionality and this was a very intentional design decision. See the [blog entry](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon) for more details. This means you can't actually make or receive payments directly with btcd. That functionality is provided by the [btcwallet](https://github.com/conformal/btcwallet) and [btcgui](https://github.com/conformal/btcgui) projects which are both under active development.
+One key difference between btcd and bitcoind is that btcd does NOT include wallet functionality and this was a very intentional design decision. See the [blog entry](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon) for more details. This means you can't actually make or receive payments directly with btcd. That functionality is provided by the [btcwallet](https://github.com/btcsuite/btcwallet) and [btcgui](https://github.com/btcsuite/btcgui) projects which are both under active development.
 
 <a name="GettingStarted" />
 ### 2. Getting Started
@@ -43,7 +43,7 @@ The first step is to install btcd.  See one of the following sections for detail
 <a name="WindowsInstallation" />
 **2.1.1 Windows Installation**<br />
 
-* Install the MSI available at: https://github.com/conformal/btcd/releases
+* Install the MSI available at: https://github.com/btcsuite/btcd/releases
 * Launch btcd from the Start Menu
 
 <a name="PosixInstallation" />
@@ -51,14 +51,14 @@ The first step is to install btcd.  See one of the following sections for detail
 
 * Install Go according to the installation instructions here: http://golang.org/doc/install
 * Run the following command to ensure your Go version is at least version 1.2: `$ go version`
-* Run the following command to obtain btcd, its dependencies, and install it: `$ go get github.com/conformal/btcd/...`<br />
-    * To upgrade, run the following command: `$ go get -u github.com/conformal/btcd/...`
+* Run the following command to obtain btcd, its dependencies, and install it: `$ go get github.com/btcsuite/btcd/...`<br />
+    * To upgrade, run the following command: `$ go get -u github.com/btcsuite/btcd/...`
 * Run btcd: `$ btcd`
 
 <a name="Configuration" />
 **2.2 Configuration**<br />
 
-btcd has a number of [configuration](http://godoc.org/github.com/conformal/btcd) options, which can be viewed by running: `$ btcd --help`.
+btcd has a number of [configuration](http://godoc.org/github.com/btcsuite/btcd) options, which can be viewed by running: `$ btcd --help`.
 
 <a name="BtcctlConfig" />
 **2.3 Controlling and Querying btcd via btcctl**<br />
@@ -118,19 +118,19 @@ Typically btcd will run and start downloading the block chain with no extra conf
 
 <a name="BootstrapDat" />
 **3.1.1 bootstrap.dat**<br />
-* [Using bootstrap.dat](https://github.com/conformal/btcd/wiki/Using-bootstrap.dat)
+* [Using bootstrap.dat](https://github.com/btcsuite/btcd/wiki/Using-bootstrap.dat)
 
 <a name="NetworkConfig" />
 **3.1.2 Network Configuration**<br />
-* [What Ports Are Used by Default?](https://github.com/conformal/btcd/wiki/What-Ports-Are-Used-by-Default%3F)
-* [How To Listen on Specific Interfaces](https://github.com/conformal/btcd/wiki/How-To-Listen-on-Specific-Interfaces)
-* [How To Configure RPC Server to Listen on Specific Interfaces](https://github.com/conformal/btcd/wiki/How-To-Configure-RPC-Server-to-Listen-on-Specific-Interfaces)
-* [Configuring btcd with Tor](https://github.com/conformal/btcd/wiki/Configuring-Tor)
+* [What Ports Are Used by Default?](https://github.com/btcsuite/btcd/wiki/What-Ports-Are-Used-by-Default%3F)
+* [How To Listen on Specific Interfaces](https://github.com/btcsuite/btcd/wiki/How-To-Listen-on-Specific-Interfaces)
+* [How To Configure RPC Server to Listen on Specific Interfaces](https://github.com/btcsuite/btcd/wiki/How-To-Configure-RPC-Server-to-Listen-on-Specific-Interfaces)
+* [Configuring btcd with Tor](https://github.com/btcsuite/btcd/wiki/Configuring-Tor)
 
 <a name="Wallet" />
 **3.1 Wallet**<br />
 
-btcd was intentionally developed without an integrated wallet for security reasons.  Please see [btcwallet](https://github.com/conformal/btcwallet) for more information.
+btcd was intentionally developed without an integrated wallet for security reasons.  Please see [btcwallet](https://github.com/btcsuite/btcwallet) for more information.
 
 <a name="Contact" />
 ### 4. Contact
@@ -148,18 +148,18 @@ btcd was intentionally developed without an integrated wallet for security reaso
 ### 5. Developer Resources
 
 <a name="ContributionGuidelines" />
-* [Code Contribution Guidelines](https://github.com/conformal/btcd/wiki/Code-Contribution-Guidelines)
+* [Code Contribution Guidelines](https://github.com/btcsuite/btcd/wiki/Code-Contribution-Guidelines)
 <a name="JSONRPCReference" />
-* [JSON-RPC Reference](https://github.com/conformal/btcd/wiki/JSON-RPC-API)
-    * [RPC Examples](https://github.com/conformal/btcd/wiki/JSON-RPC-API#ExampleCode)
+* [JSON-RPC Reference](https://github.com/btcsuite/btcd/wiki/JSON-RPC-API)
+    * [RPC Examples](https://github.com/btcsuite/btcd/wiki/JSON-RPC-API#ExampleCode)
 <a name="GoPackages" />
 * Conformal Bitcoin-related Go Packages:
-    * [btcrpcclient](https://github.com/conformal/btcrpcclient) - Implements a robust and easy to use Websocket-enabled Bitcoin JSON-RPC client
-    * [btcjson](https://github.com/conformal/btcjson) - Provides an extensive API for the underlying JSON-RPC command and return values
-    * [btcws](https://github.com/conformal/btcws) - Custom types for btcd websocket extension commands (registers the extension commands with [btcjson](https://github.com/conformal/btcjson))
-    * [btcwire](https://github.com/conformal/btcwire) - Implements the Bitcoin wire protocol
-    * [btcchain](https://github.com/conformal/btcchain) - Implements Bitcoin block handling and chain selection rules
-    * [btcscript](https://github.com/conformal/btcscript) - Implements the Bitcoin transaction scripting language
-    * [btcec](https://github.com/conformal/btcec) - Implements support for the elliptic curve cryptographic functions needed for the Bitcoin scripts
-    * [btcdb](https://github.com/conformal/btcdb) - Provides a database interface for the Bitcoin block chain
-    * [btcutil](https://github.com/conformal/btcutil) - Provides Bitcoin-specific convenience functions and types
+    * [btcrpcclient](https://github.com/btcsuite/btcrpcclient) - Implements a robust and easy to use Websocket-enabled Bitcoin JSON-RPC client
+    * [btcjson](https://github.com/btcsuite/btcjson) - Provides an extensive API for the underlying JSON-RPC command and return values
+    * [btcws](https://github.com/btcsuite/btcws) - Custom types for btcd websocket extension commands (registers the extension commands with [btcjson](https://github.com/btcsuite/btcjson))
+    * [btcwire](https://github.com/btcsuite/btcwire) - Implements the Bitcoin wire protocol
+    * [btcchain](https://github.com/btcsuite/btcchain) - Implements Bitcoin block handling and chain selection rules
+    * [btcscript](https://github.com/btcsuite/btcscript) - Implements the Bitcoin transaction scripting language
+    * [btcec](https://github.com/btcsuite/btcec) - Implements support for the elliptic curve cryptographic functions needed for the Bitcoin scripts
+    * [btcdb](https://github.com/btcsuite/btcdb) - Provides a database interface for the Bitcoin block chain
+    * [btcutil](https://github.com/btcsuite/btcutil) - Provides Bitcoin-specific convenience functions and types
