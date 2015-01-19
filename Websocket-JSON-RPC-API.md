@@ -1,1 +1,0 @@
-### This content has been integrated with the [JSON-RPC API](https://github.com/conformal/btcd/wiki/JSON-RPC-API) documentation.
