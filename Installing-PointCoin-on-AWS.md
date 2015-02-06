@@ -58,6 +58,8 @@ Check your settings, then hit launch!
 
 Download the keypair. This is the key you will use to ssh into the machine.
 
+Note that Amazon generated your private key, and you are now storing it on your machine.  You'll use this key to connect to the server (which validates it using the corresponding public key). Unlike when you generate key pairs for bitcoin addresses, here it makes sense to trust Amazon to generate your private key.  After all, you are using it to authenticate yourself to a machine owned by Amazon, and trusting them with everything you do on this machine.  It would not be wise, though, to use your EC2 instance to generate a bitcoin key pair that you plan to send a lot of money to!
+
 ![](http://imgur.com/2DCjsbK.png =400px)
 
 If everything went smoothly you should end up back in the console, with a machine starting up.
@@ -124,5 +126,6 @@ pointcoind version 0.1.0-student-edition!
 Note: You should also put these tools on your local machine if you are more comfortable
 writing code locally for part 2.
 
-### Step 6/5 Interact with PointCoin
-We have written an overview of what the binaries do [here](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries).
+### Interact with PointCoin
+
+We have written an overview of what the binaries do here: [Using PointCoint](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries).  Read the descriptions there, and set up your pointcointd node and wallet.
