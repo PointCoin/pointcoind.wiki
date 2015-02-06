@@ -128,4 +128,4 @@ writing code locally for part 2.
 
 ### Interact with PointCoin
 
-We have written an overview of what the binaries do here: [Using PointCoint](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries).  Read the descriptions there, and set up your pointcointd node and wallet.
+We have written an overview of what the binaries do here: [Using PointCoin](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries).  Read the descriptions there, and set up your pointcointd node and wallet.
