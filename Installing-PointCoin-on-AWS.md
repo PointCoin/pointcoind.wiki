@@ -14,7 +14,7 @@ a virtual private server, installing the dependencies for PointCoin and getting
 you connected to the PointCoin network. Part 2 of the homework assumes that you have 
 done this setup and will use this setup to mine PointCoins. 
 
-## Note
+### Note
 
 The goal of this guide is to get you set up with a virtual private server in Amazon's cloud
 that runs all of the tools you need to interact with the PointCoin network. For someone who
