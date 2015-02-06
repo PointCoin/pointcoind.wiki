@@ -83,10 +83,9 @@ Verify that your server is what you think it is, by running `uname -a`
 
 ### Step 4/5 Install Go
 
-Just like last time, but on a cloud machine! Here are some gotchas people came to us last time we did this:
+Install go on your server, following the [Go installation directions](https://golang.org/doc/install).  
 
-##### Don't use apt-get to install go
-It installs an old version which is incompatible with the libraries we are using.
+**Note:** Don't use `apt-get` to install go.  It installs an old version which is incompatible with the libraries we are using.
 
 ##### Set the Go Environment Variables
 Make sure you add the line `export GOPATH=/path/to/empty/dir` to your `~/.bashrc` file.
