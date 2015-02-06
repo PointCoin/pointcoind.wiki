@@ -26,7 +26,7 @@ For now there are three binaries you need to be familiar with:
 7. We will interact around the `pointctl` functions
 
 ## pointcoind
-### Step 1: Create a `pointcoin` configuration file
+### Step 1: Create a pointcoin configuration file
 Create a file in your home directory titled `pointcoind.conf`.  Within we will define the RPC username, the RPC 
 password, and some initial peers for pointcoind to connect to.  To see more configuration parameters, view the 
 this [sample](https://github.com/PointCoin/pointcoind/blob/master/sample-btcd.conf) .conf.
