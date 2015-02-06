@@ -1,3 +1,1 @@
-# All documentation is now in the main repository under the docs folder:
-
-# https://github.com/btcsuite/btcd/tree/master/docs
+PointCoin is a tool to get university level students familiar with practically interacting and mining a blockchain based digital currency.
