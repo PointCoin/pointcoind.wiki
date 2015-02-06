@@ -60,6 +60,10 @@ Download the key pair. This is the key you will use to ssh into the machine.
 
 Note that Amazon generated your private key, and you are now storing it on your machine.  You'll use this key to connect to the server (which validates it using the corresponding public key). Unlike when you generate key pairs for bitcoin addresses, here it makes sense to trust Amazon to generate your private key.  After all, you are using it to authenticate yourself to a machine owned by Amazon, and trusting them with everything you do on this machine.  It would not be wise, though, to use your EC2 instance to generate a bitcoin key pair that you plan to send a lot of money to!
 
+
+Finally, launch the instance
+
+
 ![](http://imgur.com/2DCjsbK.png =400px)
 
 If everything went smoothly you should end up back in the console, with a machine starting up.
