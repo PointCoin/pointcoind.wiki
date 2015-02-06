@@ -47,11 +47,16 @@ pointcoind -d debug -C /path/to/pointcoind.conf
 
 pointcoind will now sync the local chain with the network chain.  The initial download takes a few minutes, 
 so kick back and listen to a few tunes.  Stdout will calm down after all blocks have been downloaded 
-(you can look at the block timestamp to see how many blocks are left to download).
+(you can look at the block timestamp to see where in the process download is).
 
 ### Step 3: Daemonize pointcoind
 Pointcoind does not daemonize, thus when you exit your server's shell the pointcoind process will 
-cease.  To keep pointcoind running we will use the utility [nohup](http://linux.die.net/man/1/nohup).
+cease.  To keep pointcoind running we will use [nohup](http://linux.die.net/man/1/nohup).
+
+Shutdown pointcoind by pressing `control` + `c` (abbreciated as: `C^c`).  Relaunch pointcoind using the command:
+```
+nohup pointcoind -d debug -C /path/to/pointcoind.conf &
+```
 
 
 |command                                      |description
