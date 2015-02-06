@@ -3,8 +3,8 @@ Refer to [this](https://github.com/PointCoin/pointcoind/wiki/Installing-PointCoi
 
 ##Overview
 
-The [developers](https://conformal.com/) of btcsuite divided their full node implemenation into 
-seperate packages based upon their function for efficiency, safety, and intuitive development.  You 
+The [developers](https://conformal.com/) of btcsuite seperated their full node implemenation into 
+packages based upon their function for efficiency, safety, and intuitive development.  You 
 can read more about that decision [here](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon/).
 For now there are three binaries you need to be familiar with:
 
@@ -17,14 +17,16 @@ For now there are three binaries you need to be familiar with:
 `pointctl` is the command line interface to interact with the RPC functions within pointcoind and wallet.
 
 ###Overview of this Overview
-1. We will configure `pointcoind`, then download the pointcoin block chain
-2. We will daemonize `pointcoind`
-3. We will configure `wallet`
-4. We will daemonize `wallet`
-5. We will configure `pointctl`, then play around with its functions
+1. We will configure `pointcoind`
+2. We will download the pointcoin block chain
+3. We will daemonize `pointcoind`
+4. We will configure `wallet`
+5. We will daemonize `wallet`
+6. We will configure `pointctl`
+7. We will play around the `pointctl` functions
 
 ## pointcoind
-### Pointcoin Configuration File
+### Step 1: Create PointCoin Configuration File
 Create a file in your home directory titled `pointcoind.conf`.  Within we will define the RPC username, the RPC 
 password, and some initial peers for pointcoind to connect to.  To see more configuration parameters, view the 
 this [sample](https://github.com/PointCoin/pointcoind/blob/master/sample-btcd.conf) .conf.
@@ -37,7 +39,7 @@ addpeer=54.84.178.186
 addpeer=54.152.35.87
 ```
 
-### Run the pointcoin daemon
+### Step 2: Start up pointcoind for the first time
 ```
 pointcoind --debuglevel=debug --configfile=/path/to/pointcoind.conf
 ```
