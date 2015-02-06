@@ -15,7 +15,7 @@ Classes using PointCoin:
 + [cs4501:CryptocurrencyCafe](http://bitcoin-class.org/), by [Dave Evans](http://www.cs.virginia.edu/~evans/), at the University of Virginia.
 
 Package Documentation:
-+ GoDocs tentatively live (here)[].
++ GoDocs for all of the packages used by PointCoin are maintained by godoc.org. Each package has a link to its documentation in its readme. [Here](http://godoc.org/github.com/PointCoin/pointcoind) is pointcoind's.
 
 ---
 #### FAQ:
