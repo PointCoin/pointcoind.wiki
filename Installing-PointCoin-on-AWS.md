@@ -136,7 +136,7 @@ go version go1.4.1 linux/amd64
 ### Step 5/5 Download, Build and Run PointCoin Binaries
 
 The final step is to get all of the command line tools that let you interact with PointCoin
-We have written up an overview of what the three binaries do (here)[]. Read the overview now!
+We have written up an overview of what the three binaries do [here](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries). Just read the overview for now.
 
 Once you understand what you are installing, use the go get subcommand to install the tools. 
 Do it in two commands. The first one installs and builds `pointctl` and `pointcoind`.
@@ -158,4 +158,4 @@ Note: You should also put these tools on your local machine if you are more comf
 writing code locally for part 2.
 
 ### Step 6/5 Interact with pointcoin
-We have written an overview of what the binaries do [here](Using-PointCoin-Binaries.md).
+We have written an overview of what the binaries do [here](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries).
