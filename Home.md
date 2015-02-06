@@ -14,9 +14,12 @@ We currently have two guides written to get students up to speed:
 Classes using PointCoin:  
 + [cs4501:CryptocurrencyCafe](http://bitcoin-class.org/), by [Dave Evans](http://www.cs.virginia.edu/~evans/), at the University of Virginia.
 
+Package Documentation:
++ GoDocs for all of the packages used by PointCoin are maintained by godoc.org. Each package has a link to its documentation in its readme. [Here](http://godoc.org/github.com/PointCoin/pointcoind) is pointcoind's.
+
 ---
 #### FAQ:
-**Why the name PointCoin?**  
+**Why did you name it PointCoin?**  
 For every block the student mines they earn a single point on their assignment.  
 100 blocks = 100 percent!
 
