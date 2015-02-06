@@ -66,7 +66,7 @@ Finally, launch the instance
 
 ![](http://imgur.com/2DCjsbK.png =400px)
 
-If everything went smoothly you should end up back in the console, with a machine starting up.
+If everything went smoothly a confirmation dialogue will appear. You should be able to find your way back to the console and see a machine starting up.
 
 
 ![](http://imgur.com/laY7Bch.png)
