@@ -156,5 +156,5 @@ pointcoind version 0.1.0-student-edition!
 Note: You should also put these tools on your local machine if you are more comfortable
 writing code locally for part 2.
 
-### Step 6/5 Interact with pointcoin
+### Step 6/5 Interact with PointCoin
 We have written an overview of what the binaries do [here](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries).
