@@ -12,7 +12,7 @@ on your local machine.
 In summary, these instructions will take you through setting up an AWS account, launching 
 a virtual private server, installing the dependencies for PointCoin and getting 
 you connected to the PointCoin network. Part 2 of the homework assumes that you have 
-done this setup and will use this setup to mine PointCoins. 
+done this setup and you will depend on this setup while mining PointCoins. 
 
 ### Note
 
@@ -28,7 +28,7 @@ machine on your laptop to mine.
 So make sure you have completed this guide before trying to write mining software. 
 
 Also, these are instructions to configure a cloud server. There are quite a few variables here.
-You may have problems be patient and try to understand what is going on.
+You may have problems, be patient and try to understand what is going on.
 
 ### Step 0/5 Verify that you can SSH
 
@@ -41,7 +41,7 @@ Create an account on aws.amazon.com using your school email. If you already have
 your free tier hasn't expired use that. If it has expired, come talk to us.
 
 Amazon will ask you to provide billing information during account setup. 
-If you abide by the free tier usage guildelines
+If you abide by the free tier usage guidelines
 you should incur __no charges__ on this card. If you, mistakenly launch 20 machines instead of one or 
 launch a Double XL instance Amazon will happily charge you for your mistake. So be wary!
 
