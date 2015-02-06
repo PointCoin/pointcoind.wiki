@@ -98,6 +98,22 @@ This configures the GOPATH env var.
 
 Additionally add `export PATH=$PATH:$GOPATH/bin` to your `~/.bashrc` file. This lets you use the binaries built by go get like you use any other system tool.
 
+Load these new environment variables into your shell with this command.
+
+```
+> source ~/.bashrc
+```
+
+Finally, check that the variables are set in your shell.
+
+```
+> echo $GOPATH
+/home/ubuntu/go
+> which go
+/usr/local/go/bin/go
+```
+
+
 ##### Checking Yourself
 
 If you did everything right the output of the command `go version` should look like this. Notice the version number (1.4).
