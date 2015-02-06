@@ -2,20 +2,15 @@
 
 For Project 2 you will need to use a free-tier micro instance on [Amazon's cloud](http://aws.amazon.com/). The goal is for everybody to have a server connected to our new cryptocurrency network. This way when you go to write your mining software, everyone will have the same computing power, and your mining success will depend on the performance of your implementation.
 
-To do this, you'll need to register for an AWS account (unless you already have one), and set up an EC2 instance with the software you need to run pointcoin.  These instructions will take you through setting up an AWS account, launching  a virtual private server, installing the dependencies for PointCoin and getting your node connected to the PointCoin network.  Once you've done this, you'll be ready to start building your miner for Project 2, and you'll be on your way to becoming a PointCoint tycoon!
+To do this, you'll need to register for an AWS account (unless you already have one), and set up an EC2 instance with the software you need to run pointcoin.  These instructions will take you through setting up an AWS account, launching  a virtual private server, installing the dependencies for PointCoin and getting your node connected to the PointCoin network.  Once you've done this, you'll be ready to start building your miner for Project 2, and you'll be on your way to becoming a pointilist maximus!
 
 ### Note
 
 The goal of this guide is to get you set up with a virtual private server in Amazon's cloud
-that runs all of the tools you need to interact with the PointCoin network. For someone who
-has set up an EC2 instance on Amazon, steps 0 through 3 will be redundant.
-
+that runs all of the tools you need to interact with the PointCoin network. If you already have an AWS account and EC2 instance, you can skip steps 0--3.
 
 ### Fair Warning
-Be aware that this machine is going to 
-be mining for the second part of project 2 and you will not be able to use a virtual
-machine on your laptop to mine. 
-So make sure you have completed this guide before trying to write mining software. 
+Be aware that this machine is going to be mining for the second part of project 2 and you will not be able to use a virtual machine on your laptop to mine on the PointCoin network. So make sure you have completed this guide before trying to write mining software. 
 
 Also, these are instructions to configure a cloud server. There are quite a few variables here.
 You may have problems, be patient and try to understand what is going on.
@@ -23,21 +18,13 @@ You may have problems, be patient and try to understand what is going on.
 ### Step 0/5 Verify that you can SSH
 
 Make sure that you have access to a unix terminal or a terminal emulator. If you have
-an ubuntu VM on a windows machine use the terminal there to run commands mentioned in this guide.
+an ubuntu VM on a windows machine use the terminal there to run commands mentioned in this guide.  On Mac OS X, you can use the `terminal` application.
 
-### Step 1/5 Register an AWS account
+### Step 1/5 Register for an AWS account
 
-Create an account on aws.amazon.com using your school email. If you already have one and 
-your free tier hasn't expired use that. If it has expired, come talk to us.
+Create an account on [aws.amazon.com](aws.amazon.com). If you already have one and your free tier hasn't expired use that. If it has expired or you do not have a credit card to use to set this up, let Dave know and we can provide an alternative.
 
-Amazon will ask you to provide billing information during account setup. 
-If you abide by the free tier usage guidelines
-you should incur __no charges__ on this card. If you, mistakenly launch 20 machines instead of one or 
-launch a Double XL instance Amazon will happily charge you for your mistake. So be wary!
-
-However, Amazon charges for server usage by the hour, so if you accidentally launch five instances, 
-and immediately turn them off, you will only incur a bill of a few cents. Just don't leave anything on and forget about it!
-
+Amazon will ask you to provide billing information during account setup. You will need a valid credit card for this, but if you abide by the free tier usage guidelines you should incur __no charges__ on this card. If you, mistakenly launch 20 machines instead of one or launch a Double XL instance Amazon will happily charge you for your mistake. So be wary!  (Don't be too scared though - Amazon charges for server usage by the hour, so even if you accidentally launch five instances, as long as you notice this and immediately turn them off, you will only incur a bill of a few cents. Just don't recklessly start many instances and leave them running.)
 
 ### Step 2/5 Configure and Launch an Instance
 
