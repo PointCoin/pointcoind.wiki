@@ -1,17 +1,8 @@
 # Overview
-For project 2 you are going to need to set up a free-tier micro instance using Amazon's 
-[cloud](http://aws.amazon.com/). The goal is for everybody to have a server connected 
-to the classes very own digital cash network. This way when you go to write your mining software in part 2
-nobody has a computing speed advantage over anybody else. This gives everybody a fair
-shot at mining blocks using software that they have written. 
 
-To do this, we have to go through some more setup. Some of it you have done before,
-but it will be different the second time if you set up go on something other than Ubuntu.
+For Project 2 you will need to use a free-tier micro instance on [Amazon's cloud](http://aws.amazon.com/). The goal is for everybody to have a server connected to our new cryptocurrency network. This way when you go to write your mining software, everyone will have the same computing power, and your mining success will depend on the performance of your implementation.
 
-In summary, these instructions will take you through setting up an AWS account, launching 
-a virtual private server, installing the dependencies for PointCoin and getting 
-you connected to the PointCoin network. Part 2 of the homework assumes that you have 
-setup a machine capable of mining PointCoins. 
+To do this, you'll need to register for an AWS account (unless you already have one), and set up an EC2 instance with the software you need to run pointcoin.  These instructions will take you through setting up an AWS account, launching  a virtual private server, installing the dependencies for PointCoin and getting your node connected to the PointCoin network.  Once you've done this, you'll be ready to start building your miner for Project 2, and you'll be on your way to becoming a PointCoint tycoon!
 
 ### Note
 
