@@ -40,12 +40,18 @@ addpeer=54.152.35.87
 ```
 
 ### Step 2: Start up pointcoind for the first time
-Run this command from anywhere to start pointcoind:
+Run this command anywhere to start pointcoind:
 ```
 pointcoind -d debug -C /path/to/pointcoind.conf
 ```
 
-If all is well, and this was your initial start up of pointcoind stdout will be logging each block downloaded from 
+pointcoind should be working tirelessly to sync the local chain with the network chain and stdout will be inundated
+with logging information.  The initial sync takes a few minutes, so kick back and listen to a few tunes.  Stdout will 
+calm down after all blocks have been downloaded (you can look at the logged block timestamp)
+
+
+If all is well, and this was your initial start up of pointcoind, stdout will be logging each block downloaded from 
+the connected peers.  
 
 
 
