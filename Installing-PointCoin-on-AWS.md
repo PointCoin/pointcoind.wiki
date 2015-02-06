@@ -1,23 +1,4 @@
-## Purpose
-
-The goal of this guide is to get you set up with a virtual private server in Amazon's cloud
-that runs all of the tools you need to interact with the PointCoin network.
-
-
-### Fair Warning
-
-For this assignment, everyone should setup their own machine, be it a virtual private server 
-hosted on Amazon's cloud or their own laptop. Be aware that this machine is going to 
-be mining for the second part of the assignment and you will not be able to use a virtual
-machine to mine. 
-
-### Disclaimer
-
-These are instructions to configure a cloud server. There are quite a few variables here.
-You may have problems, be patient and try to understand what is going on.
-
-
-# More Setup!
+# Overview
 For project 2 you are going to need to set up a free-tier micro instance using Amazon's 
 [cloud](http://aws.amazon.com/). The goal is for everybody to have a server connected 
 to the classes own network. This way when you go to write your mining software in part 2
@@ -30,8 +11,24 @@ on your local machine.
 
 In summary, these instructions will take you through setting up an AWS account, launching 
 a virtual private server, installing the dependencies for PointCoin and getting 
-you connected to the PointCoin network. Part 2 of this homework assumes that you have 
-done this setup and will use this setup to mine PointCoins. 
+you connected to the PointCoin network. Part 2 of the homework assumes that you have 
+done this setup and you will depend on this setup while mining PointCoins. 
+
+### Note
+
+The goal of this guide is to get you set up with a virtual private server in Amazon's cloud
+that runs all of the tools you need to interact with the PointCoin network. For someone who
+has set up an EC2 instance on Amazon, steps 0 through 3 will be redundant.
+
+
+### Fair Warning
+Be aware that this machine is going to 
+be mining for the second part of project 2 and you will not be able to use a virtual
+machine on your laptop to mine. 
+So make sure you have completed this guide before trying to write mining software. 
+
+Also, these are instructions to configure a cloud server. There are quite a few variables here.
+You may have problems, be patient and try to understand what is going on.
 
 ### Step 0/5 Verify that you can SSH
 
@@ -44,11 +41,11 @@ Create an account on aws.amazon.com using your school email. If you already have
 your free tier hasn't expired use that. If it has expired, come talk to us.
 
 Amazon will ask you to provide billing information during account setup. 
-If you abide by the free tier usage guildlines
+If you abide by the free tier usage guidelines
 you should incur __no charges__ on this card. If you, mistakenly launch 20 machines instead of one or 
-launch double XL instances Amazon will happily charge you for your mistake. So be wary!
+launch a Double XL instance Amazon will happily charge you for your mistake. So be wary!
 
-However, Amazon charges for server usage by the hour, so if you accidententally launch one to many instances, 
+However, Amazon charges for server usage by the hour, so if you accidentally launch one to many instances, 
 and turn it off, you will only incur a bill of a few cents. Just don't leave anything on and forget about it!
 
 
@@ -62,29 +59,42 @@ Once you are in EC2's web portal you should poke around for a bit. This is a ser
 anybody (like you!) manage, create and destroy entire web services. It is extremely powerful
 and feature rich. UVA even has a class devoted to teaching you what all the buttons do! 
 
-Fortunately we are instrested in only one button, the Launch Instance button. 
+Fortunately we are interested in only one button, the Launch Instance button. 
 Find that button and click it. These images below are just to prompt you down the right path.
 Make sure you read what the launch wizard is asking you. All of it is important.
 
-Select the official ubuntu AMI. Click Next
-![](http://imgur.com/bI0mKk6.png =400x)
+Select the official ubuntu AMI. Select it.
 
-Verify that micro-instance is selected. Click Next
+![](http://imgur.com/bI0mKk6.png)
+
+Verify that micro-instance is selected. Click Next.
+
+
 ![](http://imgur.com/nTcwMLr.png)
 
-Name your machine after your pet. Click Next
+Name your machine after your pet. Click Next.
+
+
 ![](http://imgur.com/nluvXZm.png)
 
-If you want your machine to reachable by your classmates add a custom TCP Rule. Otherwise click review and launch.
+If you want your machine to reachable by your classmates add a custom TCP Rule. Otherwise click Review and Launch.
+
+
 ![](http://imgur.com/OOyRNIt.png)
 
 Check yourself your settings, then hit launch!
+
+
 ![](http://imgur.com/ejgM0ZV.png)
 
 Download the keypair. This is the key you will need to use to get into the machine.
+
+
 ![](http://imgur.com/2DCjsbK.png =400px)
 
 If everything went smoothly you should end up back at the console that looks something like this:
+
+
 ![](http://imgur.com/laY7Bch.png)
 
 
