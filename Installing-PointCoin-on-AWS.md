@@ -63,9 +63,30 @@ anybody (like you!) manage, create and destroy entire web services. It is extrem
 and feature rich. UVA even has a class devoted to teaching you what all the buttons do! 
 
 Fortunately we are instrested in only one button, the Launch Instance button. 
-Find that button and click it.
+Find that button and click it. These images below are just to prompt you down the right path.
+Make sure you read what the launch wizard is asking you. All of it is important.
 
-BEGIN GUIDED PICTURE TOUR
+Select the official ubuntu AMI. Click Next
+![](http://imgur.com/bI0mKk6.png =400x)
+
+Verify that micro-instance is selected. Click Next
+![](http://imgur.com/nTcwMLr.png)
+
+Name your machine after your pet. Click Next
+![](http://imgur.com/nluvXZm.png)
+
+If you want your machine to reachable by your classmates add a custom TCP Rule. Otherwise click review and launch.
+![](http://imgur.com/OOyRNIt.png)
+
+Check yourself your settings, then hit launch!
+![](http://imgur.com/ejgM0ZV.png)
+
+Download the keypair. This is the key you will need to use to get into the machine.
+![](http://imgur.com/2DCjsbK.png =400px)
+
+If everything went smoothly you should end up back at the console that looks something like this:
+![](http://imgur.com/laY7Bch.png)
+
 
 Now that you your own private server its time to connect to it for the first time!
 
