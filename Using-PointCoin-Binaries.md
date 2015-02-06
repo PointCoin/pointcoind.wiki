@@ -26,7 +26,7 @@ For now there are three binaries you need to be familiar with:
 7. We will interact around the `pointctl` functions
 
 ## pointcoind
-### Step 1: Create a PointCoin Configuration File
+### Step 1: Create a `pointcoin` configuration file
 Create a file in your home directory titled `pointcoind.conf`.  Within we will define the RPC username, the RPC 
 password, and some initial peers for pointcoind to connect to.  To see more configuration parameters, view the 
 this [sample](https://github.com/PointCoin/pointcoind/blob/master/sample-btcd.conf) .conf.
@@ -61,10 +61,10 @@ nohup pointcoind -d debug -C /path/to/pointcoind.conf &
 Note: all outputs of pointcoind are now logged with //todo
 
 ## wallet
-### Step 4: Create a Wallet Configuration File
+### Step 4: Create a wallet configuration file
 //todo
 
-### Step 5: Run Wallet as a Daemon
+### Step 5: Daemonize wallet
 //todo
 
 ## pointctl
