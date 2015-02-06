@@ -4,7 +4,7 @@ Refer to [this](Installing-PointCoin-on-AWS) wiki page for installation guidance
 ##Introduction
 
 The [developers](https://conformal.com/) of btcsuite separated their full node implemenation into 
-packages based upon their function for efficiency, safety, and intuitive development.  You 
+function independent packages for efficiency, safety, and intuitive development.  You 
 can read more about that decision [here](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon/).
 For now there are three binaries you need to be familiar with:
 
@@ -56,7 +56,7 @@ cease.  To keep pointcoind running we will use [nohup](http://linux.die.net/man/
 Shutdown pointcoind by pressing `control` + `c` (often abbreciated as: `C^c`).  Relaunch pointcoind using the command:
 ```
 nohup pointcoind -d debug -C /path/to/pointcoind.conf &
-^^^verify this command
+//todo verify, add > output.file
 ```
 Note: all outputs of pointcoind are now logged with //todo
 
