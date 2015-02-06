@@ -28,17 +28,13 @@ Amazon will ask you to provide billing information during account setup. You wil
 
 ### Step 2/5 Configure and Launch an Instance
 
-Once you've got your account, make your way to the Management Console. Amazon's cloud offers
-quite a few different services, but we are only interested in using EC2 (Elastic Cloud Compute)
-to launch virtual private servers (Amazon calls them instances).
+Once you've got your account, find the Management Console. Amazon's cloud offers quite a few different services, but we are only interested in using EC2 (Elastic Cloud Compute) to launch virtual private servers (Amazon calls them instances).
 
 Once you are in EC2's web portal you should poke around for a bit. This is a service that lets
 anybody (like you!) manage, create, and destroy entire web services. It is extremely powerful
-and feature rich. UVA even has a class devoted to teaching you what all the buttons do! 
+and feature rich. You can learn a lot more about this and other cloud services by taking the Cloud Computing course, but you won't need to use any of the complex features for this class. 
 
-Fortunately we are interested in only one button, the Launch Instance button. 
-Find that button and click it. These images below are just to prompt you down the right path.
-Make sure you read what the launch wizard is saying. All of it is important.
+Find the `Launch Instance` button and click it. The images below will guide you through the launching process.  Make sure you read what the launch wizard is saying. All of it is important.
 
 Select the official ubuntu AMI.
 
@@ -46,26 +42,21 @@ Select the official ubuntu AMI.
 
 Verify that micro-instance is selected. Click Next.
 
-
 ![](http://imgur.com/nTcwMLr.png)
 
-Name your machine after your favorite pet. Click Next.
-
+Name your machine after your favorite pet or cookie. Click Next.
 
 ![](http://imgur.com/nluvXZm.png)
 
 If you want your machine to reachable by your classmates add a custom TCP Rule. Otherwise click Review and Launch.
 
-
 ![](http://imgur.com/OOyRNIt.png)
 
 Check your settings, then hit launch!
 
-
 ![](http://imgur.com/ejgM0ZV.png)
 
 Download the keypair. This is the key you will use to ssh into the machine.
-
 
 ![](http://imgur.com/2DCjsbK.png =400px)
 
@@ -74,12 +65,12 @@ If everything went smoothly you should end up back in the console, with a machin
 
 ![](http://imgur.com/laY7Bch.png)
 
-
 Now that you your own private server its time to connect to it via ssh for the first time!
 
 ### Step 3/5 Connect to Your Instance
 
-If you have never used SSH before come to office hours!
+SSH is a protocol for authenticating to a server using asymmetric cryptography.
+
 Using your ssh client, use a command like this one to connect to your machine:
 
 ```
@@ -87,7 +78,6 @@ Using your ssh client, use a command like this one to connect to your machine:
 ```
 
 Verify that your server is what you think it is, by running `uname -a`
-
 
 ### Step 4/5 Install Go
 
