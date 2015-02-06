@@ -1,9 +1,9 @@
-This overview assumes pointcoind and wallet have been installed.
+This overview assumes `PointCoin/pointcoind/` and `PointCoin/wallet` have been installed.
 Refer to [this](Installing-PointCoin-on-AWS) wiki page for installation guidance.
 
 ##Introduction
 
-The [developers](https://conformal.com/) of btcsuite seperated their full node implemenation into 
+The [developers](https://conformal.com/) of btcsuite separated their full node implemenation into 
 packages based upon their function for efficiency, safety, and intuitive development.  You 
 can read more about that decision [here](https://blog.conformal.com/btcd-not-your-moms-bitcoin-daemon/).
 For now there are three binaries you need to be familiar with:
@@ -40,13 +40,13 @@ addpeer=54.152.35.87
 ```
 
 ### Step 2: Start up pointcoind for the first time
-```
-pointcoind --debuglevel=debug --configfile=/path/to/pointcoind.conf
-```
-or shorthand:
+Run this command from anywhere to start pointcoind:
 ```
 pointcoind -d debug -C /path/to/pointcoind.conf
 ```
+
+If all is well, and this was your initial start up of pointcoind stdout will be logging each block downloaded from 
+
 
 
 |command                                      |description
