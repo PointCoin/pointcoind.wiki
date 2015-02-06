@@ -14,7 +14,7 @@ We currently have two guides written to get students up to speed:
 Classes using PointCoin:  
 + [cs4501:CryptocurrencyCafe](http://bitcoin-class.org/), by [Dave Evans](http://www.cs.virginia.edu/~evans/), at the University of Virginia.
 
-
+---
 #### FAQ:
 **Why the name PointCoin?**  
 For every block the student mines they earn a single point on their assignment.  
