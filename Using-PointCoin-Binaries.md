@@ -23,7 +23,7 @@ For now there are three binaries you need to be familiar with:
 4. We will configure `wallet`
 5. We will daemonize `wallet`
 6. We will configure `pointctl`
-7. We will play around the `pointctl` functions
+7. We will interact around the `pointctl` functions
 
 ## pointcoind
 ### Step 1: Create a PointCoin Configuration File
@@ -53,11 +53,26 @@ so kick back and listen to a few tunes.  Stdout will calm down after all blocks 
 Pointcoind does not daemonize, thus when you exit your server's shell the pointcoind process will 
 cease.  To keep pointcoind running we will use [nohup](http://linux.die.net/man/1/nohup).
 
-Shutdown pointcoind by pressing `control` + `c` (abbreciated as: `C^c`).  Relaunch pointcoind using the command:
+Shutdown pointcoind by pressing `control` + `c` (often abbreciated as: `C^c`).  Relaunch pointcoind using the command:
 ```
 nohup pointcoind -d debug -C /path/to/pointcoind.conf &
+^^^verify this command
 ```
+Note: all outputs of pointcoind are now logged with //todo
 
+## wallet
+### Step 4: Create a Wallet Configuration File
+//todo
+
+### Step 5: Run Wallet as a Daemon
+//todo
+
+## pointctl
+### Step 6: Configure pointctl
+//todo
+
+### Step 7: Interact with pointctl
+//todo
 
 |command                                      |description
 |:--------------------------------------------|:----------
