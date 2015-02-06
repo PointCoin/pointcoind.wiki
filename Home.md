@@ -12,7 +12,7 @@ We currently have two guides written to get students up to speed:
 + [Using PointCoin binaries](Using-PointCoin-Binaries)
 
 Classes using PointCoin:  
-[cs4501:CryptocurrencyCafe](http://bitcoin-class.org/), by [Dave Evans](http://www.cs.virginia.edu/~evans/), at the University of Virginia.
++ [cs4501:CryptocurrencyCafe](http://bitcoin-class.org/), by [Dave Evans](http://www.cs.virginia.edu/~evans/), at the University of Virginia.
 
 
 #### FAQ:
