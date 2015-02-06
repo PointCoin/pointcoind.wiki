@@ -63,21 +63,21 @@ Fortunately we are interested in only one button, the Launch Instance button.
 Find that button and click it. These images below are just to prompt you down the right path.
 Make sure you read what the launch wizard is asking you. All of it is important.
 
-Select the official ubuntu AMI. Click Next
+Select the official ubuntu AMI. Select it.
 
 ![](http://imgur.com/bI0mKk6.png)
 
-Verify that micro-instance is selected. Click Next
+Verify that micro-instance is selected. Click Next.
 
 
 ![](http://imgur.com/nTcwMLr.png)
 
-Name your machine after your pet. Click Next
+Name your machine after your pet. Click Next.
 
 
 ![](http://imgur.com/nluvXZm.png)
 
-If you want your machine to reachable by your classmates add a custom TCP Rule. Otherwise click review and launch.
+If you want your machine to reachable by your classmates add a custom TCP Rule. Otherwise click Review and Launch.
 
 
 ![](http://imgur.com/OOyRNIt.png)
