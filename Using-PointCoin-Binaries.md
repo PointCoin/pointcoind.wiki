@@ -1,5 +1,5 @@
-This overview assumes you have successfully completed steps outlined in 
-Project 2, Part 1, [initial setup](project2-part1.md).
+This overview assumes pointcoind and wallet have been installed.
+Refer to [this](https://github.com/PointCoin/pointcoind/wiki/Installing-PointCoin-on-AWS) wiki page for installation guidance.
 
 ##Overview
 
@@ -23,7 +23,6 @@ For now there are three binaries you need to be familiar with:
 4. We will daemonize `wallet`
 5. We will configure `pointctl`, then play around with its' functions
 
-
 ## pointcoind
 ### Pointcoin Configuration File
 Create a file in your home directory titled `pointcoind.conf`.  Within we will define the RPC username, the RPC 
@@ -40,7 +39,11 @@ addpeer=54.152.35.87
 
 ### Run the pointcoin daemon
 ```
-pointcoind --debuglevel=debug --configfile=[/path/to/pointcoind.conf]
+pointcoind --debuglevel=debug --configfile=/path/to/pointcoind.conf
+
+or shorthand:
+
+pointcoind -d debug -C /path/to/pointcoind.conf
 ```
 
 
@@ -52,8 +55,8 @@ pointcoind --debuglevel=debug --configfile=[/path/to/pointcoind.conf]
 |`pointctl decoderawtransaction [tx raw hex]` |Decodes raw hex of tx into readable format
 |`pointctl getblockcount`                     |Height of the pointcoin block chain
 |`pointctl getbestblockhash`                  |Hash of the highest block in chain
-|`pointctl getrawmempool`                     |All unconfirmed transactions (likely to be empty)
-|`pointctl getconnectioncount`                |Number of peers your node is connected to
+|`pointctl getrawmempool`                     |All unconfirmed transactions
+|`pointctl getconnectioncount`                |Number of peers local node is connected to
 |`pointctl getpeerinfo`                       |Information about fellow peers
 |`pointctl getnetworkhashps`                  |The network hash rate (sha256 hashes / second)
 |`pointctl getinfo`                           |Information about the local node
