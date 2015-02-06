@@ -21,7 +21,7 @@ For now there are three binaries you need to be familiar with:
 2. We will daemonize `pointcoind`
 3. We will configure `wallet`
 4. We will daemonize `wallet`
-5. We will configure `pointctl`, then play around with its' functions
+5. We will configure `pointctl`, then play around with its functions
 
 ## pointcoind
 ### Pointcoin Configuration File
@@ -40,9 +40,9 @@ addpeer=54.152.35.87
 ### Run the pointcoin daemon
 ```
 pointcoind --debuglevel=debug --configfile=/path/to/pointcoind.conf
-
+```
 or shorthand:
-
+```
 pointcoind -d debug -C /path/to/pointcoind.conf
 ```
 
