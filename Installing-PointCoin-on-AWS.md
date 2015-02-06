@@ -45,8 +45,8 @@ If you abide by the free tier usage guidelines
 you should incur __no charges__ on this card. If you, mistakenly launch 20 machines instead of one or 
 launch a Double XL instance Amazon will happily charge you for your mistake. So be wary!
 
-However, Amazon charges for server usage by the hour, so if you accidentally launch one to many instances, 
-and turn it off, you will only incur a bill of a few cents. Just don't leave anything on and forget about it!
+However, Amazon charges for server usage by the hour, so if you accidentally launch five instances, 
+and immediately turn them off, you will only incur a bill of a few cents. Just don't leave anything on and forget about it!
 
 
 ### Step 2/5 Configure and Launch an Instance
@@ -56,14 +56,14 @@ quite a few different services, but we are only interested in using EC2 (Elastic
 to launch virtual private servers (Amazon calls them instances).
 
 Once you are in EC2's web portal you should poke around for a bit. This is a service that lets
-anybody (like you!) manage, create and destroy entire web services. It is extremely powerful
+anybody (like you!) manage, create, and destroy entire web services. It is extremely powerful
 and feature rich. UVA even has a class devoted to teaching you what all the buttons do! 
 
 Fortunately we are interested in only one button, the Launch Instance button. 
 Find that button and click it. These images below are just to prompt you down the right path.
-Make sure you read what the launch wizard is asking you. All of it is important.
+Make sure you read what the launch wizard is saying. All of it is important.
 
-Select the official ubuntu AMI. Select it.
+Select the official ubuntu AMI.
 
 ![](http://imgur.com/bI0mKk6.png)
 
@@ -72,7 +72,7 @@ Verify that micro-instance is selected. Click Next.
 
 ![](http://imgur.com/nTcwMLr.png)
 
-Name your machine after your pet. Click Next.
+Name your machine after your favorite pet. Click Next.
 
 
 ![](http://imgur.com/nluvXZm.png)
@@ -82,23 +82,23 @@ If you want your machine to reachable by your classmates add a custom TCP Rule. 
 
 ![](http://imgur.com/OOyRNIt.png)
 
-Check yourself your settings, then hit launch!
+Check your settings, then hit launch!
 
 
 ![](http://imgur.com/ejgM0ZV.png)
 
-Download the keypair. This is the key you will need to use to get into the machine.
+Download the keypair. This is the key you will use to ssh into the machine.
 
 
 ![](http://imgur.com/2DCjsbK.png =400px)
 
-If everything went smoothly you should end up back at the console that looks something like this:
+If everything went smoothly you should end up back in the console, with a machine starting up.
 
 
 ![](http://imgur.com/laY7Bch.png)
 
 
-Now that you your own private server its time to connect to it for the first time!
+Now that you your own private server its time to connect to it via ssh for the first time!
 
 ### Step 3/5 Connect to Your Instance
 
@@ -111,19 +111,23 @@ Using your ssh client, use a command like this one to connect to your machine:
 
 Verify that your server is what you think it is, by running `uname -a`
 
+
 ### Step 4/5 Install Go
 
-Just like last time! Here are some gotchas people came to us with from last time:
+Just like last time, but on a cloud machine! Here are some gotchas people came to us last time we did this:
 
 ##### Don't use apt-get to install go
 It installs an old version which is incompatible with the libraries we are using.
 
-##### Set the $GOPATH Environment Variable
-Make sure you add the line `export GOPATH=/path/to/empty/dir` to your `~/.bashrc` file
+##### Set the Go Environment Variables
+Make sure you add the line `export GOPATH=/path/to/empty/dir` to your `~/.bashrc` file.
+This configures the GOPATH env var.
 
-If you did everything right the command `go version` should look like this. Notice the 
-version number (1.4).
+Additionally add `export PATH=$PATH:$GOPATH/bin` to your `~/.bashrc` file. This lets you use the binaries built by go get like you use any other system tool.
 
+##### Checking Yourself
+
+If you did everything right the output of the command `go version` should look like this. Notice the version number (1.4).
 ```bash
 ubuntu@ip-172-30-0-201:~$ go version
 go version go1.4.1 linux/amd64
@@ -132,7 +136,7 @@ go version go1.4.1 linux/amd64
 ### Step 5/5 Download, Build and Run PointCoin Binaries
 
 The final step is to get all of the command line tools that let you interact with PointCoin
-We have written up an overview of what the three binaries do here. Read the overview!
+We have written up an overview of what the three binaries do [here](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries). Just read the overview for now.
 
 Once you understand what you are installing, use the go get subcommand to install the tools. 
 Do it in two commands. The first one installs and builds `pointctl` and `pointcoind`.
@@ -143,7 +147,7 @@ The second installs the `wallet`
 > go get -u github.com/PointCoin/wallet/...
 ```
 
-Then verify that the install worked by trying to run pointcoin!
+Then verify that the install worked by trying to run pointcoind!
 
 ```
 ubuntu@ip-172-30-0-201:~$ pointcoind --version
@@ -154,4 +158,4 @@ Note: You should also put these tools on your local machine if you are more comf
 writing code locally for part 2.
 
 ### Step 6/5 Interact with pointcoin
-We have written an overview of what the binaries do [here](Using-PointCoin-Binaries.md).
+We have written an overview of what the binaries do [here](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries).

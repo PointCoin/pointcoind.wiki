@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ```
     ____        _       __  ______      _     
    / __ \____  (_)___  / /_/ ____/___  (_)___ 
@@ -5,6 +6,9 @@
  / ____/ /_/ / / / / / /_/ /___/ /_/ / / / / /
 /_/    \____/_/_/ /_/\__/\____/\____/_/_/ /_/ 
 ```
+=======
+PointCoin is a tool to get university level students interacting and mining with a blockchain based digital currency.
+>>>>>>> 8f311a6ae22783f4ca064a712aa72abf61495919
 
 PointCoin is a tool to get university level students interacting and mining with a blockchain based digital currency.
 
