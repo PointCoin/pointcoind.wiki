@@ -154,4 +154,4 @@ Note: You should also put these tools on your local machine if you are more comf
 writing code locally for part 2.
 
 ### Step 6/5 Interact with pointcoin
-We have written an overview of what the binaries do [here](overview.md).
+We have written an overview of what the binaries do [here](Using-PointCoin-Binaries.md).

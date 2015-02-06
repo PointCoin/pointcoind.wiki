@@ -1,5 +1,5 @@
 This overview assumes pointcoind and wallet have been installed.
-Refer to [this](https://github.com/PointCoin/pointcoind/wiki/Installing-PointCoin-on-AWS) wiki page for installation guidance.
+Refer to [this](Installing-PointCoin-on-AWS) wiki page for installation guidance.
 
 ##Overview
 
