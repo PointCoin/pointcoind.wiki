@@ -127,7 +127,7 @@ Additionally add `export PATH=$PATH:$GOPATH/bin` to your `~/.bashrc` file. This 
 
 ##### Checking Yourself
 
-If you did everything right the command `go version` should look like this. Notice the version number (1.4).
+If you did everything right the output of the command `go version` should look like this. Notice the version number (1.4).
 ```bash
 ubuntu@ip-172-30-0-201:~$ go version
 go version go1.4.1 linux/amd64
