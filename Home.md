@@ -6,7 +6,7 @@
 /_/    \____/_/_/ /_/\__/\____/\____/_/_/ /_/ 
 ```
 
-PointCoin is a tool to get university level students familiar with practically interacting and mining a blockchain based digital currency.
+PointCoin is a tool to get university level students interacting and mining with a blockchain based digital currency.
 
 ###### Guides
 We currently have two guides written to get students up to speed:
