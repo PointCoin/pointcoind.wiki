@@ -1,7 +1,7 @@
 This overview assumes pointcoind and wallet have been installed.
 Refer to [this](Installing-PointCoin-on-AWS) wiki page for installation guidance.
 
-##Overview
+##Introduction
 
 The [developers](https://conformal.com/) of btcsuite seperated their full node implemenation into 
 packages based upon their function for efficiency, safety, and intuitive development.  You 
@@ -16,7 +16,7 @@ For now there are three binaries you need to be familiar with:
 `wallet` contains the functions to interface with your pointcoin private keys.  
 `pointctl` is the command line interface to interact with the RPC functions within pointcoind and wallet.
 
-###Overview of this Overview
+###Quick Overview
 1. We will configure `pointcoind`
 2. We will download the pointcoin block chain
 3. We will daemonize `pointcoind`
@@ -26,7 +26,7 @@ For now there are three binaries you need to be familiar with:
 7. We will play around the `pointctl` functions
 
 ## pointcoind
-### Step 1: Create PointCoin Configuration File
+### Step 1: Create a PointCoin Configuration File
 Create a file in your home directory titled `pointcoind.conf`.  Within we will define the RPC username, the RPC 
 password, and some initial peers for pointcoind to connect to.  To see more configuration parameters, view the 
 this [sample](https://github.com/PointCoin/pointcoind/blob/master/sample-btcd.conf) .conf.
