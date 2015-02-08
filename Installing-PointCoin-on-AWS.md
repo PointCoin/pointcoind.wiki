@@ -7,7 +7,7 @@ To do this, you'll need to register for an AWS account (unless you already have 
 ### Note
 
 The goal of this guide is to get you set up with a virtual private server in Amazon's cloud
-that runs all of the tools you need to interact with the PointCoin network. If you already have an AWS account and EC2 instance, you can skip steps 0--3.
+that runs all of the tools you need to interact with the PointCoin network. If you already have an AWS account and an EC2 instance, you can skip steps 0--3.
 
 ### Fair Warning
 Be aware that this machine is going to be mining for the second part of project 2 and you will not be able to use a virtual machine on your laptop to mine on the PointCoin network. So make sure you have completed this guide before trying to write mining software. 
@@ -56,13 +56,17 @@ Check your settings, then hit launch!
 
 ![](http://imgur.com/ejgM0ZV.png)
 
-Download the keypair. This is the key you will use to ssh into the machine.
+Download the key pair. This is the key you will use to ssh into the machine.
 
 Note that Amazon generated your private key, and you are now storing it on your machine.  You'll use this key to connect to the server (which validates it using the corresponding public key). Unlike when you generate key pairs for bitcoin addresses, here it makes sense to trust Amazon to generate your private key.  After all, you are using it to authenticate yourself to a machine owned by Amazon, and trusting them with everything you do on this machine.  It would not be wise, though, to use your EC2 instance to generate a bitcoin key pair that you plan to send a lot of money to!
 
+
+Finally, launch the instance
+
+
 ![](http://imgur.com/2DCjsbK.png =400px)
 
-If everything went smoothly you should end up back in the console, with a machine starting up.
+If everything went smoothly a confirmation dialogue will appear. You should be able to find your way back to the console and see a machine starting up.
 
 
 ![](http://imgur.com/laY7Bch.png)
@@ -79,7 +83,12 @@ Using your ssh client, use a command like this one to connect to your machine:
 > ssh -i ~/path/to/your/key.pem ubuntu@aws.ip.addr
 ```
 
-Verify that your server is what you think it is, by running `uname -a`
+Verify that your server is an ubuntu machine by running `uname -a` It should return something like this:
+
+```bash
+ubuntu@ip-172-31-58-110:~$ uname -a
+Linux ip-172-31-58-110 3.13.0-44-generic #73-Ubuntu SMP Tue Dec 16 00:22:43 UTC 2014 x86_64 x86_64 x86_64 GNU/Linux
+```
 
 ### Step 4/5 Install Go
 
@@ -88,10 +97,24 @@ Install go on your server, following the [Go installation directions](https://go
 **Note:** Don't use `apt-get` to install go.  It installs an old version which is incompatible with the libraries we are using.
 
 ##### Set the Go Environment Variables
-Make sure you add the line `export GOPATH=/path/to/empty/dir` to your `~/.bashrc` file.
-This configures the GOPATH env var.
+Make sure you add the line `export GOPATH=/path/to/empty/dir` (e.g., `export GOPATH=/home/ubuntu/mygo`, and create the directory, `mkdir ~/mygo`) to your `~/.bashrc` file. This configures the GOPATH env var.
 
 Additionally add `export PATH=$PATH:$GOPATH/bin` to your `~/.bashrc` file. This lets you use the binaries built by go get like you use any other system tool.
+
+Load these new environment variables into your shell with this command.
+
+```
+> source ~/.bashrc
+```
+
+Finally, check that the variables are set in your shell.
+
+```
+> echo $GOPATH
+/home/ubuntu/mygo
+> which go
+/usr/local/go/bin/go
+```
 
 ##### Checking Yourself
 
@@ -99,6 +122,14 @@ If you did everything right the output of the command `go version` should look l
 ```bash
 ubuntu@ip-172-30-0-201:~$ go version
 go version go1.4.1 linux/amd64
+```
+
+#### Install Mercurial
+
+To install PointCoin, you need to first install Mercurial (a version control system):
+
+```bash
+sudo apt-get install mercurial
 ```
 
 ### Step 5/5 Download, Build and Run PointCoin Binaries
@@ -115,11 +146,11 @@ The second installs the `wallet`
 > go get -u github.com/PointCoin/wallet/...
 ```
 
-Then verify that the install worked by trying to run pointcoind!
+Verify that the install worked by trying to run pointcoind!
 
 ```
 ubuntu@ip-172-30-0-201:~$ pointcoind --version
-pointcoind version 0.1.0-student-edition!
+pointcoind version 0.1.0-student-edition
 ```
 
 Note: You should also put these tools on your local machine if you are more comfortable

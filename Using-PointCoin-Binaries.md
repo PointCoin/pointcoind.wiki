@@ -55,11 +55,14 @@ cease.  To keep pointcoind running we will use [nohup](http://linux.die.net/man/
 
 Shutdown pointcoind by pressing `control` + `c` (often abbreciated as: `C^c`).  Relaunch pointcoind using the command:
 ```
-nohup pointcoind -d debug -C /path/to/pointcoind.conf &
-//todo verify, add > output.file
+nohup pointcoind -d debug -C /path/to/pointcoind.conf > pointcoin.log &
 ```
-Note: all outputs of pointcoind are now logged with //todo
+Now, all outputs of pointcoind are now logged to the `pointcoin.log` file.  You can monitor that file in a terminal by doing,
+```
+tail -f pointcoin.log
+```
 
+ 
 ## wallet
 ### Step 4: Create a wallet configuration file
 //todo
@@ -69,10 +72,17 @@ Note: all outputs of pointcoind are now logged with //todo
 
 ## pointctl
 ### Step 6: Configure pointctl
-//todo
+
+To use `pointctl`, you need to set up a configuration file.  The default location is `/home/ubuntu/.pointctl/pointctl.conf` (you'll need to `mkdir ~/.pointctl` and then create this file).  It should contain the first two lines from your `pointcoind.conf` file (with the same username and password):
+
+````
+rpcuser=[add_your_username_here]
+rpcpass=[add_your_password_here]
+````
 
 ### Step 7: Interact with pointctl
-//todo
+
+Try running `pointctl` with different parameters to observe the pointcoin blockchain:
 
 |command                                      |description
 |:--------------------------------------------|:----------
