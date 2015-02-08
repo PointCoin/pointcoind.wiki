@@ -55,11 +55,14 @@ cease.  To keep pointcoind running we will use [nohup](http://linux.die.net/man/
 
 Shutdown pointcoind by pressing `control` + `c` (often abbreciated as: `C^c`).  Relaunch pointcoind using the command:
 ```
-nohup pointcoind -d debug -C /path/to/pointcoind.conf &
-//todo verify, add > output.file
+nohup pointcoind -d debug -C /path/to/pointcoind.conf > pointcoin.log &
 ```
-Note: all outputs of pointcoind are now logged with //todo
+Now, all outputs of pointcoind are now logged to the `pointcoin.log` file.  You can monitor that file in a terminal by doing,
+```
+tail -f pointcoin.log
+```
 
+ 
 ## wallet
 ### Step 4: Create a wallet configuration file
 //todo
