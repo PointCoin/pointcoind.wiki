@@ -33,8 +33,8 @@ this [sample](https://github.com/PointCoin/pointcoind/blob/master/sample-btcd.co
 
 Add these four lines to the pointcoind.conf file:
 ```
-rpcuser=[add_your_username_here]
-rpcpass=[add_your_password_here]
+rpcuser=*add_your_username_here*
+rpcpass=*add_your_password_here*
 addpeer=54.84.178.186
 addpeer=54.152.35.87
 ```
