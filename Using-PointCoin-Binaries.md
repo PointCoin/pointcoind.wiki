@@ -57,18 +57,37 @@ Shutdown pointcoind by pressing `control` + `c` (often abbreciated as: `C^c`).  
 ```
 nohup pointcoind -d debug -C /path/to/pointcoind.conf > pointcoin.log &
 ```
-Now, all outputs of pointcoind are now logged to the `pointcoin.log` file.  You can monitor that file in a terminal by doing,
+Now, all outputs of pointcoind are logged to the `pointcoin.log` file.  You can monitor that file in a terminal by doing,
 ```
 tail -f pointcoin.log
 ```
 
  
 ## wallet
+The wallet of pointcoin is contained within a seperate process.  We will create a config file then daemonize this 
+wallet process. To interact with the wallet, `pointctl` will be utilized (more on that in a bit).
+
+
 ### Step 4: Create a wallet configuration file
-//todo
+Create a file in your home directory titled `wallet.conf`.  Within define the RPC username 
+and RPC wallet you used to configure pointcoind.  The contents of `wallet.conf` should contain:
+
+```
+rpcuser=add_your_username_here
+rpcpass=add_your_password_here
+```
 
 ### Step 5: Daemonize wallet
-//todo
+Same idea as daemonizing `pointcoind`, we will utilize nohup again.  Run this command:
+```
+nohup wallet -C /path/to/wallet.conf > wallet.log &
+```
+All outputs of wallet are logged to the `wallet.log` file.  You can monitor that file in a terminal by executing,
+```
+tail -f pointcoin.log
+```
+
+
 
 ## pointctl
 ### Step 6: Configure pointctl
@@ -76,8 +95,8 @@ tail -f pointcoin.log
 To use `pointctl`, you need to set up a configuration file.  The default location is `/home/ubuntu/.pointctl/pointctl.conf` (you'll need to `mkdir ~/.pointctl` and then create this file).  It should contain the first two lines from your `pointcoind.conf` file (with the same username and password):
 
 ````
-rpcuser=[add_your_username_here]
-rpcpass=[add_your_password_here]
+rpcuser=add_your_username_here
+rpcpass=add_your_password_here
 ````
 
 ### Step 7: Interact with pointctl
