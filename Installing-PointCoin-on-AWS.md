@@ -125,6 +125,14 @@ ubuntu@ip-172-30-0-201:~$ go version
 go version go1.4.1 linux/amd64
 ```
 
+#### Install Mercurial
+
+To install PointCoin, you need to first install Mercurial (a version control system):
+
+```bash
+sudo apt-get install mercurial
+```
+
 ### Step 5/5 Download, Build and Run PointCoin Binaries
 
 The final step is to get all of the command line tools that let you interact with PointCoin
