@@ -72,10 +72,17 @@ tail -f pointcoin.log
 
 ## pointctl
 ### Step 6: Configure pointctl
-//todo
+
+To use `pointctl`, you need to set up a configuration file.  The default location is `/home/ubuntu/.pointctl/pointctl.conf` (you'll need to `mkdir ~/.pointctl` and then create this file).  It should contain the first two lines from your `pointcoind.conf` file (with the same username and password):
+
+````
+rpcuser=[add_your_username_here]
+rpcpass=[add_your_password_here]
+````
 
 ### Step 7: Interact with pointctl
-//todo
+
+Try running `pointctl` with different parameters to observe the pointcoin blockchain:
 
 |command                                      |description
 |:--------------------------------------------|:----------
