@@ -138,18 +138,26 @@ The final step is to get all of the command line tools that let you interact wit
 We have written up an overview of what the three binaries do [here](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries). Just read the overview for now.
 
 Once you understand what you are installing, use the go get subcommand to install the tools. 
-Do it in two commands. The first one installs and builds `pointctl` and `pointcoind`.
-The second installs the `wallet`
+Do it in two commands. The first one downloads `pointctl` and `pointcoind`.
+The second downloads a pointcoin wallet creatively named `wallet`.
 
 ```
-> go get -u github.com/PointCoin/pointcoind/...
-> go get -u github.com/PointCoin/wallet/...
+> go get -v github.com/PointCoin/pointcoind
+> go get -v github.com/PointCoin/wallet
 ```
 
-Verify that the install worked by trying to run pointcoind!
+Now try to build pointcoind, pointctl and wallet. Note that a-couple people have had trouble with this. If you run into errors building btcec, checkout the thread about it [here](http://bitcoin-class.org/starting-project-2.html). We might have solved the issue 0_o
 
 ```
-ubuntu@ip-172-30-0-201:~$ pointcoind --version
+> go build -v github.com/PointCoin/pointcoind
+> go build -v github.com/PointCoin/cmd/pointctl
+> go build -v github.com/PointCoin/wallet
+```
+
+Verify that the build worked by trying to run pointcoind!
+
+```
+> ./pointcoind --version
 pointcoind version 0.1.0-student-edition
 ```
 
