@@ -120,6 +120,6 @@ Try running `pointctl` with different parameters to observe the pointcoin blockc
 
 To generate a pointcoin address, execute the following two commands:
 ```bash
-> pointctl --wallet createencryptedwallet *password*
+> pointctl --wallet createencryptedwallet
 > pointctl --wallet getnewaddress
 ```
