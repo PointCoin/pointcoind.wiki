@@ -62,7 +62,18 @@ Now, all outputs of pointcoind are logged to the `pointcoin.log` file.  You can 
 tail -f pointcoin.log
 ```
 
+### Joining the Network
+
+In order to join the peer-to-peer network, you need to open a port on your EC2 node and turn off the ubuntu firewall.
+
+To turn off the firewall,
+```bash
+sudo ufw disable
+```
  
+To open the network port on your EC2 node, select the Security Group for your node and add a Custom TCP rule.  It should allow TCP traffic from any IP address on port `22228`.
+
+
 ## wallet
 The wallet of pointcoin is contained within a seperate process.  We will create a config file then daemonize this 
 wallet process. To interact with the wallet, `pointctl` will be utilized (more on that in a bit).
