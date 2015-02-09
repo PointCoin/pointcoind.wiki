@@ -73,18 +73,18 @@ Create a file in your home directory titled `wallet.conf`.  Within define the RP
 and RPC wallet you used to configure pointcoind.  The contents of `wallet.conf` should contain:
 
 ```
-rpcuser=add_your_username_here
-rpcpass=add_your_password_here
+username=your_username_here
+password=your_password_here
 ```
 
 ### Step 5: Daemonize wallet
-Same idea as daemonizing `pointcoind`, we will utilize nohup again.  Run this command:
+Same idea as daemonizing `pointcoind`; we will utilize nohup again.  Execute:
 ```
 nohup wallet -C /path/to/wallet.conf > wallet.log &
 ```
 All outputs of wallet are logged to the `wallet.log` file.  You can monitor that file in a terminal by executing,
 ```
-tail -f pointcoin.log
+tail -f wallet.log
 ```
 
 
@@ -95,8 +95,8 @@ tail -f pointcoin.log
 To use `pointctl`, you need to set up a configuration file.  The default location is `/home/ubuntu/.pointctl/pointctl.conf` (you'll need to `mkdir ~/.pointctl` and then create this file).  It should contain the first two lines from your `pointcoind.conf` file (with the same username and password):
 
 ````
-rpcuser=add_your_username_here
-rpcpass=add_your_password_here
+rpcuser=your_username_here
+rpcpass=your_password_here
 ````
 
 ### Step 7: Interact with pointctl
@@ -118,3 +118,8 @@ Try running `pointctl` with different parameters to observe the pointcoin blockc
 |`pointctl getinfo`                           |Information about the local node
 
 
+To generate a pointcoin address, execute the following two commands:
+```bash
+> pointctl --wallet createencryptedwallet *password*
+> pointctl --wallet getnewaddress
+```
