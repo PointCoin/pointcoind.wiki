@@ -150,7 +150,7 @@ Now try to build pointcoind, pointctl and wallet. Note that a-couple people have
 
 ```
 > go build -v github.com/PointCoin/pointcoind
-> go build -v github.com/PointCoin/cmd/pointctl
+> go build -v github.com/PointCoin/pointcoind/cmd/pointctl
 > go build -v github.com/PointCoin/wallet
 ```
 
