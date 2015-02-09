@@ -99,7 +99,7 @@ Install go on your server, following the [Go installation directions](https://go
 ##### Set the Go Environment Variables
 Make sure you add the line `export GOPATH=/path/to/empty/dir` (e.g., `export GOPATH=/home/ubuntu/mygo`, and create the directory, `mkdir ~/mygo`) to your `~/.bashrc` file. This configures the GOPATH env var.
 
-Additionally add `export PATH=$PATH:$GOPATH/bin` to your `~/.bashrc` file. This lets you use the binaries built by go get like you use any other system tool.
+Additionally add `export PATH=$PATH:$GOPATH/bin:/usr/local/go/bin` to your `~/.bashrc` file. This lets you use the binaries built by go get like you use any other system tool.
 
 Load these new environment variables into your shell with this command.
 
