@@ -146,7 +146,7 @@ The second downloads a pointcoin wallet creatively named `wallet`.
 > go get -v github.com/PointCoin/wallet
 ```
 
-Now try to build pointcoind, pointctl and wallet. Note that a-couple people have had trouble with this. If you run into errors building btcec, checkout the thread about it [here](http://bitcoin-class.org/starting-project-2.html). We might have solved the issue 0_o
+Now try to build pointcoind, pointctl and wallet. Note that some people have had trouble with this (it seems to depend on things that vary across EC2 micro instances). If you run into errors building btcec, see [this discussion](http://bitcoin-class.org/starting-project-2.html). 
 
 ```
 > go build -v github.com/PointCoin/pointcoind
