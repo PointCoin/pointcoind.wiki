@@ -131,6 +131,12 @@ Try running `pointctl` with different parameters to observe the pointcoin blockc
 
 To generate a pointcoin address, execute the following two commands:
 ```bash
-> pointctl --wallet createencryptedwallet [passphrase]
+> pointctl --wallet createencryptedwallet <passphrase>
 > pointctl --wallet getnewaddress
+```
+
+To see the balance within your wallet, reenter your wallet passphrase (required once per session) then use `listreceived by address`:
+```bash
+> pointctl --wallet walletpassphrase <password>
+> pointctl --wallet listreceivedbyaddress
 ```
