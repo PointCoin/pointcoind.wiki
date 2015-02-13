@@ -31,7 +31,7 @@ Create a file in your home directory titled `pointcoind.conf`.  Within we will d
 password, and some initial peers for pointcoind to connect to.  To see more configuration parameters, view the 
 this [sample](https://github.com/PointCoin/pointcoind/blob/master/sample-btcd.conf) .conf.
 
-Add these four lines to the pointcoind.conf file:
+Add these lines to the pointcoind.conf file:
 ```
 rpcuser=*add_your_username_here*
 rpcpass=*add_your_password_here*
