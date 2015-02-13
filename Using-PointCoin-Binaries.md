@@ -35,9 +35,12 @@ Add these four lines to the pointcoind.conf file:
 ```
 rpcuser=*add_your_username_here*
 rpcpass=*add_your_password_here*
+externalip=*the_external_ip_of_your_server*
 addpeer=54.84.178.186
 addpeer=54.152.35.87
 ```
+
+Note that external ip of your server is the same ip you used to ssh into the machine.
 
 ### Step 2: Start up pointcoind for the first time
 Run this command anywhere to start pointcoind:
