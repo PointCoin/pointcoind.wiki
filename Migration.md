@@ -2,17 +2,13 @@ Shut down previous pointcoind/wallet.
 
 
 
-Remove all object files and binaries of previous install:
-```
-go clean -r github.com/PointCoin/pointcoind/...
-go clean -r github.com/PointCoin/wallet/...
+Download and build the updated code:
+```bash
+> go get -u -v github.com/PointCoin/pointcoind/...
+> go get -u -v github.com/PointCoin/wallet/...
 ```
 
-Download the updated code:
-go get -u -d -v github.com/PointCoin/pointcoind/...
-go get -u -d -v github.com/PointCoin/wallet/...
-
-Build it somehow.
+**NOTE** We are not cleaning anything here.
 
 
 Update pointcoind.conf (added external IP flag, new IP addresses):
