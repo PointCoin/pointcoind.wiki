@@ -1,32 +1,34 @@
-We are resetting pointcoind due to unresolved forks and out of memory issues
+Shut down previous pointcoind/wallet.
 
-Delete your blockchain.
-```bash
-rm -rf $HOME/.pointcoind/data
+
+
+Remove all object files and binaries of previous install:
+```
+go clean -r github.com/PointCoin/pointcoind/...
+go clean -r github.com/PointCoin/wallet/...
 ```
 
-Update you binary
-```bash
-go get -u -v github.com/PointCoin/pointcoind
-```
+Download the updated code:
+go get -u -d -v github.com/PointCoin/pointcoind/...
+go get -u -d -v github.com/PointCoin/wallet/...
 
-Run it
+Build it somehow.
 
-TODO
-CODE Changes:
-======
-Change min difficulty: between mainnet and simnet
 
-10 minutes block time
+Update pointcoind.conf (added external IP flag, new IP addresses):
+rpcuser=*username*
+rpcpass=*password*
+externalip=*ipaddress*
+addpeer=75.75.4.23
+addpeer=54.86.124.18
 
-1:30 difficulty time
 
-change wire header bits
+Remove the old block chain and the old wallet information:
+rm -rf ~/.pointcoind/data 
+rm -rf ~/.wallet/mainnet
 
-OTHER
-======
-Stage commits
+Ensure port 22228 is open on ec2
 
-write announcement
+Start up new pointcoind:
+pointcoind -d debug -C ~/.pointcoind/pointcoind.conf
 
-get nodes mining on da new network.
