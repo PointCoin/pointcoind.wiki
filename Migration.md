@@ -44,4 +44,4 @@ Start up the new pointcoind:
 pointcoind -d debug -C ~/.pointcoind/pointcoind.conf
 ```
 
-Wait 10 minutes and see getpeerinfo reports more than one peer. If this is the case then you are successfully connected to the new network and peers can find you. For all of our sake leave your node on and if you start mining leave your miner on for a few hours/over night.
+Wait 10 minutes and see if `pointctl getpeerinfo` reports more than one peer. If this is the case then you are successfully connected to the new network and peers can find you. For all of our sake leave your node on and if you start mining leave your miner on for a few hours/over night.
