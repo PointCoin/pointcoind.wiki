@@ -26,7 +26,7 @@ Download and build the updated code:
 Verify that the update worked:
 ```bash
 > pointcoind --version
-pointcoind version 0.2.1-student-fork-edition
+pointcoind version 0.2.2-student-fork-edition
 ```
 
 Update pointcoind.conf (added external IP flag, new IP addresses):
