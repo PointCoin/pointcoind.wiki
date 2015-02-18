@@ -28,11 +28,11 @@ Verify that the update worked:
 > pointcoind --version
 pointcoind version 0.2.2-student-fork-edition
 ```
-
+---
 Managing peers: Bitcoin full nodes are designed to not trust any single peer.  If a peer were trusted, and relied on that peer for all network information (namely peers to connect to), a [sybil attack](http://en.wikipedia.org/wiki/Sybil_attack) could be executed.  As there are such few nodes on pointcoin, and your pointcoin node initially connects to only a peer or two (as specified in the pointocind.conf file), the measures built in to prevent a sybil attack are preventing our nodes from connecting to each other!  Our hack to circumvent this limitation will be to explicitly specify all nodes we want our node to attempt a connnection with.  Thus, all of our possible peers will be listed in our `pointcoind.conf` file.
 
 Refer to this wiki page for all publically listed peers:
-
+---
 
 Update pointcoind.conf (added external IP flag, new IP addresses):
 ```
