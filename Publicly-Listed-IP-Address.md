@@ -32,4 +32,7 @@ addpeer=52.1.217.147
 
 ;bigbadwolf
 addpeer=54.201.239.177
+
+;brisket
+addpeer=52.0.239.250
 ```
