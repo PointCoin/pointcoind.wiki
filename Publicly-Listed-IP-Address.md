@@ -25,5 +25,8 @@ addpeer=54.86.222.99
 addpeer=54.213.136.199
 
 ;Charmander
-addepper=54.148.19.201
+addpeer=54.148.19.201
+
+;Kevin
+addpeer=52.1.217.147
 ```
