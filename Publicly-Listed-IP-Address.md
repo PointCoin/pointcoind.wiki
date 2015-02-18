@@ -23,4 +23,7 @@ addpeer=54.86.222.99
 
 ;saba
 addpeer=54.213.136.199
+
+;Charmander
+addepper=54.148.19.201
 ```
