@@ -42,17 +42,20 @@ Refer to this wiki page for all publicly listed peers:
 https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address
 
 ####Update
-Update pointcoind.conf (added external IP flag, all IP addresses from [here](https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address)):
+Update `pointcoind.conf`. Make sure you have the externalip flag set and you add the list of peers to your file from [here](https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address).
+
+
 ```
 rpcuser=*username*
 rpcpass=*password*
 externalip=*ipaddress*
-addpeer=54.86.124.18
-addpeer=54.86.222.99
 
 # include all peers from the publicly listed ip wiki page (delete this line after you do that!)
+
 ```
----
+
+####Add your IP to the wiki
+Add your nodes IP address to the list of publicly listed IPs [here](https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address).
 
 ###Verify the port is open
 Ensure port 22228 is open on EC2.  Refer to instruction in step two of [Installing PointCoin on AWS](https://github.com/PointCoin/pointcoind/wiki/Installing-PointCoin-on-AWS) to open the port up if you haven't already.
