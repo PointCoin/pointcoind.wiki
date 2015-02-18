@@ -1,5 +1,8 @@
 List your peer in the code block below. You can add a comment with the name of the machine if you'd like:
 ```
+; pzg
+addpeer=54.213.249.38
+
 ; alby
 addpeer=54.86.124.18
 
