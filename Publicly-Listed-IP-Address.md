@@ -36,6 +36,9 @@ addpeer=54.201.239.177
 ;brisket
 addpeer=52.0.239.250
 
+;OmarLittle
+addpeer=52.0.12.147
+
 ;Da Bitcoin Bomber
 addpeer=54.200.68.39
 ```
