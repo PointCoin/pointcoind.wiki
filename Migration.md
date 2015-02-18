@@ -63,4 +63,6 @@ Start up the new pointcoind:
 pointcoind -d debug -C ~/.pointcoind/pointcoind.conf
 ```
 
-Wait 5 minutes and see if `pointctl getpeerinfo` reports more than two peer. If this is the case then you are successfully connected to the new network and peers can find you. For all of our sake leave your node on (using nohup) and if you start mining leave your miner on for a few hours/over night.
+Wait 5 minutes and see if `pointctl getpeerinfo` reports more than two peer and getinfo is reporting a much smaller blockchain. If this is the case then you are successfully connected to the new network and peers can find you. For all of our sake leave your node on (using nohup) and if you start mining leave your miner on for a few hours/over night.
+
+Check out the blockexplorer [here](http://safari.bitcoin-class.org) to verify that your node has the same blockchain that ours do.
