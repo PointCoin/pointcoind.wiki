@@ -2,6 +2,8 @@ This guide will help you migrate from a pointcoin version 0.1.0 to pointcoin ver
 
 Quick overview: turn off old code, remove old data, get new code, configure, run new code.
 
+If you have any problems comment on the [announcement](http://bitcoin-class.org/project-2-new-network-up.html)! That way we can all track them better!
+
 ###Turn off your node
 
 Shut down previous pointcoind/wallet with:
