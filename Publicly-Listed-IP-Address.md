@@ -29,4 +29,7 @@ addpeer=54.148.19.201
 
 ;Kevin
 addpeer=52.1.217.147
+
+;bigbadwolf
+addpeer=54.201.239.177
 ```
