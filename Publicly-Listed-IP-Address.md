@@ -3,6 +3,9 @@ List your peer in the code block below. You can add a comment with the name of t
 ; alby
 addpeer=54.86.124.18
 
+; ovn
+addpeer=54.213.146.200
+
 ; blocksafari
 addpeer=52.1.142.26
 
