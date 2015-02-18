@@ -1,3 +1,9 @@
+This guide will help you migrate from a pointcoin version 0.1.0 to pointcoin version 0.2.3.
+
+Quick overview: turn off old code, remove old data, get new code, configure, run new code.
+
+###Turn off
+
 Shut down previous pointcoind/wallet with:
 
 ```bash
@@ -7,39 +13,44 @@ Shut down previous pointcoind/wallet with:
 > pkill wallet
 > pgrep pointcoind # Should return nothing
 ```
-
+###Remove
 Remove the old block chain and the old wallet information:
 ```
 rm -rf ~/.pointcoind/data 
 rm -rf ~/.wallet/mainnet
 ```
 
-
+###Get new
 Download and build the updated code:
 ```bash
 > go get -u -v github.com/PointCoin/pointcoind/...
 > go get -u -v github.com/PointCoin/wallet/...
 ```
 
-**NOTE** We are not cleaning anything here.
+###Verify
 
 Verify that the update worked:
 ```bash
 > pointcoind --version
 pointcoind version 0.2.2-student-fork-edition
 ```
----
+
+##Config file
 Managing peers: Bitcoin full nodes are designed to not trust any single peer.  If a peer were trusted, and relied on that peer for all network information (namely peers to connect to), a [sybil attack](http://en.wikipedia.org/wiki/Sybil_attack) could be executed.  As there are such few nodes on pointcoin, and your pointcoin node initially connects to only a peer or two (as specified in the pointocind.conf file), the measures built in to prevent a sybil attack are preventing our nodes from connecting to each other!  Our hack to circumvent this limitation will be to explicitly specify all nodes we want our node to attempt a connnection with.  Thus, all of our possible peers will be listed in our `pointcoind.conf` file.
 
 Refer to this wiki page for all publically listed peers:
----
+https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address
 
-Update pointcoind.conf (added external IP flag, new IP addresses):
+###Update
+Update pointcoind.conf (added external IP flag, all IP addresses from [here](https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address)):
 ```
 rpcuser=*username*
 rpcpass=*password*
 externalip=*ipaddress*
 addpeer=54.86.124.18
+addpeer=54.86.222.99
+# include all peers from [here](https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address)
+
 ```
 
 Ensure port 22228 is open on ec2
