@@ -2,12 +2,16 @@ List your peer in the code block below. You can add a comment with the name of t
 ```
 ; alby
 addpeer=54.86.124.18
+
 ; blocksafari
 addpeer=52.1.142.26
+
 ; robinhood
 addpeer=75.75.4.23
+
 ; Dave's micro node
 addpeer=52.1.136.176
+
 ; Dave's big node
 addpeer=54.86.222.99
 ```
