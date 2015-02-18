@@ -2,7 +2,7 @@ This guide will help you migrate from a pointcoin version 0.1.0 to pointcoin ver
 
 Quick overview: turn off old code, remove old data, get new code, configure, run new code.
 
-###Turn off
+###Turn off your node
 
 Shut down previous pointcoind/wallet with:
 
@@ -13,14 +13,14 @@ Shut down previous pointcoind/wallet with:
 > pkill wallet
 > pgrep pointcoind # Should return nothing
 ```
-###Remove
+###Remove the old data
 Remove the old block chain and the old wallet information:
 ```
 rm -rf ~/.pointcoind/data 
 rm -rf ~/.wallet/mainnet
 ```
 
-###Get new
+###Get the new code
 Download and build the updated code:
 ```bash
 > go get -u -v github.com/PointCoin/pointcoind/...
@@ -35,13 +35,13 @@ Verify that the update worked:
 pointcoind version 0.2.4-student-fork-edition
 ```
 
-##Config file
+###Config file
 Managing peers: Bitcoin full nodes are designed to not trust any single peer.  If a peer were trusted, and relied on that peer for all network information (namely peers to connect to), a [sybil attack](http://en.wikipedia.org/wiki/Sybil_attack) could be executed.  As there are such few nodes on PointCoin, and your PointCoin node initially connects to only a peer or two (as specified in the pointcoind.conf file), the measures built in to prevent a sybil attack are preventing our nodes from connecting to each other!  Our hack to circumvent this limitation will be to explicitly specify all nodes we want our node to attempt a connection with.  Thus, all of our possible peers will be listed in our `pointcoind.conf` file.
 
 Refer to this wiki page for all publicly listed peers:
 https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address
 
-###Update
+####Update
 Update pointcoind.conf (added external IP flag, all IP addresses from [here](https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address)):
 ```
 rpcuser=*username*
@@ -50,19 +50,31 @@ externalip=*ipaddress*
 addpeer=54.86.124.18
 addpeer=54.86.222.99
 
-; include all peers from the publicly listed ip wiki page
+# include all peers from the publicly listed ip wiki page (delete this line after you do that!)
 ```
 ---
 
-###Verify port is open
+###Verify the port is open
 Ensure port 22228 is open on EC2.  Refer to instruction in step two of [Installing PointCoin on AWS](https://github.com/PointCoin/pointcoind/wiki/Installing-PointCoin-on-AWS) to open the port up if you haven't already.
 
-###Start up new version
+###Start up the new version
 Start up the new pointcoind:
+```bash
+> pointcoind -d debug -C ~/.pointcoind/pointcoind.conf
 ```
-pointcoind -d debug -C ~/.pointcoind/pointcoind.conf
+
+Start up a wallet:
+```bash
+> wallet -C path/to/wallet.conf
 ```
 
 Wait 5 minutes and see if `pointctl getpeerinfo` reports more than two peer and getinfo is reporting a much smaller blockchain. If this is the case then you are successfully connected to the new network and peers can find you. For all of our sake leave your node on (using nohup) and if you start mining leave your miner on for a few hours/over night.
 
 Check out the blockexplorer [here](http://safari.bitcoin-class.org) to verify that your node has the same blockchain that ours do.
+
+The very last thing you are going to have to do is setup a new encrypted wallet. So:
+
+```bash
+> pointctl --wallet createencryptedwallet [passphrase]
+> pointctl --wallet getnewaddress
+```
