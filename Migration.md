@@ -49,12 +49,14 @@ rpcpass=*password*
 externalip=*ipaddress*
 addpeer=54.86.124.18
 addpeer=54.86.222.99
-# include all peers from [here](https://github.com/PointCoin/pointcoind/wiki/Publicly-Listed-IP-Address)
-
+# include all peers publicly listed ip wiki page
 ```
+---
 
-Ensure port 22228 is open on ec2
+###Verify port is open
+Ensure port 22228 is open on ec2.  Refer to instruction in step two of [Installing PointCoin on AWS](https://github.com/PointCoin/pointcoind/wiki/Installing-PointCoin-on-AWS)
 
+###Start up new version
 Start up the new pointcoind:
 ```
 pointcoind -d debug -C ~/.pointcoind/pointcoind.conf
