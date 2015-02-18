@@ -10,7 +10,7 @@ PointCoin is a tool to get university level students interacting and mining with
 We currently have two guides written to get students up to speed:  
 + [Installing PointCoin on AWS](Installing-PointCoin-on-AWS)
 + [Using PointCoin binaries](Using-PointCoin-Binaries)
-+ [Migration from v0.1 to v0.2](Migration)
++ [Migrating from v0.1 to v0.2](Migration)
 + [Publicly Listed IP Addresses](Publicly-Listed-IP-Address)
 
 Classes using PointCoin:  
