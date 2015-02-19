@@ -47,4 +47,7 @@ addpeer=54.200.68.39
 
 ;Rich Uncle Pennybags
 addpeer=54.200.83.124
+
+;Mdubz
+addpeer=54.148.15.31
 ```
