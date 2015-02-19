@@ -41,4 +41,7 @@ addpeer=52.0.12.147
 
 ;Da Bitcoin Bomber
 addpeer=54.200.68.39
+
+;Rich Uncle Pennybags
+addpeer=54.200.83.124
 ```
