@@ -37,7 +37,7 @@ addpeer=54.201.239.177
 addpeer=52.0.239.250
 
 ;OmarLittle
-addpeer=52.0.12.147
+addpeer=52.0.35.252
 
 ;Da Bitcoin Bomber
 addpeer=54.200.68.39
