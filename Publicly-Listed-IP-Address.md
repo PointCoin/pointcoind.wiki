@@ -50,4 +50,8 @@ addpeer=54.200.83.124
 
 ;Mdubz
 addpeer=54.148.15.31
+
+;Zebracakecing
+addpeer=52.1.220.224
+
 ```
