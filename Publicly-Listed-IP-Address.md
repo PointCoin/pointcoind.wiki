@@ -54,4 +54,6 @@ addpeer=54.148.15.31
 ;Zebracakecing
 addpeer=52.1.220.224
 
+;Justin "Simba" Anderson
+addpeer=54.187.98.85
 ```
