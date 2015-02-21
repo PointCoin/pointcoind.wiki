@@ -33,7 +33,7 @@ Download and build the updated code:
 
 Verify that the update worked:
 ```bash
-> pointcoind --version
+> ./pointcoind --version
 pointcoind version 0.2.4-student-fork-edition
 ```
 
