@@ -53,4 +53,7 @@ addpeer=52.1.220.224
 
 ;Justin "Simba" Anderson
 addpeer=54.187.98.85
+
+;chupacabra char 
+addpeer=52.10.96.218
 ```
