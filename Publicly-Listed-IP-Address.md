@@ -56,4 +56,8 @@ addpeer=54.187.98.85
 
 ;chupacabra char 
 addpeer=52.10.96.218
+
+;all your coin are belong to me
+addpeer=54.84.178.186
+
 ```
