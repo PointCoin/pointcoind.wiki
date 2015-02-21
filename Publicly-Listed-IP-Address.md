@@ -21,9 +21,6 @@ addpeer=75.75.4.23
 ; Dave's micro node
 addpeer=52.1.136.176
 
-; Dave's big node
-addpeer=54.86.222.99
-
 ;saba
 addpeer=54.213.136.199
 
