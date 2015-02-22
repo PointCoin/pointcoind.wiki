@@ -58,7 +58,7 @@ addpeer=54.187.98.85
 addpeer=52.10.96.218
 
 ;all your coin are belong to me
-addpeer=54.84.178.186
+addpeer=54.200.186.231
 
 ;Satoshi (jqg8vb)
 addpeer = 54.10.64.143
