@@ -1,5 +1,8 @@
 List your peer in the code block below. You can add a comment with the name of the machine if you'd like:
 ```
+;kangelot
+addpeer=54.149.25.160
+
 ;trisha
 addpeer=52.1.82.111
 
