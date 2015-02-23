@@ -4,7 +4,7 @@ List your peer in the code block below. You can add a comment with the name of t
 addpeer=54.68.49.103
 
 ;kangelot
-addpeer=54.149.25.160
+addpeer=52.10.232.156
 
 ;trisha
 addpeer=52.1.82.111
