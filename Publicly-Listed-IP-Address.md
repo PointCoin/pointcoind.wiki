@@ -72,6 +72,9 @@ addpeer=52.0.113.233
 ;Satoshi (jqg8vb)
 addpeer = 54.10.64.143
 
+;Satoshi (jqg8vb)
+addpeer = 54.10.64.143
+
 ;Kielbasa
 addpeer = 52.10.100.220
 ```
