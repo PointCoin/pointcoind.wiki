@@ -77,4 +77,7 @@ addpeer=54.68.256.236
 
 ;Kielbasa
 addpeer=52.10.100.220
+
+;ag3pk
+addpeer=52.1.124.203
 ```
