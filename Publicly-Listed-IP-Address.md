@@ -70,11 +70,11 @@ addpeer=54.200.186.231
 addpeer=52.0.113.233
 
 ;Satoshi (jqg8vb)
-addpeer = 54.10.64.143
+addpeer=54.10.64.143
 
-;Satoshi (jqg8vb)
-addpeer = 54.10.64.143
+;komo the raccoon
+addpeer=54.68.256.236
 
 ;Kielbasa
-addpeer = 52.10.100.220
+addpeer=52.10.100.220
 ```
