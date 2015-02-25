@@ -26,7 +26,7 @@ addpeer=54.213.146.200
 addpeer=52.1.142.26
 
 ; robinhood
-addpeer=75.75.4.23
+addpeer=24.127.37.94
 
 ; Dave's micro node
 addpeer=52.1.136.176
