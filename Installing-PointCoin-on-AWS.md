@@ -90,7 +90,9 @@ ubuntu@ip-172-31-58-110:~$ uname -a
 Linux ip-172-31-58-110 3.13.0-44-generic #73-Ubuntu SMP Tue Dec 16 00:22:43 UTC 2014 x86_64 x86_64 x86_64 GNU/Linux
 ```
 
-### Step 4/5 Install Go
+### Step 4/5 Install and Configure the System
+
+##### Install Go
 
 Install go on your server, following the [Go installation directions](https://golang.org/doc/install).  
 
@@ -138,6 +140,28 @@ And on some systems, git as well:
 sudo apt-get install git
 ```
 
+##### Open port 22228 to the World
+
+In order to join the peer-to-peer network, you need to open a port on your EC2 node and turn off the ubuntu firewall.
+
+To turn off the firewall,
+```bash
+> sudo ufw disable
+```
+
+To open the network port on your EC2 node, select the Security Group for your node in the AWS web console and add a Custom TCP rule. It should allow TCP traffic from any IP address on port `22228`.
+
+
+Once you get pointcoind running you can check if you properly opened the port if you are running into trouble with peers connecting to you. A quick command to see if something is reachable and listening at a port is the following command. It tries to establish a TCP connection to the specified IP and port and then immediately closes it.
+
+Try running it on your local machine (or a friends unix machine) and direct `nc` to connect to your pointcoin node.
+
+```
+nc -z <your-node-ip> 22228; echo $?
+```
+
+
+
 ### Step 5/5 Download, Build and Run PointCoin Binaries
 
 The final step is to get all of the command line tools that let you interact with PointCoin
@@ -169,6 +193,7 @@ pointcoind version 0.2.5-student-edition
 
 Note: You should also put these tools on your local machine if you are more comfortable
 writing code locally for part 2.
+
 
 ### Interact with PointCoin
 
