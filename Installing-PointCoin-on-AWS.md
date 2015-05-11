@@ -158,7 +158,7 @@ To open the network port on your EC2 node, select the Security Group for your no
 
 Once you get pointcoind running you can check if you properly opened the port if you are running into trouble with peers connecting to you. A quick command to see if something is reachable and listening at a port is the following command. It tries to establish a TCP connection to the specified IP and port and then immediately closes it.
 
-Try running it on your local machine (or a friends unix machine) and direct `nc` to connect to your pointcoin node.
+Try running it on your local machine (or a friends unix machine) and direct `nc` to connect to your pointcoin node. It will echo 0 on success and 1 or something else on failure.
 
 ```
 nc -z <your-node-ip> 22228; echo $?
