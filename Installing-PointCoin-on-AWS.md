@@ -118,13 +118,13 @@ Finally, check that the variables are set in your shell.
 
 ##### Checking Yourself
 
-If you did everything right the output of the command `go version` should look like this. Notice the version number (1.4).
+If you did everything right the output of the command `go version` should look like this. Notice the version number, it should be equal to or greater than 1.4.
 ```bash
 ubuntu@ip-172-30-0-201:~$ go version
 go version go1.4.1 linux/amd64
 ```
 
-#### Install Mercurial and/or
+#### Install Mercurial and Git
 
 To install PointCoin, you need to first install Mercurial (a version control system):
 
@@ -143,16 +143,16 @@ sudo apt-get install git
 The final step is to get all of the command line tools that let you interact with PointCoin
 We have written up an overview of what the three binaries do [here](https://github.com/PointCoin/pointcoind/wiki/Using-PointCoin-Binaries). Just read the overview for now.
 
-Once you understand what you are installing, use the go get subcommand to install the tools. 
+Once you understand what you are installing, use the `go get` subcommand to install the tools. 
 Do it in two commands. The first one downloads `pointctl` and `pointcoind`.
-The second downloads a pointcoin wallet creatively named `wallet`.
+The second downloads a pointcoin wallet named `wallet`.
 
 ```
 > go get -v github.com/PointCoin/pointcoind
 > go get -v github.com/PointCoin/wallet
 ```
 
-Now try to build pointcoind, pointctl and wallet. Note that some people have had trouble with this (it seems to depend on things that vary across EC2 micro instances). If you run into errors building btcec, see [this discussion](http://bitcoin-class.org/starting-project-2.html). 
+Now try to build pointcoind, pointctl and wallet. Note that some people have had trouble with this (it seems to depend on things that vary across EC2 micro instances). If you run into errors building btcec, see [this discussion](http://bitcoin-class.org/starting-project-2.html).
 
 ```
 > go build -v github.com/PointCoin/pointcoind
@@ -164,7 +164,7 @@ Verify that the build worked by trying to run pointcoind!
 
 ```
 > ./pointcoind --version
-pointcoind version 0.1.0-student-edition
+pointcoind version 0.2.5-student-edition
 ```
 
 Note: You should also put these tools on your local machine if you are more comfortable
