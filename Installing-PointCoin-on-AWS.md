@@ -151,6 +151,9 @@ To turn off the firewall,
 
 To open the network port on your EC2 node, select the Security Group for your node in the AWS web console and add a Custom TCP rule. It should allow TCP traffic from any IP address on port `22228`.
 
+![](http://i.imgur.com/ST2rryi.png?1)
+
+
 ##### Checking yourself
 
 Once you get pointcoind running you can check if you properly opened the port if you are running into trouble with peers connecting to you. A quick command to see if something is reachable and listening at a port is the following command. It tries to establish a TCP connection to the specified IP and port and then immediately closes it.
