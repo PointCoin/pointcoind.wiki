@@ -1,4 +1,4 @@
-This overview assumes `PointCoin/pointcoind/` and `PointCoin/wallet` have been installed.
+This overview assumes `PointCoin/pointcoind` and `PointCoin/wallet` have been installed and port 22228 is open on your system.
 Refer to [this](Installing-PointCoin-on-AWS) wiki page for installation guidance.
 
 ##Introduction
@@ -14,7 +14,10 @@ For now there are three binaries you need to be familiar with:
 
 `pointcoind` contains the fundamental functions of a pointcoin [full node](https://en.bitcoin.it/wiki/Full_node).  
 `wallet` contains the functions to interface with your pointcoin private keys.  
-`pointctl` is the command line interface to interact with the RPC functions within pointcoind and wallet.
+`pointctl` is the command line interface that interacts with the RPC functions within pointcoind and wallet. It is crucial that you understand how the RPC interface works. RPC commands are the primary way you will interact with `pointcoind` and `wallet`. At a high level the processes running on your machine interact like this:
+
+
+![pointcoin overview]()
 
 ###Quick Overview
 1. We will configure `pointcoind`
@@ -36,16 +39,14 @@ Add these lines to the pointcoind.conf file:
 rpcuser=*add_your_username_here*
 rpcpass=*add_your_password_here*
 externalip=*the_external_ip_of_your_server*
-addpeer=54.84.178.186
-addpeer=54.152.35.87
 ```
 
 Note that external ip of your server is the same ip you used to ssh into the machine.
 
 ### Step 2: Start up pointcoind for the first time
-Run this command anywhere to start pointcoind:
-```
-pointcoind -d debug -C /path/to/pointcoind.conf
+Run this to start pointcoind:
+```bash
+> pointcoind
 ```
 
 pointcoind will now sync the local chain with the network chain.  The initial download takes a few minutes, 
@@ -56,26 +57,14 @@ so kick back and listen to a few tunes.  Stdout will calm down after all blocks 
 Pointcoind does not daemonize, thus when you exit your server's shell the pointcoind process will 
 cease.  To keep pointcoind running we will use [nohup](http://linux.die.net/man/1/nohup).
 
-Shutdown pointcoind by pressing `control` + `c` (often abbreciated as: `C^c`).  Relaunch pointcoind using the command:
-```
-nohup pointcoind -d debug -C /path/to/pointcoind.conf > pointcoin.log &
+Shutdown pointcoind by pressing `control` + `c` (often abbreviated as: `C^c`).  Relaunch pointcoind using the command:
+```bash
+> nohup pointcoind -C /path/to/pointcoind.conf > pointcoin.log &
 ```
 Now, all outputs of pointcoind are logged to the `pointcoin.log` file.  You can monitor that file in a terminal by doing,
-```
-tail -f pointcoin.log
-```
-
-### Joining the Network
-
-In order to join the peer-to-peer network, you need to open a port on your EC2 node and turn off the ubuntu firewall.
-
-To turn off the firewall,
 ```bash
-sudo ufw disable
+> tail -f pointcoin.log
 ```
- 
-To open the network port on your EC2 node, select the Security Group for your node and add a Custom TCP rule.  It should allow TCP traffic from any IP address on port `22228`.
-
 
 ## wallet
 The wallet of pointcoin is contained within a seperate process.  We will create a config file then daemonize this 
