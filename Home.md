@@ -22,7 +22,7 @@ Package Documentation:
 #### FAQ:
 **Why did you name it PointCoin?**  
 For every block the student mines they earn a single point on their assignment.  
-100 blocks = 100 percent!
+100 pointcoin = 100 percent!
 
 **What are the differences between Bitcoin and PointCoin?**
 
