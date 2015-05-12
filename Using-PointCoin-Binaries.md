@@ -14,10 +14,12 @@ For now there are three binaries you need to be familiar with:
 
 `pointcoind` contains the fundamental functions of a pointcoin [full node](https://en.bitcoin.it/wiki/Full_node).  
 `wallet` contains the functions to interface with your pointcoin private keys.  
-`pointctl` is the command line interface that interacts with the RPC functions within pointcoind and wallet. It is crucial that you understand how the RPC interface works. RPC commands are the primary way you will interact with `pointcoind` and `wallet`. At a high level the processes running on your machine interact like this:
+`pointctl` is the command line interface that interacts with the RPC functions within pointcoind and wallet. 
 
 
-![pointcoin overview]()
+It is crucial that you understand how the RPC interface works. RPC commands are the primary way you will interact with `pointcoind` and `wallet`. At a high level the processes running on your machine interact like this:
+
+<img src="http://i.imgur.com/JG62ObU.png" width="750">
 
 ###Quick Overview
 1. We will configure `pointcoind`
