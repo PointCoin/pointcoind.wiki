@@ -29,3 +29,12 @@ For every block the student mines they earn a single point on their assignment.
 PointCoin's block reward is a constant 10 points per block. A block difficulty retarget is every 24 blocks, which is every four hours. PointCoin addresses start with a P. Finally PointCoin's default port is 22228 and every PointCoin wire message starts with `0xbaceface` instead of Bitcoin's `0xd9b4bef9`.
 
 Bitcoin's simnet genesis block is used along with the simnet proof of work limit, and the simnet genesis hash.
+
+PointCoin has four DNS seeds:
+
+```
+one.seed.nskelsey.com
+two.seed.kuck.io
+red.seed.bitcoin-class.org
+blue.seed.bitcoin-class.org
+```
