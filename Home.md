@@ -10,6 +10,7 @@ PointCoin is a tool to get university level students interacting and mining with
 We currently have two guides written to get students up to speed:  
 + [Installing PointCoin on AWS](Installing-PointCoin-on-AWS)
 + [Using PointCoin binaries](Using-PointCoin-Binaries)
++ [Launching a New Block Chain](Launching-an-New-Block-Chain)
 
 Classes using PointCoin:  
 + [cs4501:CryptocurrencyCafe](http://bitcoin-class.org/), by [Dave Evans](http://www.cs.virginia.edu/~evans/), at the University of Virginia.
