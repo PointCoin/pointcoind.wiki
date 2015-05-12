@@ -1,8 +1,8 @@
-It is actually very straight forward to launch a new block chain with PointCoin. What follows are the steps to create a two node network with a single miner and a node serving a block explorer. Additionally, an AMI of a functioning block explorer is available under with the id [ami-18495970].
+It is actually very straight forward to launch a new block chain with PointCoin. What follows are the steps to create a two node network with a single miner and a node serving a block explorer. Additionally, an AMI of a functioning block explorer is available with the id [ami-18495970].
 
 # Prerequisites
 
-- Two nodes that can have an up to date version of pointcoind (v0.2.5 at time of writing) running that are reachable from the internet.
+- Two nodes that have an up to date version of pointcoind (v0.2.5 at time of writing) running that are reachable from the internet.
 - Empty `~/.pointcoin/data` directories. (Just delete it with `rm -rf ~/.pointcoin/data`)
 - Port 22228 must be open on both machines.
 - Port 80 on the block explorer
