@@ -7,7 +7,7 @@
 ```
 PointCoin is a tool to get university level students interacting and mining with a block chain based digital currency.
 
-We currently have two guides written to get students up to speed:  
+Here are some guides to get students up to speed:  
 + [Installing PointCoin on AWS](Installing-PointCoin-on-AWS)
 + [Using PointCoin binaries](Using-PointCoin-Binaries)
 + [Launching a New Chain](Launching-a-New-Chain)
